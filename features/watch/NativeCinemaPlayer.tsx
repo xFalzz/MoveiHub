@@ -10,7 +10,6 @@ import {
   Play,
   RotateCcw,
   RotateCw,
-  ShieldCheck,
   Subtitles,
   Volume2,
   VolumeX,
@@ -78,7 +77,7 @@ export function NativeCinemaPlayer({
   const labels =
     locale === 'id'
       ? {
-          zeroAdBadge: 'MoveiHub Native · 0% Iklan',
+          zeroAdBadge: 'MoveiHub Cinema · Tanpa Iklan',
           loading: 'Menyiapkan pemutaran bebas iklan...',
           resumeFrom: 'Lanjutkan dari',
           startOver: 'Mulai dari Awal',
@@ -97,7 +96,7 @@ export function NativeCinemaPlayer({
           fullscreen: 'Layar penuh',
         }
       : {
-          zeroAdBadge: 'MoveiHub Native · Zero Ads',
+          zeroAdBadge: 'MoveiHub Cinema · Ad-Free',
           loading: 'Preparing ad-free stream...',
           resumeFrom: 'Resume from',
           startOver: 'Start Over',
@@ -411,8 +410,8 @@ export function NativeCinemaPlayer({
           showControls || !isPlaying ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#10B981] hairline">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F5F2EB] hairline">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E5A93C]" aria-hidden="true" />
           <span>{labels.zeroAdBadge}</span>
         </span>
       </div>

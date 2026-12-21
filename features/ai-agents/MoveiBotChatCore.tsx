@@ -84,8 +84,8 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
             </span>
           )}
           {item.zeroAdNative && (
-            <span className="rounded bg-[#10B981]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#10B981]">
-              {locale === 'id' ? '0% Iklan' : 'Zero-Ad'}
+            <span className="rounded bg-[#E5A93C]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#E5A93C]">
+              {locale === 'id' ? 'Tanpa Iklan' : 'Ad-Free'}
             </span>
           )}
         </div>

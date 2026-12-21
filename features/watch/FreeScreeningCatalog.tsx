@@ -10,7 +10,6 @@ import {
   Film,
   Play,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Star,
 } from 'lucide-react';
@@ -204,11 +203,16 @@ export function FreeScreeningCatalog() {
               onClick={() => setNativeOnly((prev) => !prev)}
               className={`inline-flex min-h-11 items-center gap-2 rounded-md px-3.5 text-xs font-semibold transition-colors ${
                 nativeOnly
-                  ? 'bg-[#10B981] text-[#09090B]'
-                  : 'border border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981] hover:bg-[#10B981]/20'
+                  ? 'bg-[#E5A93C] text-[#09090B]'
+                  : 'border border-white/15 bg-[#101015] text-[#D4D0C8] hover:border-[#E5A93C]/50 hover:text-[#F5F2EB]'
               }`}
             >
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  nativeOnly ? 'bg-[#09090B]' : 'bg-[#E5A93C]'
+                }`}
+                aria-hidden="true"
+              />
               <span>
                 {dict.watch.zeroAdNativeOnly} ({nativeCount})
               </span>
@@ -332,8 +336,13 @@ export function FreeScreeningCatalog() {
                   <Film className="h-3 w-3" aria-hidden="true" />
                   {dict.watch.fullFilmBadge} · {spotlight.runtimeMinutes} {dict.home.minUnit}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] text-[#10B981] hairline">
-                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] text-[#D4D0C8] hairline">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      spotlight.zeroAdNative ? 'bg-[#E5A93C]' : 'bg-[#9A968E]'
+                    }`}
+                    aria-hidden="true"
+                  />
                   {spotlight.zeroAdNative
                     ? dict.watch.zeroAdBadge
                     : dict.watch.studioEmbedBadge}
@@ -457,9 +466,11 @@ export function FreeScreeningCatalog() {
                       {reason}
                     </p>
                   </div>
-                  <p className="mt-2 font-mono text-[10px] tabular-nums text-[#10B981]">
+                  <p className="mt-2 font-mono text-[10px] tabular-nums text-[#A6A29A]">
                     {film.runtimeMinutes} {dict.home.minUnit} ·{' '}
-                    {film.zeroAdNative ? dict.watch.zeroAdBadge : dict.watch.studioEmbedBadge}
+                    <span className={film.zeroAdNative ? 'text-[#E5A93C]' : 'text-[#A6A29A]'}>
+                      {film.zeroAdNative ? dict.watch.zeroAdBadge : dict.watch.studioEmbedBadge}
+                    </span>
                   </p>
                 </div>
               </Link>
@@ -525,8 +536,13 @@ export function FreeScreeningCatalog() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/[0.07] pt-3">
-                  <span className="inline-flex items-center gap-1 truncate text-[11px] font-medium text-[#10B981]">
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 truncate text-[11px] font-medium text-[#A6A29A]">
+                    <span
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                        film.zeroAdNative ? 'bg-[#E5A93C]' : 'bg-[#9A968E]'
+                      }`}
+                      aria-hidden="true"
+                    />
                     <span className="truncate">
                       {film.zeroAdNative ? dict.watch.zeroAdBadge : dict.watch.studioEmbedBadge}
                     </span>

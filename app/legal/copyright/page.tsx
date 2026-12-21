@@ -69,7 +69,7 @@ export default async function CopyrightPolicyPage() {
   return (
     <div className="min-h-screen bg-[#070709] pt-28 pb-16">
       <article className="mx-auto max-w-3xl space-y-6 px-4 sm:px-6 lg:px-10">
-        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#10B981]">
+        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#E5A93C]">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
           <span>{content.badge}</span>
         </p>

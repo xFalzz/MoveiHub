@@ -123,7 +123,7 @@ export const DICTIONARIES = {
       askMoveiBot: 'Ask MoveiBot',
       compareTwoTitles: 'Compare Two Titles',
       aiBandCta: 'Open Studio',
-      screeningBandBadge: 'Zero-Ad Legal Screening Room',
+      screeningBandBadge: 'MoveiHub Screening Room · Ad-Free',
       screeningBandTitle: 'Watch Full Films Right Now',
       screeningBandSubtitle:
         'Stream 39 rights-verified full-length classics, sci-fi anthologies, Indonesian cinema, open animation, and documentaries in our native ad-free player.',
@@ -351,7 +351,7 @@ export const DICTIONARIES = {
       allCollections: 'All Collections',
     },
     watch: {
-      badge: '100% Legal · Zero-Ad Native Screening',
+      badge: 'Curated Screening Room · Ad-Free',
       title: 'MoveiHub Screening Room & Legal Watch Hub',
       subtitle:
         'Stream verified full-length classics, sci-fi anthologies, Indonesian cinema, open animation, and documentaries directly inside MoveiHub\'s zero-ad cinema player, plus locate licensed OTT catalogs in your country.',
@@ -360,13 +360,13 @@ export const DICTIONARIES = {
       latestTrailers: 'Latest Theatrical Trailers',
       whereToWatchBtn: 'Where to Watch',
       noTrailers: 'No official trailers are currently queued. Check back shortly.',
-      screeningTitle: 'Zero-Ad Legal Screening Room',
+      screeningTitle: 'Curated Ad-Free Screening Room',
       screeningSubtitle:
         'Press play to stream complete, rights-verified motion pictures with zero video ads and full keyboard cinema controls.',
       fullFilmBadge: 'Full Film',
       watchFullFilmBtn: 'Watch Full Film',
-      zeroAdNativeOnly: 'Zero-Ad Native Only',
-      zeroAdBadge: 'Zero-Ad Native',
+      zeroAdNativeOnly: 'Direct Ad-Free Stream',
+      zeroAdBadge: 'Direct · Ad-Free',
       studioEmbedBadge: 'Official Studio',
       filmOfTheWeek: 'Film of the Week',
       continueWatching: 'Continue Watching',
@@ -726,7 +726,7 @@ export const DICTIONARIES = {
       askMoveiBot: 'Tanya MoveiBot',
       compareTwoTitles: 'Bandingkan 2 Judul',
       aiBandCta: 'Buka Studio',
-      screeningBandBadge: 'Ruang Tayang Resmi · 0% Iklan',
+      screeningBandBadge: 'Ruang Tayang MoveiHub · Tanpa Iklan',
       screeningBandTitle: 'Tonton Film Penuh Sekarang',
       screeningBandSubtitle:
         'Putar langsung 39 film penuh berlisensi resmi: klasik Domain Publik, antologi sci-fi, sinema Indonesia, animasi terbuka, dan dokumenter di pemutar native bebas iklan.',
@@ -954,7 +954,7 @@ export const DICTIONARIES = {
       allCollections: 'Semua Koleksi',
     },
     watch: {
-      badge: '100% Legal · Streaming Native 0% Iklan',
+      badge: 'Ruang Tayang Terkurasi · Tanpa Iklan',
       title: 'Ruang Tayang MoveiHub & Panduan Streaming Legal',
       subtitle:
         'Tonton langsung film panjang klasik Domain Publik, antologi sci-fi, sinema Indonesia, animasi terbuka, dan dokumenter di pemutar bioskop bebas iklan MoveiHub, serta temukan katalog OTT berlisensi di negara Anda.',
@@ -963,13 +963,13 @@ export const DICTIONARIES = {
       latestTrailers: 'Trailer Bioskop Terbaru',
       whereToWatchBtn: 'Cek Platform',
       noTrailers: 'Belum ada antrean trailer terbaru saat ini.',
-      screeningTitle: 'Ruang Tayang Legal Bebas Iklan',
+      screeningTitle: 'Ruang Tayang Terkurasi Bebas Iklan',
       screeningSubtitle:
         'Tekan putar untuk menonton film utuh terverifikasi tanpa gangguan iklan dan lengkap dengan pintasan keyboard bioskop.',
       fullFilmBadge: 'Film Penuh',
       watchFullFilmBtn: 'Tonton Film Penuh',
-      zeroAdNativeOnly: 'Khusus Native 0% Iklan',
-      zeroAdBadge: 'Native 0% Iklan',
+      zeroAdNativeOnly: 'Stream Langsung · Tanpa Iklan',
+      zeroAdBadge: 'Langsung · Tanpa Iklan',
       studioEmbedBadge: 'Resmi Studio',
       filmOfTheWeek: 'Film Pilihan Minggu Ini',
       continueWatching: 'Lanjutkan Menonton',

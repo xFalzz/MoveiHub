@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, ShieldCheck, Tv } from 'lucide-react';
+import { ArrowUpRight, Film, Tv } from 'lucide-react';
 import { getNewTrailersShowcase } from '@/lib/tmdb/client';
 import { STREAMING_PROVIDERS } from '@/lib/tmdb/constants';
 import { getRequestPreferences } from '@/lib/i18n/server';
@@ -27,8 +27,8 @@ export default async function WatchHubPage() {
       <div className="mx-auto max-w-[1440px] space-y-16 px-4 sm:px-6 lg:px-10">
         {/* Header */}
         <header className="max-w-3xl border-b border-white/[0.08] pb-8">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#10B981]">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
+            <Film className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {dict.watch.badge} · {dict.nav.regionLabel} {region}
             </span>

@@ -395,12 +395,12 @@ export function CreatorSubmissionForm() {
       </label>
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <p className="inline-flex items-center gap-1.5 text-xs text-[#10B981]">
-          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+        <p className="inline-flex items-center gap-1.5 text-xs text-[#A6A29A]">
+          <ShieldCheck className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
           <span>
             {locale === 'id'
-              ? 'Penayangan 100% Bebas Iklan & Hak Cipta Tetap Milik Kreator'
-              : '100% Zero-Ad Screening · Creators Retain Full Copyright'}
+              ? 'Penayangan 100% Bebas Iklan · Hak Cipta Tetap Milik Kreator'
+              : '100% Ad-Free Screening · Creators Retain Full Copyright'}
           </span>
         </p>
 

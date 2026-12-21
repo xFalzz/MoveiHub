@@ -250,8 +250,8 @@ export function ScreeningTheater({
 
                     <div className="absolute left-4 top-4 flex flex-wrap gap-2">
                       {localized.zeroAdNative && (
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#10B981] hairline">
-                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F5F2EB] hairline">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#E5A93C]" aria-hidden="true" />
                           <span>{dict.watch.zeroAdBadge}</span>
                         </span>
                       )}
@@ -318,8 +318,8 @@ export function ScreeningTheater({
               {/* Verified License & Direct Source Footer */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#101015] px-4 py-3 text-xs sm:px-5">
                 <div className="flex flex-wrap items-center gap-2 text-[#D4D0C8]">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#10B981]" aria-hidden="true" />
-                  <span className="font-semibold text-[#10B981]">{localized.licenseLabel}</span>
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#E5A93C]" aria-hidden="true" />
+                  <span className="font-semibold text-[#F5F2EB]">{localized.licenseLabel}</span>
                   <span className="text-[#9A968E]">·</span>
                   <span className="text-[#A6A29A]">
                     {dict.watch.theater.rightsHolder}: {film.rightsHolder}
@@ -593,7 +593,7 @@ export function ScreeningTheater({
                         <Star className="h-3 w-3 fill-[#E5A93C] text-[#E5A93C]" aria-hidden="true" />
                         {nextFilm.rating.toFixed(1)}
                       </span>
-                      <span className="truncate text-[#10B981]">
+                      <span className="truncate text-[#A6A29A]">
                         {nextFilm.zeroAdNative
                           ? dict.watch.zeroAdBadge
                           : dict.watch.studioEmbedBadge}

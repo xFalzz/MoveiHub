@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, Play, ShieldCheck, Star } from 'lucide-react';
+import { ArrowRight, Clock, Film, Play, Star } from 'lucide-react';
 import { localizeScreeningFilm, SCREENING_CATALOG } from '@/lib/watch/catalog';
 import { getBackdropUrl } from '@/lib/tmdb/images';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
@@ -21,8 +21,8 @@ export function ScreeningRoomBand() {
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981]">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5A93C]">
+            <Film className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{dict.home.screeningBandBadge}</span>
           </p>
           <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-3xl">
@@ -96,8 +96,16 @@ export function ScreeningRoomBand() {
                 {film.synopsis}
               </p>
               <div className="mt-3 flex items-center justify-between gap-2 pt-1 text-[11px]">
-                <span className="truncate font-medium text-[#10B981]">
-                  {film.zeroAdNative ? dict.watch.zeroAdBadge : dict.watch.studioEmbedBadge}
+                <span className="inline-flex items-center gap-1.5 truncate font-medium text-[#A6A29A]">
+                  <span
+                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                      film.zeroAdNative ? 'bg-[#E5A93C]' : 'bg-[#9A968E]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">
+                    {film.zeroAdNative ? dict.watch.zeroAdBadge : dict.watch.studioEmbedBadge}
+                  </span>
                 </span>
                 <Link
                   href={`/watch/${film.slug}?play=1`}
