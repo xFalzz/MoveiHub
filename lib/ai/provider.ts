@@ -13,15 +13,26 @@ import { getServerEnv } from '@/lib/env';
  *
  * Internal model identifiers and providers are never returned to clients.
  */
+const INCOMPATIBLE_MODEL_PATTERN = /(live|native-audio|tts|imagen|veo|embedding|aqa)/i;
+
+function isTextStreamCompatibleModel(modelId: string): boolean {
+  const cleaned = modelId.trim();
+  return cleaned.length > 0 && !INCOMPATIBLE_MODEL_PATTERN.test(cleaned);
+}
+
 export function resolveConciergeModelChain(): LanguageModel[] {
   const { geminiApiKey, preferredAiModel, openaiApiKey } = getServerEnv();
   const chain: LanguageModel[] = [];
 
   if (geminiApiKey) {
     const google = createGoogleGenerativeAI({ apiKey: geminiApiKey });
+    const safePreferred =
+      preferredAiModel && isTextStreamCompatibleModel(preferredAiModel)
+        ? [preferredAiModel.trim()]
+        : [];
     const geminiCandidates = Array.from(
       new Set([
-        ...(preferredAiModel ? [preferredAiModel] : []),
+        ...safePreferred,
         'gemini-2.5-flash',
         'gemini-2.5-flash-lite',
         'gemini-2.0-flash',

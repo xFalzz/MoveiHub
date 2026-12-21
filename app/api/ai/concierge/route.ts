@@ -150,33 +150,77 @@ export async function POST(request: NextRequest) {
   const tools = createMoveiBotTools(region);
   const modelMessages = await convertToModelMessages(uiMessages);
 
-  // Resilient multi-model execution chain (Gemini primary -> high-RPM lite fallback -> backup)
-  for (let i = 0; i < modelChain.length; i++) {
-    const model = modelChain[i];
-    try {
-      const result = streamText({
-        model,
-        system: systemPrompt,
-        messages: modelMessages,
-        temperature: 0.55,
-        stopWhen: isStepCount(5),
-        tools,
-      });
+  // True runtime multi-model failover inside UIMessageStream:
+  // If a candidate errors before emitting content (e.g. 400/429/503), transparently advance to the next model.
+  const stream = createUIMessageStream({
+    execute: async ({ writer }) => {
+      for (let i = 0; i < modelChain.length; i++) {
+        const model = modelChain[i];
+        let emittedContent = false;
+        let failedBeforeOutput = false;
 
-      return createUIMessageStreamResponse({
-        stream: toUIMessageStream({ stream: result.stream }),
-      });
-    } catch (error) {
-      console.error(`[MoveiBot] Attempt ${i + 1}/${modelChain.length} failed`);
-      if (i === modelChain.length - 1) {
-        console.error('[MoveiBot] All model candidates exhausted:', error);
+        try {
+          const result = streamText({
+            model,
+            system: systemPrompt,
+            messages: modelMessages,
+            temperature: 0.55,
+            stopWhen: isStepCount(5),
+            tools,
+          });
+
+          const uiStream = toUIMessageStream({ stream: result.stream });
+          const reader = uiStream.getReader();
+
+          try {
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+
+              if (value.type === 'error') {
+                console.error(
+                  `[MoveiBot] Candidate ${i + 1}/${modelChain.length} stream error:`,
+                  value.errorText
+                );
+                if (!emittedContent) {
+                  failedBeforeOutput = true;
+                  break;
+                }
+                writer.write(value);
+                return;
+              }
+
+              // Delay forwarding outer 'start' so failed candidates never pollute the stream
+              if (value.type === 'start' || value.type === 'finish') {
+                continue;
+              }
+
+              emittedContent = true;
+              writer.write(value);
+            }
+          } finally {
+            reader.releaseLock();
+          }
+
+          if (!failedBeforeOutput && emittedContent) {
+            return;
+          }
+        } catch (error) {
+          console.error(`[MoveiBot] Candidate ${i + 1}/${modelChain.length} threw:`, error);
+          if (emittedContent) return;
+        }
       }
-    }
-  }
 
-  return createStaticTextStreamResponse(
-    locale === 'id'
-      ? 'MoveiBot sedang menerima trafik tinggi. Mohon coba kembali beberapa saat lagi, atau gunakan Discover Studio untuk menyaring katalog secara langsung.'
-      : 'MoveiBot is experiencing high demand right now. Please try again shortly, or explore Discover Studio for immediate filtering.'
-  );
+      const fallbackMsg =
+        locale === 'id'
+          ? 'MoveiBot sedang menerima trafik tinggi. Mohon coba kembali beberapa saat lagi, atau gunakan Discover Studio untuk menyaring katalog secara langsung.'
+          : 'MoveiBot is experiencing high demand right now. Please try again shortly, or explore Discover Studio for immediate filtering.';
+      const id = `fallback-${Date.now()}`;
+      writer.write({ type: 'text-start', id });
+      writer.write({ type: 'text-delta', id, delta: fallbackMsg });
+      writer.write({ type: 'text-end', id });
+    },
+  });
+
+  return createUIMessageStreamResponse({ stream });
 }
