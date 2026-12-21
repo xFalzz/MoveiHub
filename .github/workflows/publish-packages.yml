@@ -1,0 +1,78 @@
+name: Publish MoveiHub Packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional version tag override (e.g. v5.0.0)"
+        required: false
+        default: "latest"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-npm-sdk:
+    name: Publish @xfalzz/moveihub-sdk to GitHub Packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@xfalzz"
+
+      - name: Test SDK before publishing
+        working-directory: packages/moveihub-sdk
+        run: node --test test.mjs
+
+      - name: Publish @xfalzz/moveihub-sdk (skip gracefully if version already published)
+        working-directory: packages/moveihub-sdk
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          if npm view "@xfalzz/moveihub-sdk@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "@xfalzz/moveihub-sdk@${PKG_VER} is already published on GitHub Packages."
+          else
+            npm publish --access public
+          fi
+
+  publish-docker-ghcr:
+    name: Build & Push MoveiHub Container to GHCR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/xfalzz/moveihub
+          tags: |
+            type=ref,event=tag
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      - name: Build and push MoveiHub production container
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/moveihub

@@ -200,6 +200,39 @@ npm run build
 
 ---
 
+## Packages & Container Registry
+
+MoveiHub publishes two official packages automatically via GitHub Actions on every release:
+
+| Package | Registry | Purpose |
+| :--- | :--- | :--- |
+| **`@xfalzz/moveihub-sdk`** | [GitHub Packages (npm)](https://github.com/xFalzz/MoveiHub/packages) | Zero-dependency ESM SDK (`MoveiHubClient`, Taste DNA scorer, Bunny Stream Path Token V2 signer) with full TypeScript declarations (`packages/moveihub-sdk/`). |
+| **`ghcr.io/xfalzz/moveihub`** | [GitHub Container Registry](https://github.com/xFalzz/MoveiHub/packages) | Hardened multi-stage Node 22 Alpine production container image with Prisma Client & healthcheck (`Dockerfile`). |
+
+```bash
+# Install the official MoveiHub SDK from GitHub Packages
+npm install @xfalzz/moveihub-sdk --registry=https://npm.pkg.github.com
+
+# Pull and run the production Docker container
+docker pull ghcr.io/xfalzz/moveihub:latest
+docker compose up -d
+```
+
+---
+
+## Polyglot Media-Ops & Database Engineering Toolkit
+
+| Layer | Language | Location | Capabilities |
+| :--- | :--- | :--- | :--- |
+| **Web Platform** | TypeScript + CSS | `app/`, `features/`, `app/styles/` | Next.js App Router, RSC, Native Cinema Player, PWA, modular Noir Celluloid stylesheets |
+| **SDK & Audits** | JavaScript (ESM) | `packages/moveihub-sdk/`, `scripts/` | Public API client, catalog governance audit, PWA PNG/SW verifier, Bunny HLS CLI |
+| **Media Operations** | Python 3.12 | `tools/media_ops/` | WebVTT validator & SRT converter, catalog analytics, Taste DNA benchmark, TMDB & HLS probes |
+| **Edge Token Signer** | Go 1.22 | `tools/stream-signer/` | Constant-time Bunny Stream Path Token V2 CLI & HTTP sidecar (`go test -race ./...`) |
+| **Data & Governance** | PL/pgSQL & SQL | `prisma/sql/` | Screening analytics views, CC BY-NC-SA triggers, atomic DMCA takedown, bilingual FTS, RLS |
+| **DevOps Runbooks** | Bash & Docker | `scripts/ops/`, `Dockerfile` | Production route/header healthcheck, Neon DB deploy, release preflight gate |
+
+---
+
 ## Project Documentation
 
 - **[docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md)** — Complete *Noir Celluloid & Projector Gold* visual specification, spacing rhythm, and accessibility standards.

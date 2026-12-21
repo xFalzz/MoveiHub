@@ -1,0 +1,47 @@
+{
+  "name": "@xfalzz/moveihub-sdk",
+  "version": "1.0.0",
+  "description": "Official zero-dependency JavaScript/TypeScript SDK for MoveiHub Cinema Intelligence, Screening Room authorization, Taste DNA scoring, and Bunny Stream Path Token V2 signing.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./taste-dna": "./lib/taste-dna.js",
+    "./signer": "./lib/signer.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "keywords": [
+    "moveihub",
+    "cinema",
+    "streaming",
+    "tmdb",
+    "hls",
+    "bunny-stream",
+    "sdk"
+  ],
+  "author": "xFalzz",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xFalzz/MoveiHub.git",
+    "directory": "packages/moveihub-sdk"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
