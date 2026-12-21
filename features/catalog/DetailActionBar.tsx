@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Bookmark, Check, Play, Share2, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeftRight, Bookmark, Check, Play, Share2 } from 'lucide-react';
 import type { MediaType } from '@/lib/tmdb/types';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useWatchlist } from '@/features/watchlist/WatchlistContext';
 import { useTrailer } from '@/features/catalog/TrailerContext';
 import { useMoveiBot } from '@/features/ai-agents/MoveiBotContext';
+import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 interface DetailActionBarProps {
   id: number;
@@ -52,7 +54,7 @@ export function DetailActionBar({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${title} — MoveiHub`,
+          title: `${title} | MoveiHub`,
           text: `Explore ${title} (${releaseYear || 'Cinema'}) on MoveiHub`,
           url: shareUrl,
         });
@@ -121,11 +123,19 @@ export function DetailActionBar({
             { id, mediaType, title, year: releaseYear }
           )
         }
-        className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-4 text-sm font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+        className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/15 bg-white/[0.05] px-4 text-sm font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
       >
-        <Sparkles className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
+        <ConciergeMark className="h-4 w-4 text-[#E5A93C]" />
         <span>{dict.detail.askAi}</span>
       </button>
+
+      <Link
+        href={`/compare?a=${mediaType}:${id}`}
+        className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/15 bg-white/[0.05] px-4 text-sm font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+      >
+        <ArrowLeftRight className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
+        <span>Compare</span>
+      </Link>
 
       <button
         type="button"

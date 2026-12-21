@@ -15,7 +15,6 @@ import {
   Play,
   RotateCcw,
   Send,
-  Sparkles,
   Star,
   Trash2,
   Tv,
@@ -26,6 +25,7 @@ import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useWatchlist } from '@/features/watchlist/WatchlistContext';
 import { useTrailer } from '@/features/catalog/TrailerContext';
 import { useMoveiBot } from '@/features/ai-agents/MoveiBotContext';
+import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 interface WatchProvidersToolOutput {
   id: number;
@@ -44,7 +44,7 @@ interface CatalogToolOutput {
 }
 
 const QUICK_PROMPTS = [
-  'Top 4 mind-bending sci-fi films rated above 7.8',
+  'Top 4 cerebral sci-fi films rated above 7.8',
   'Film thriller atau horor Indonesia terbaik',
   'What movies are trending globally this week?',
   'Where can I stream Interstellar legally?',
@@ -56,10 +56,10 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
   const saved = isInWatchlist(item.id, item.mediaType);
 
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-[#0B0B0F] p-2.5 hairline transition-colors hover:border-[#E5A93C]/45">
+    <div className="flex items-center gap-3 rounded-[10px] bg-[#0B0B0F] p-2.5 hairline transition-colors hover:border-[#E5A93C]/45">
       <Link
         href={`/${item.mediaType}/${item.id}`}
-        className="relative h-16 w-11 shrink-0 overflow-hidden rounded-md bg-[#181820]"
+        className="relative h-16 w-11 shrink-0 overflow-hidden rounded-[6px] bg-[#181820]"
       >
         <Image
           src={getPosterUrl(item.posterPath, 'w185')}
@@ -77,23 +77,23 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
         >
           {item.title}
         </Link>
-        <div className="mt-0.5 flex items-center gap-2 font-mono text-[10px] tabular-nums text-[#A6A29A]">
+        <div className="mt-0.5 flex items-center gap-2 font-mono text-[11px] tabular-nums text-[#A6A29A]">
           <span>{item.year || 'TBA'}</span>
-          <span>•</span>
+          <span>·</span>
           <span className="uppercase">{item.mediaType}</span>
           {item.rating > 0 && (
             <span className="inline-flex items-center gap-0.5 text-[#F5F2EB]">
-              <Star className="h-2.5 w-2.5 fill-[#E5A93C] text-[#E5A93C]" aria-hidden="true" />
+              <Star className="h-3 w-3 fill-[#E5A93C] text-[#E5A93C]" aria-hidden="true" />
               {item.rating.toFixed(1)}
             </span>
           )}
         </div>
         {item.overview && (
-          <p className="mt-1 line-clamp-1 text-[11px] text-[#726F69]">{item.overview}</p>
+          <p className="mt-1 line-clamp-1 text-xs text-[#9A968E]">{item.overview}</p>
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={() =>
@@ -104,9 +104,9 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
             })
           }
           aria-label={`Play trailer for ${item.title}`}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#E5A93C] text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-[#E5A93C] text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
         >
-          <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
+          <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -120,17 +120,17 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
               rating: item.rating,
             })
           }
-          aria-label={saved ? `Remove ${item.title} from Watchlist` : `Save ${item.title} to Watchlist`}
-          className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
+          aria-label={saved ? `Remove ${item.title} from Vault` : `Save ${item.title} to Vault`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border transition-colors ${
             saved
               ? 'border-[#E5A93C]/50 bg-[#E5A93C]/15 text-[#E5A93C]'
               : 'border-white/10 bg-white/[0.04] text-[#F5F2EB] hover:border-white/25'
           }`}
         >
           {saved ? (
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            <Check className="h-4 w-4" aria-hidden="true" />
           ) : (
-            <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+            <Bookmark className="h-4 w-4" aria-hidden="true" />
           )}
         </button>
       </div>
@@ -146,12 +146,12 @@ function ProvidersCard({ output }: { output: WatchProvidersToolOutput }) {
     output.buy.length > 0;
 
   return (
-    <div className="rounded-xl bg-[#0B0B0F] p-3.5 text-xs hairline">
+    <div className="rounded-[10px] bg-[#0B0B0F] p-3.5 text-xs hairline">
       <div className="flex items-center justify-between gap-2">
         <p className="inline-flex items-center gap-1.5 font-semibold text-[#F5F2EB]">
           <Tv className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
           <span>
-            {output.title} • {output.region}
+            {output.title} ({output.region})
           </span>
         </p>
         {output.link && (
@@ -159,7 +159,7 @@ function ProvidersCard({ output }: { output: WatchProvidersToolOutput }) {
             href={output.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#E5A93C] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#E5A93C] hover:underline"
           >
             <span>JustWatch</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -168,7 +168,7 @@ function ProvidersCard({ output }: { output: WatchProvidersToolOutput }) {
       </div>
 
       {hasProviders ? (
-        <div className="mt-2.5 space-y-1.5 text-[11px] text-[#A6A29A]">
+        <div className="mt-2.5 space-y-1.5 text-xs text-[#A6A29A]">
           {output.stream.length > 0 && (
             <p>
               <strong className="text-[#F5F2EB]">Stream:</strong> {output.stream.join(', ')}
@@ -191,23 +191,19 @@ function ProvidersCard({ output }: { output: WatchProvidersToolOutput }) {
           )}
         </div>
       ) : (
-        <p className="mt-2 text-[11px] text-[#A6A29A]">
-          No legal streaming providers indexed for region {output.region} right now.
+        <p className="mt-2 text-xs text-[#A6A29A]">
+          No legal streaming providers listed for region {output.region} right now.
         </p>
       )}
     </div>
   );
 }
 
-export function MoveiBotChatCore({
-  compact = false,
-}: {
-  compact?: boolean;
-}) {
+export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
   const { region, locale } = usePreferences();
   const { activeTitle, pendingPrompt, consumePendingPrompt } = useMoveiBot();
   const [input, setInput] = useState('');
-  const [providerBadge, setProviderBadge] = useState<string>('Gemini Agent Ready');
+  const [isAvailable, setIsAvailable] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const contextRef = useRef({ region, locale, activeTitle });
@@ -235,13 +231,9 @@ export function MoveiBotChatCore({
   useEffect(() => {
     fetch('/api/ai/status')
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { configured?: boolean; provider?: string; modelId?: string } | null) => {
-        if (!data?.configured) {
-          setProviderBadge('Add Gemini API Key');
-        } else if (data.provider === 'gemini') {
-          setProviderBadge(`Gemini • ${data.modelId}`);
-        } else {
-          setProviderBadge(`Active • ${data.modelId}`);
+      .then((data: { available?: boolean } | null) => {
+        if (data && typeof data.available === 'boolean') {
+          setIsAvailable(data.available);
         }
       })
       .catch(() => {});
@@ -272,18 +264,23 @@ export function MoveiBotChatCore({
 
   return (
     <div className="flex h-full flex-col">
-      {/* Status Strip */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0B0B0F] px-4 py-2.5 text-[11px]">
+      {/* Proprietary Status Strip (Zero Engine Disclosure) */}
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0B0B0F] px-4 py-2.5 text-xs">
         <div className="flex items-center gap-2 text-[#A6A29A]">
-          <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
-          <span className="font-mono text-[#F5F2EB]">{providerBadge}</span>
-          <span className="hidden text-[#726F69] sm:inline">• Region {region}</span>
+          <span
+            className={`h-2 w-2 rounded-full ${isAvailable ? 'bg-[#10B981]' : 'bg-[#E5A93C]'}`}
+            aria-hidden="true"
+          />
+          <span className="font-medium text-[#F5F2EB]">
+            {isAvailable ? 'MoveiBot Concierge Active' : 'Concierge Standby'}
+          </span>
+          <span className="hidden text-[#9A968E] sm:inline">· Region {region}</span>
         </div>
 
         <div className="flex items-center gap-2">
           {activeTitle && (
-            <span className="hidden max-w-[180px] truncate rounded bg-[#E5A93C]/15 px-2 py-0.5 font-mono text-[10px] text-[#E5A93C] sm:inline">
-              Context: {activeTitle.title}
+            <span className="hidden max-w-[180px] truncate rounded-md bg-[#E5A93C]/15 px-2 py-0.5 text-xs text-[#E5A93C] sm:inline">
+              Viewing: {activeTitle.title}
             </span>
           )}
           {messages.length > 0 && (
@@ -291,7 +288,7 @@ export function MoveiBotChatCore({
               type="button"
               onClick={() => setMessages([])}
               aria-label="Clear conversation"
-              className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-[#A6A29A] transition-colors hover:bg-white/5 hover:text-[#F5F2EB]"
+              className="inline-flex h-10 items-center gap-1 rounded-md px-2.5 text-[#A6A29A] transition-colors hover:bg-white/5 hover:text-[#F5F2EB]"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Clear</span>
@@ -307,15 +304,13 @@ export function MoveiBotChatCore({
       >
         {messages.length === 0 ? (
           <div className="mx-auto max-w-xl space-y-5 py-6 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#E5A93C]/15 text-[#E5A93C]">
-              <Sparkles className="h-6 w-6" aria-hidden="true" />
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[10px] bg-[#E5A93C]/15 text-[#E5A93C]">
+              <ConciergeMark className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-[#F5F2EB]">
-                MoveiBot Cinema Concierge
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#A6A29A] sm:text-sm">
-                Connected live to TMDB catalog tools and regional streaming lookup ({region}). Ask in English or Bahasa Indonesia.
+              <h3 className="text-lg font-bold text-[#F5F2EB]">MoveiBot Cinema Concierge</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#A6A29A]">
+                Curated recommendations, spoiler-safe breakdowns, and legal regional streaming lookup ({region}) in English or Bahasa Indonesia.
               </p>
             </div>
 
@@ -325,7 +320,7 @@ export function MoveiBotChatCore({
                   key={q}
                   type="button"
                   onClick={() => sendMessage({ text: q })}
-                  className="rounded-xl bg-[#181820] px-3.5 py-3 text-xs leading-snug text-[#F5F2EB] hairline transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+                  className="min-h-12 rounded-[10px] bg-[#181820] px-3.5 py-3 text-xs leading-snug text-[#F5F2EB] hairline transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
                 >
                   {q}
                 </button>
@@ -338,9 +333,9 @@ export function MoveiBotChatCore({
             return (
               <div
                 key={message.id}
-                className={`flex flex-col gap-2 ${isUser ? 'items-end' : 'items-start'}`}
+                className={`flex flex-col gap-1.5 ${isUser ? 'items-end' : 'items-start'}`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#726F69]">
+                <span className="text-xs font-medium text-[#9A968E]">
                   {isUser ? 'You' : 'MoveiBot'}
                 </span>
 
@@ -361,7 +356,6 @@ export function MoveiBotChatCore({
                       );
                     }
 
-                    // Render live TMDB catalog tool outputs as interactive clickable cards
                     if (
                       part.type === 'tool-searchCatalog' ||
                       part.type === 'tool-discoverCatalog' ||
@@ -373,15 +367,9 @@ export function MoveiBotChatCore({
                       };
                       if (toolPart.state === 'output-available' && toolPart.output?.titles?.length) {
                         return (
-                          <div
-                            key={`${message.id}-cards-${partIndex}`}
-                            className="space-y-2 pt-1"
-                          >
+                          <div key={`${message.id}-cards-${partIndex}`} className="space-y-2 pt-1">
                             {toolPart.output.titles.map((card) => (
-                              <ChatCinemaCard
-                                key={`${card.mediaType}-${card.id}`}
-                                item={card}
-                              />
+                              <ChatCinemaCard key={`${card.mediaType}-${card.id}`} item={card} />
                             ))}
                           </div>
                         );
@@ -390,10 +378,10 @@ export function MoveiBotChatCore({
                         return (
                           <div
                             key={`${message.id}-load-${partIndex}`}
-                            className="inline-flex items-center gap-2 rounded-lg bg-[#0B0B0F] px-3 py-1.5 font-mono text-[11px] text-[#E5A93C]"
+                            className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0F] px-3 py-1.5 text-xs text-[#E5A93C]"
                           >
                             <Film className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
-                            <span>Querying live TMDB catalog...</span>
+                            <span>Searching cinema archive...</span>
                           </div>
                         );
                       }
@@ -415,10 +403,10 @@ export function MoveiBotChatCore({
                       return (
                         <div
                           key={`${message.id}-prov-load-${partIndex}`}
-                          className="inline-flex items-center gap-2 rounded-lg bg-[#0B0B0F] px-3 py-1.5 font-mono text-[11px] text-[#E5A93C]"
+                          className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0F] px-3 py-1.5 text-xs text-[#E5A93C]"
                         >
                           <Tv className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
-                          <span>Checking legal streaming platforms...</span>
+                          <span>Verifying licensed platforms...</span>
                         </div>
                       );
                     }
@@ -429,10 +417,10 @@ export function MoveiBotChatCore({
                         return (
                           <div
                             key={`${message.id}-det-load-${partIndex}`}
-                            className="inline-flex items-center gap-2 rounded-lg bg-[#0B0B0F] px-3 py-1.5 font-mono text-[11px] text-[#E5A93C]"
+                            className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0F] px-3 py-1.5 text-xs text-[#E5A93C]"
                           >
                             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                            <span>Inspecting film dossier...</span>
+                            <span>Inspecting title dossier...</span>
                           </div>
                         );
                       }
@@ -454,15 +442,15 @@ export function MoveiBotChatCore({
         )}
 
         {error && (
-          <div className="flex items-start justify-between gap-3 rounded-xl border border-[#D9465F]/40 bg-[#D9465F]/10 p-3.5 text-xs text-[#F5F2EB]">
+          <div className="flex items-start justify-between gap-3 rounded-[10px] border border-[#D9465F]/40 bg-[#D9465F]/10 p-3.5 text-xs text-[#F5F2EB]">
             <div className="flex items-start gap-2">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D9465F]" aria-hidden="true" />
-              <span>{error.message || 'MoveiBot could not complete this request.'}</span>
+              <span>MoveiBot could not complete this request right now. Please try again.</span>
             </div>
             <button
               type="button"
               onClick={() => regenerate()}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 px-2.5 py-1 font-semibold hover:bg-white/20"
+              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md bg-white/10 px-3 font-semibold hover:bg-white/20"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>Retry</span>
@@ -471,13 +459,16 @@ export function MoveiBotChatCore({
         )}
       </div>
 
-      {/* Prompt Composer */}
+      {/* Composer */}
       <form
         onSubmit={handleSubmit}
         className="border-t border-white/[0.08] bg-[#0B0B0F] p-3 sm:p-4"
       >
         <div className="flex items-center gap-2">
-          <label htmlFor={compact ? 'moveibot-drawer-input' : 'moveibot-studio-input'} className="sr-only">
+          <label
+            htmlFor={compact ? 'moveibot-drawer-input' : 'moveibot-studio-input'}
+            className="sr-only"
+          >
             Ask MoveiBot for movie or TV recommendations
           </label>
           <input
@@ -485,16 +476,16 @@ export function MoveiBotChatCore({
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask for mood picks, streaming platforms, or spoiler-free analysis..."
+            placeholder="Ask for mood curation, comparisons, or legal streaming..."
             disabled={isBusy}
-            maxLength={600}
-            className="h-12 flex-1 rounded-xl border border-white/15 bg-[#101015] px-4 text-sm text-[#F5F2EB] placeholder-[#726F69] focus:border-[#E5A93C] focus:outline-none disabled:opacity-60"
+            maxLength={800}
+            className="h-12 flex-1 rounded-md border border-white/15 bg-[#101015] px-4 text-sm text-[#F5F2EB] placeholder-[#9A968E] focus:border-[#E5A93C] focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={isBusy || !input.trim()}
             aria-label="Send message to MoveiBot"
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E5A93C] text-[#09090B] transition-colors hover:bg-[#F2BE5C] disabled:opacity-40"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[#E5A93C] text-[#09090B] transition-colors hover:bg-[#F2BE5C] disabled:opacity-40"
           >
             {isBusy ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

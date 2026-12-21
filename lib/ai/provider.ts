@@ -4,39 +4,44 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';
 import { getServerEnv } from '@/lib/env';
 
-export interface ResolvedAiModel {
-  provider: 'gemini' | 'openai';
-  modelId: string;
-  model: LanguageModel;
-}
-
 /**
- * Resolves the primary MoveiBot LLM provider.
- * Prefers Google Gemini when GOOGLE_GENERATIVE_AI_API_KEY / GEMINI_API_KEY is configured,
- * and falls back seamlessly to OpenAI if only OPENAI_API_KEY is present.
+ * Resolves an ordered, high-availability Gemini-first model chain.
+ * - Primary: configured MOVEIHUB_AI_MODEL or gemini-2.5-flash
+ * - Secondary (high-throughput quota resilience): gemini-2.5-flash-lite
+ * - Tertiary: gemini-2.0-flash
+ * - Emergency failover: OpenAI gpt-4o-mini (only if configured)
+ *
+ * Internal model identifiers and providers are never returned to clients.
  */
-export function resolveConciergeModel(): ResolvedAiModel | null {
-  const { geminiApiKey, openaiApiKey } = getServerEnv();
+export function resolveConciergeModelChain(): LanguageModel[] {
+  const { geminiApiKey, preferredAiModel, openaiApiKey } = getServerEnv();
+  const chain: LanguageModel[] = [];
 
   if (geminiApiKey) {
     const google = createGoogleGenerativeAI({ apiKey: geminiApiKey });
-    const modelId = 'gemini-2.5-flash';
-    return {
-      provider: 'gemini',
-      modelId,
-      model: google(modelId),
-    };
+    const geminiCandidates = Array.from(
+      new Set([
+        ...(preferredAiModel ? [preferredAiModel] : []),
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+      ])
+    );
+
+    for (const modelId of geminiCandidates) {
+      chain.push(google(modelId));
+    }
   }
 
   if (openaiApiKey) {
     const openai = createOpenAI({ apiKey: openaiApiKey });
-    const modelId = 'gpt-4o-mini';
-    return {
-      provider: 'openai',
-      modelId,
-      model: openai(modelId),
-    };
+    chain.push(openai('gpt-4o-mini'));
   }
 
-  return null;
+  return chain;
+}
+
+export function isConciergeAvailable(): boolean {
+  const { geminiApiKey, openaiApiKey } = getServerEnv();
+  return Boolean(geminiApiKey || openaiApiKey);
 }

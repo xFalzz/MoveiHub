@@ -72,7 +72,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 name="q"
                 defaultValue={query}
                 placeholder="Search movies, series, actors, directors..."
-                className="h-12 w-full rounded-xl border border-white/15 bg-[#101015] pl-11 pr-4 text-sm text-[#F5F2EB] placeholder-[#726F69] focus:border-[#E5A93C] focus:outline-none"
+                className="h-12 w-full rounded-md border border-white/15 bg-[#101015] pl-11 pr-4 text-sm text-[#F5F2EB] placeholder-[#9A968E] focus:border-[#E5A93C] focus:outline-none"
               />
             </div>
             <button
@@ -111,7 +111,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         {!query ? (
           <div className="mt-12 rounded-2xl bg-[#101015] p-10 text-center hairline">
             <p className="text-sm text-[#A6A29A]">
-              Enter a title, director, actor, or franchise above—or press{' '}
+              Enter a title, director, actor, or franchise above, or press{' '}
               <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#F5F2EB]">
                 Ctrl+K
               </kbd>{' '}

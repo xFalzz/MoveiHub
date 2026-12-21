@@ -1,26 +1,28 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Check, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 export const metadata: Metadata = {
-  title: 'MoveiHub Pro — Membership & Roadmap',
+  title: 'MoveiHub Pro Membership',
   description:
-    'Compare MoveiHub Free access with upcoming MoveiHub Pro cloud sync, unlimited Gemini AI agents, release alerts, and Taste DNA analytics.',
+    'Compare MoveiHub Free access with upcoming MoveiHub Pro cloud sync, release alerts, expanded curation, and multi-device Taste DNA.',
+  alternates: { canonical: '/pro' },
 };
 
 export default function ProPage() {
   const tiers = [
     {
       name: 'Cinema Free',
-      badge: 'Live Now',
+      badge: 'Available Now',
       price: 'Free',
-      description: 'Complete access to the global film & TV archive, trailers, and local watchlist.',
+      description: 'Complete access to global film and series intelligence, comparisons, trailers, and your local vault.',
       features: [
-        'Full Movies, TV Series, Cast & Crew catalog',
-        'In-app official trailer theater & regional Where to Watch',
-        'Multi-filter Discover Studio & Cmd+K instant search',
-        'Browser-persisted Watchlist with JSON export/import',
-        'MoveiBot Gemini AI concierge (fair-use rate limit)',
+        'Full Movies, Series, Cast & Crew dossiers',
+        'Head-to-head Compare Studio & Multi-Filter Discover',
+        'In-app official trailer screening & regional Where to Watch',
+        'Personal Vault, Taste DNA analytics & JSON export/import',
+        'MoveiBot Concierge access (fair-use rate limits)',
       ],
       ctaLabel: 'Start Exploring',
       ctaHref: '/discover',
@@ -28,17 +30,17 @@ export default function ProPage() {
     },
     {
       name: 'MoveiHub Pro',
-      badge: 'Phase 3 — Coming Soon',
-      price: 'Roadmap',
-      description: 'For dedicated cinephiles seeking cross-device Prisma cloud sync and deeper AI curation.',
+      badge: 'Upcoming Membership',
+      price: 'Coming Soon',
+      description: 'Designed for dedicated cinephiles seeking cloud-synced vaults, instant release alerts, and extended curation.',
       features: [
         'Everything in Cinema Free',
-        'Cross-device Cloud Watchlist & Custom Lists via Prisma PostgreSQL',
-        'Real-time OTT streaming & theatrical release alerts',
-        'Higher Gemini AI Agent quota + Taste DNA & Movie Night Matcher',
-        'Multimodal "Snap & Find" Vision scene lookup (Phase 4)',
+        'Cross-device cloud vault & shareable custom collections',
+        'Automated OTT streaming arrival & theatrical release alerts',
+        'Extended MoveiBot Concierge priority & Group Movie Night Matcher',
+        'Deep annual Cinema Wrapped & Taste DNA archive',
       ],
-      ctaLabel: 'Try MoveiBot AI Today',
+      ctaLabel: 'Explore MoveiBot Now',
       ctaHref: '/ai',
       highlighted: true,
     },
@@ -48,15 +50,15 @@ export default function ProPage() {
     <div className="min-h-screen bg-[#070709] pt-28 pb-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Sustainable Media-Tech Model</span>
-          </p>
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#E5A93C]">
+            <ConciergeMark className="h-4 w-4" />
+            <span>Membership</span>
+          </div>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-            MoveiHub Membership
+            MoveiHub Plans
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#A6A29A] sm:text-base">
-            Core cinema discovery stays free and accessible globally. MoveiHub Pro introduces cloud synchronization, automated streaming alerts, and expanded Gemini AI capabilities as Phase 3 launches.
+            Core cinema discovery, title comparisons, and legal streaming lookups remain free globally. MoveiHub Pro will unlock cloud synchronization and automated streaming alerts.
           </p>
         </div>
 
@@ -64,17 +66,15 @@ export default function ProPage() {
           {tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`flex flex-col justify-between rounded-2xl p-8 ${
-                tier.highlighted
-                  ? 'bg-[#101015] hairline-gold'
-                  : 'bg-[#101015] hairline'
+              className={`flex flex-col justify-between rounded-2xl bg-[#101015] p-8 ${
+                tier.highlighted ? 'hairline-gold' : 'hairline'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-2xl font-bold text-[#F5F2EB]">{tier.name}</h2>
                   <span
-                    className={`rounded-md px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
                       tier.highlighted
                         ? 'bg-[#E5A93C]/20 text-[#E5A93C]'
                         : 'bg-white/5 text-[#A6A29A]'
@@ -104,7 +104,7 @@ export default function ProPage() {
 
               <Link
                 href={tier.ctaHref}
-                className={`mt-8 inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-sm font-bold transition-colors ${
+                className={`mt-8 inline-flex min-h-12 items-center justify-center rounded-md px-6 text-sm font-bold transition-colors ${
                   tier.highlighted
                     ? 'bg-[#E5A93C] text-[#09090B] hover:bg-[#F2BE5C]'
                     : 'border border-white/15 bg-white/[0.04] text-[#F5F2EB] hover:border-white/30'

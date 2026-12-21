@@ -7,9 +7,10 @@ import { getRequestPreferences } from '@/lib/i18n/server';
 import { WatchTrailersGrid } from '@/features/watch/WatchTrailersGrid';
 
 export const metadata: Metadata = {
-  title: 'Watch Hub — Official Trailers & Legal Streaming Guide',
+  title: 'Watch Hub: Official Trailers & Legal Streaming Guide',
   description:
     'Watch official cinema trailers in-app and discover legal streaming availability across Netflix, Disney+, Prime Video, Vidio, and Apple TV+.',
+  alternates: { canonical: '/watch' },
 };
 
 export default async function WatchHubPage() {
@@ -63,7 +64,7 @@ export default async function WatchHubPage() {
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#A6A29A]">
                     OTT
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#726F69] transition-colors group-hover:text-[#E5A93C]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-[#9A968E] transition-colors group-hover:text-[#E5A93C]" aria-hidden="true" />
                 </div>
                 <p className="text-base font-bold text-[#F5F2EB] group-hover:text-[#E5A93C]">
                   {provider.name}
@@ -90,9 +91,9 @@ export default async function WatchHubPage() {
         <section className="rounded-2xl bg-[#101015] p-6 hairline-gold sm:p-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#E5A93C]">
                 <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Roadmap — Phase 4 Licensed Screening</span>
+                <span>Upcoming Licensed Screening Room</span>
               </p>
               <h2 className="mt-2 font-serif text-3xl italic text-[#F5F2EB]">
                 MoveiHub Indie &amp; Restored Classics

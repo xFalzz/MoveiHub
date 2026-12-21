@@ -1,0 +1,29 @@
+# MoveiHub
+
+> MoveiHub is a global cinema intelligence, comparison, and legal streaming discovery platform. It helps audiences evaluate movies, television series, and filmmakers, watch official trailers, locate licensed streaming availability by region, analyze their personal cinema taste, and consult MoveiBot Concierge for spoiler-safe recommendations.
+
+## Core Destinations
+
+- [Home](https://moveihub.vercel.app/): Curated global cinema spotlight, weekly Top 10 charts, regional streaming shortcuts, editorial anthologies, television highlights, and upcoming theatrical calendar.
+- [Discover Studio](https://moveihub.vercel.app/discover): Multi-filter catalog search across movies and TV series by genre, decade, audience score, original language, and regional OTT platform.
+- [Compare Studio](https://moveihub.vercel.app/compare): Head-to-head comparison of any two movies or TV series across ratings, runtime, box office return, genres, creative credits, and regional streaming platforms.
+- [Movies Index](https://moveihub.vercel.app/movies/trending): Trending, Popular, Top Rated, Now Playing, and Upcoming feature films.
+- [TV Series Index](https://moveihub.vercel.app/tv-shows/trending): Trending, Popular, Top Rated, and Airing Today television series with full season and episode guides.
+- [Curated Collections](https://moveihub.vercel.app/collections): Editorial anthologies covering sci-fi mysteries, Indonesian cinema, Korean thrillers, animation auteurs, prestige TV, and late-night horror.
+- [Legal Watch Hub](https://moveihub.vercel.app/watch): Official theatrical trailers theater and regional legal streaming directory.
+- [Personal Watchlist & Taste DNA](https://moveihub.vercel.app/watchlist): Status tracking, Taste DNA preference breakdown, Tonight's Pick roulette, and portable JSON backup.
+- [MoveiBot Concierge](https://moveihub.vercel.app/ai): Interactive cinema advisor for mood-based curation, spoiler-safe plot guidance, and regional availability checks.
+
+## Platform & Governance
+
+- [About MoveiHub](https://moveihub.vercel.app/about): Platform manifesto and editorial standards.
+- [Membership](https://moveihub.vercel.app/pro): Free platform access and upcoming MoveiHub Pro features.
+- [Partners & API](https://moveihub.vercel.app/developers): Public partner overview and discovery integration roadmap.
+- [Privacy Policy](https://moveihub.vercel.app/legal/privacy): Data minimization and privacy governance.
+- [Terms of Service](https://moveihub.vercel.app/legal/terms): Legal streaming commitment and fair-use terms.
+
+## Attribution & Editorial Policy
+
+- Catalog metadata and audience ratings are attributed explicitly to TMDB.
+- Regional streaming, rent, and purchase availability is sourced via JustWatch through TMDB.
+- MoveiHub strictly supports licensed streaming platforms and official studio trailers; it does not host or link to unauthorized streams.

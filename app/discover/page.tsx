@@ -8,9 +8,10 @@ import { MediaCard } from '@/features/catalog/MediaCard';
 import { PaginationBar } from '@/components/ui/PaginationBar';
 
 export const metadata: Metadata = {
-  title: 'Discover Cinema — Multi-Filter Explorer',
+  title: 'Discover Cinema: Multi-Filter Explorer',
   description:
     'Filter thousands of movies and TV series by genre, decade, rating, language, and legal streaming platform.',
+  alternates: { canonical: '/discover' },
 };
 
 interface DiscoverPageProps {

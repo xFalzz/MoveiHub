@@ -17,10 +17,11 @@ export async function generateMetadata({ params }: PersonPageProps): Promise<Met
   if (!person) return { title: 'Person Not Found' };
 
   return {
-    title: `${person.name} — Filmography & Profile`,
+    title: `${person.name}: Filmography & Profile`,
     description:
       person.biography?.slice(0, 160) ||
       `Explore movies, television credits, and biography of ${person.name} on MoveiHub.`,
+    alternates: { canonical: `/person/${id}` },
   };
 }
 

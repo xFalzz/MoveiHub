@@ -53,7 +53,7 @@ export default async function CollectionsIndexPage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#101015] via-[#101015]/40 to-transparent" />
-                  <span className="absolute left-5 top-5 rounded-md bg-black/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5A93C] backdrop-blur-sm hairline">
+                  <span className="absolute left-5 top-5 rounded-md bg-[#070709]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E5A93C] hairline">
                     {col.eyebrow}
                   </span>
                 </div>
@@ -64,7 +64,7 @@ export default async function CollectionsIndexPage() {
                       {col.title}
                     </h2>
                     <p className="mt-2 text-sm text-[#A6A29A]">{col.subtitle}</p>
-                    <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#726F69]">
+                    <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#9A968E]">
                       {col.editorialNote}
                     </p>
                   </div>

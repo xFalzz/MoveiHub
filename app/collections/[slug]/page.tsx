@@ -19,8 +19,9 @@ export async function generateMetadata({ params }: CollectionSlugProps): Promise
   const col = CURATED_COLLECTIONS.find((c) => c.slug === slug);
   if (!col) return { title: 'Collection Not Found' };
   return {
-    title: `${col.title} — Curated Collection`,
+    title: `${col.title}: Curated Collection`,
     description: col.editorialNote,
+    alternates: { canonical: `/collections/${col.slug}` },
   };
 }
 

@@ -237,7 +237,7 @@ export function DiscoverFilterBar({
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleGenre(genre.id)}
-                className={`min-h-9 rounded-md px-3 text-xs font-medium transition-colors ${
+                className={`min-h-11 rounded-md px-3.5 text-xs font-medium transition-colors ${
                   active
                     ? 'bg-[#E5A93C] font-bold text-[#09090B]'
                     : 'border border-white/10 bg-white/[0.03] text-[#A6A29A] hover:border-white/25 hover:text-[#F5F2EB]'

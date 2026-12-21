@@ -1,19 +1,13 @@
 import { NextResponse } from 'next/server';
-import { resolveConciergeModel } from '@/lib/ai/provider';
+import { isConciergeAvailable } from '@/lib/ai/provider';
 
+/**
+ * Public availability check only.
+ * Intentionally reveals zero model IDs, AI vendors, or infrastructure metadata.
+ */
 export async function GET() {
-  const resolved = resolveConciergeModel();
-  if (!resolved) {
-    return NextResponse.json({
-      configured: false,
-      provider: null,
-      modelId: null,
-    });
-  }
-
-  return NextResponse.json({
-    configured: true,
-    provider: resolved.provider,
-    modelId: resolved.modelId,
-  });
+  return NextResponse.json(
+    { available: isConciergeAvailable() },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }

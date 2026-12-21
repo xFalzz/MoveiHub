@@ -38,8 +38,9 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
   return {
     title: fullTitle,
     description,
+    alternates: { canonical: `/movie/${id}` },
     openGraph: {
-      title: `${fullTitle} — MoveiHub`,
+      title: `${fullTitle} | MoveiHub`,
       description,
       type: 'video.movie',
       images: movie.backdrop_path
@@ -74,21 +75,33 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Movie',
-    name: title,
-    description: movie.overview,
-    datePublished: movie.release_date,
-    image: movie.poster_path ? getPosterUrl(movie.poster_path, 'w780') : undefined,
-    director: directors.map((d) => ({ '@type': 'Person', name: d.name })),
-    aggregateRating:
-      movie.vote_count > 0
-        ? {
-            '@type': 'AggregateRating',
-            ratingValue: movie.vote_average.toFixed(1),
-            bestRating: '10',
-            ratingCount: movie.vote_count,
-          }
-        : undefined,
+    '@graph': [
+      {
+        '@type': 'Movie',
+        name: title,
+        description: movie.overview,
+        datePublished: movie.release_date,
+        image: movie.poster_path ? getPosterUrl(movie.poster_path, 'w780') : undefined,
+        director: directors.map((d) => ({ '@type': 'Person', name: d.name })),
+        aggregateRating:
+          movie.vote_count > 0
+            ? {
+                '@type': 'AggregateRating',
+                ratingValue: movie.vote_average.toFixed(1),
+                bestRating: '10',
+                ratingCount: movie.vote_count,
+              }
+            : undefined,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+          { '@type': 'ListItem', position: 2, name: 'Movies', item: '/movies/trending' },
+          { '@type': 'ListItem', position: 3, name: title, item: `/movie/${movie.id}` },
+        ],
+      },
+    ],
   };
 
   return (

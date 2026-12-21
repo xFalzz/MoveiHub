@@ -163,7 +163,7 @@ export function CommandSearch({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={dict.nav.searchPlaceholder}
                 autoComplete="off"
-                className="w-full bg-transparent text-base text-[#F5F2EB] placeholder-[#726F69] focus:outline-none"
+                className="w-full bg-transparent text-base text-[#F5F2EB] placeholder-[#9A968E] focus:outline-none"
               />
               {isLoading && (
                 <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#E5A93C]" aria-hidden="true" />
@@ -249,7 +249,7 @@ export function CommandSearch({
                               )}
                             </div>
                           </div>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[#726F69]" aria-hidden="true" />
+                          <ArrowRight className="h-4 w-4 shrink-0 text-[#9A968E]" aria-hidden="true" />
                         </button>
                       </li>
                     );
@@ -263,7 +263,7 @@ export function CommandSearch({
             </div>
 
             {/* Footer Actions */}
-            <div className="flex items-center justify-between border-t border-white/10 bg-[#0B0B0F] px-4 py-2.5 text-xs text-[#726F69]">
+            <div className="flex items-center justify-between border-t border-white/10 bg-[#0B0B0F] px-4 py-2.5 text-xs text-[#9A968E]">
               <div className="hidden items-center gap-3 sm:flex">
                 <span>
                   <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#F5F2EB]">↑↓</kbd> Navigate

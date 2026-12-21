@@ -3,9 +3,10 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Maximize2, Sparkles, X } from 'lucide-react';
+import { Maximize2, X } from 'lucide-react';
 import { useMoveiBot } from '@/features/ai-agents/MoveiBotContext';
 import { MoveiBotChatCore } from '@/features/ai-agents/MoveiBotChatCore';
+import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 export default function MoveiBotDrawer() {
   const { isOpen, closeBot } = useMoveiBot();
@@ -27,30 +28,28 @@ export default function MoveiBotDrawer() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-[80] flex justify-end bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-[80] flex justify-end bg-black/65 backdrop-blur-sm"
           onClick={closeBot}
         >
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-label="MoveiBot AI Concierge"
+            aria-label="MoveiBot Cinema Concierge"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+            transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
             onClick={(e) => e.stopPropagation()}
             className="flex h-full w-full max-w-lg flex-col border-l border-white/10 bg-[#101015] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E5A93C] text-[#09090B]">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#E5A93C] text-[#09090B]">
+                  <ConciergeMark className="h-4 w-4" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-[#F5F2EB]">MoveiBot AI</h2>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#A6A29A]">
-                    Live TMDB Tool Agent
-                  </p>
+                  <h2 className="text-sm font-bold text-[#F5F2EB]">MoveiBot</h2>
+                  <p className="text-xs text-[#A6A29A]">Cinema Concierge</p>
                 </div>
               </div>
 
@@ -59,7 +58,7 @@ export default function MoveiBotDrawer() {
                   href="/ai"
                   onClick={closeBot}
                   aria-label="Open full-screen MoveiBot studio"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#A6A29A] transition-colors hover:bg-white/5 hover:text-[#F5F2EB]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md text-[#A6A29A] transition-colors hover:bg-white/5 hover:text-[#F5F2EB]"
                 >
                   <Maximize2 className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -67,7 +66,7 @@ export default function MoveiBotDrawer() {
                   type="button"
                   onClick={closeBot}
                   aria-label="Close MoveiBot"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#A6A29A] transition-colors hover:bg-white/5 hover:text-[#F5F2EB]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md text-[#A6A29A] transition-colors hover:bg-white/5 hover:text-[#F5F2EB]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>

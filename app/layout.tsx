@@ -43,32 +43,36 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'MoveiHub — Global Cinema Intelligence, Legal Watch Hub & Gemini AI',
+    default: 'MoveiHub: Global Cinema Intelligence, Compare Studio & Legal Watch Hub',
     template: '%s | MoveiHub',
   },
   description:
-    'Discover acclaimed films and TV series, watch official trailers, check legal regional streaming availability, and curate with MoveiBot Gemini AI.',
+    'Discover acclaimed films and series, compare titles head-to-head, watch official trailers, locate licensed regional streaming, and curate with MoveiBot.',
   keywords: [
     'MoveiHub',
-    'movies',
-    'TV series',
-    'cinema discovery',
-    'where to watch',
+    'cinema intelligence',
+    'movie comparison',
+    'TV series guide',
+    'where to watch legally',
     'official trailers',
-    'Gemini AI movie recommendations',
+    'film curation',
   ],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'MoveiHub — Global Cinema Intelligence & Legal Watch Hub',
+    title: 'MoveiHub: Global Cinema Intelligence & Legal Watch Hub',
     description:
-      'Editorial film discovery, official trailers, region-aware legal streaming guide, and Gemini AI concierge.',
+      'Editorial cinema discovery, side-by-side title comparison, official trailers, regional legal streaming lookup, and MoveiBot curation.',
     type: 'website',
+    url: siteUrl,
     siteName: 'MoveiHub',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MoveiHub — Global Cinema Intelligence & Legal Watch Hub',
+    title: 'MoveiHub: Global Cinema Intelligence & Legal Watch Hub',
     description:
-      'Discover films & TV series, watch trailers, find legal streaming platforms, and curate with MoveiBot AI.',
+      'Discover films and series, compare titles side-by-side, watch official trailers, and locate licensed regional streams.',
   },
 };
 
@@ -79,12 +83,47 @@ export default async function RootLayout({
 }) {
   const { locale, region } = await getRequestPreferences();
 
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteUrl}/#organization`,
+        name: 'MoveiHub',
+        url: siteUrl,
+        logo: `${siteUrl}/apple-icon`,
+        description:
+          'Global cinema intelligence, title comparison studio, and legal streaming discovery platform.',
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: 'MoveiHub',
+        publisher: { '@id': `${siteUrl}/#organization` },
+        inLanguage: ['en', 'id'],
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  };
+
   return (
     <html
       lang={locale}
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#070709] text-[#F5F2EB] antialiased selection:bg-[#E5A93C] selection:text-[#09090B]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <PreferencesProvider initialLocale={locale} initialRegion={region}>
           <WatchlistProvider>
             <TrailerProvider>

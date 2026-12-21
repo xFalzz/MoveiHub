@@ -38,8 +38,9 @@ export async function generateMetadata({ params }: TvPageProps): Promise<Metadat
   return {
     title: fullTitle,
     description,
+    alternates: { canonical: `/tv/${id}` },
     openGraph: {
-      title: `${fullTitle} — MoveiHub`,
+      title: `${fullTitle} | MoveiHub`,
       description,
       type: 'video.tv_show',
       images: show.backdrop_path
@@ -77,22 +78,34 @@ export default async function TvDetailPage({ params }: TvPageProps) {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'TVSeries',
-    name: title,
-    description: show.overview,
-    datePublished: show.first_air_date,
-    numberOfSeasons: show.number_of_seasons,
-    numberOfEpisodes: show.number_of_episodes,
-    image: show.poster_path ? getPosterUrl(show.poster_path, 'w780') : undefined,
-    aggregateRating:
-      show.vote_count > 0
-        ? {
-            '@type': 'AggregateRating',
-            ratingValue: show.vote_average.toFixed(1),
-            bestRating: '10',
-            ratingCount: show.vote_count,
-          }
-        : undefined,
+    '@graph': [
+      {
+        '@type': 'TVSeries',
+        name: title,
+        description: show.overview,
+        datePublished: show.first_air_date,
+        numberOfSeasons: show.number_of_seasons,
+        numberOfEpisodes: show.number_of_episodes,
+        image: show.poster_path ? getPosterUrl(show.poster_path, 'w780') : undefined,
+        aggregateRating:
+          show.vote_count > 0
+            ? {
+                '@type': 'AggregateRating',
+                ratingValue: show.vote_average.toFixed(1),
+                bestRating: '10',
+                ratingCount: show.vote_count,
+              }
+            : undefined,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+          { '@type': 'ListItem', position: 2, name: 'Series', item: '/tv-shows/trending' },
+          { '@type': 'ListItem', position: 3, name: title, item: `/tv/${show.id}` },
+        ],
+      },
+    ],
   };
 
   return (

@@ -1,15 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, MessageSquareText, Sparkles } from 'lucide-react';
+import { ArrowLeftRight, MessageSquareText } from 'lucide-react';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useMoveiBot } from '@/features/ai-agents/MoveiBotContext';
+import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 const STARTER_PROMPTS = [
-  'Recommend 4 mind-bending sci-fi films rated above 7.8',
-  'Film horor atau thriller Indonesia terbaik yang wajib ditonton',
+  'Curate 4 cerebral sci-fi films rated above 7.8',
+  'Film thriller atau horor Indonesia terbaik yang wajib ditonton',
   'Where can I stream Dune: Part Two legally right now?',
-  'Pick a cozy under-2-hour movie for a rainy night',
+  'Pick a concise under-2-hour drama for a rainy evening',
 ];
 
 export function AiShowcaseBand() {
@@ -18,21 +19,16 @@ export function AiShowcaseBand() {
 
   return (
     <section
-      aria-label="MoveiBot Gemini AI Concierge"
+      aria-label="MoveiBot Concierge and Cinema Tools"
       className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10"
     >
       <div className="relative overflow-hidden rounded-2xl bg-[#101015] p-6 hairline-gold sm:p-10 lg:p-12">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#E5A93C]/10 blur-3xl"
-        />
-
-        <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#E5A93C]">
+              <ConciergeMark className="h-4 w-4" />
               <span>{dict.home.aiBandEyebrow}</span>
-            </p>
+            </div>
             <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-4xl">
               {dict.home.aiBandTitle}
             </h2>
@@ -44,35 +40,39 @@ export function AiShowcaseBand() {
               <button
                 type="button"
                 onClick={() => openBot()}
-                className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#E5A93C] px-6 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
+                className="inline-flex min-h-12 items-center gap-2 rounded-md bg-[#E5A93C] px-6 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
               >
                 <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-                <span>Ask MoveiBot Now</span>
+                <span>Ask MoveiBot</span>
               </button>
               <Link
-                href="/ai"
-                className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/15 px-5 text-sm font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+                href="/compare"
+                className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-5 text-sm font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
               >
-                <span>{dict.home.aiBandCta}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+                <span>Compare Two Titles</span>
+              </Link>
+              <Link
+                href="/ai"
+                className="inline-flex min-h-12 items-center px-3 text-sm font-medium text-[#A6A29A] transition-colors hover:text-[#F5F2EB]"
+              >
+                {dict.home.aiBandCta}
               </Link>
             </div>
           </div>
 
-          {/* Interactive Click-to-Ask Prompt Deck */}
           <div className="space-y-2.5 lg:col-span-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A29A]">
-              Try a Live Tool-Calling Prompt
+            <p className="text-xs font-semibold text-[#A6A29A]">
+              Try a live cinema prompt
             </p>
             {STARTER_PROMPTS.map((prompt) => (
               <button
                 key={prompt}
                 type="button"
                 onClick={() => openBot(prompt)}
-                className="group flex w-full items-center justify-between gap-4 rounded-xl bg-[#181820] px-4 py-3.5 text-left text-sm text-[#F5F2EB] transition-all hairline hover:border-[#E5A93C]/50 hover:bg-[#1E1E28]"
+                className="flex min-h-12 w-full items-center justify-between gap-4 rounded-[10px] bg-[#181820] px-4 py-3 text-left text-sm text-[#F5F2EB] hairline transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
               >
                 <span className="leading-snug">&ldquo;{prompt}&rdquo;</span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#726F69] transition-transform group-hover:translate-x-1 group-hover:text-[#E5A93C]" aria-hidden="true" />
               </button>
             ))}
           </div>

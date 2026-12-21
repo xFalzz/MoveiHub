@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { MediaItem, MediaType } from '@/lib/tmdb/types';
 import { MediaCard } from '@/features/catalog/MediaCard';
 
@@ -21,7 +21,6 @@ interface MediaRailProps {
 export function MediaRail({
   title,
   subtitle,
-  eyebrow,
   items,
   forcedType,
   viewAllHref,
@@ -59,20 +58,12 @@ export function MediaRail({
 
   return (
     <section aria-label={title} className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-      {/* Section Header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          {eyebrow && (
-            <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-              {eyebrow}
-            </p>
-          )}
           <h2 className="text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-3xl">
             {title}
           </h2>
-          {subtitle && (
-            <p className="mt-1 text-sm text-[#A6A29A]">{subtitle}</p>
-          )}
+          {subtitle && <p className="mt-1 text-sm text-[#A6A29A]">{subtitle}</p>}
         </div>
 
         <div className="flex items-center gap-2">
@@ -82,7 +73,7 @@ export function MediaRail({
               onClick={() => emblaApi?.scrollPrev()}
               disabled={!canPrev}
               aria-label={`Scroll ${title} backward`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#101015] text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C] disabled:opacity-30"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-[#101015] text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C] disabled:opacity-30"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -91,7 +82,7 @@ export function MediaRail({
               onClick={() => emblaApi?.scrollNext()}
               disabled={!canNext}
               aria-label={`Scroll ${title} forward`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#101015] text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C] disabled:opacity-30"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-[#101015] text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C] disabled:opacity-30"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -100,16 +91,14 @@ export function MediaRail({
           {viewAllHref && (
             <Link
               href={viewAllHref}
-              className="ml-1 inline-flex h-11 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+              className="ml-1 inline-flex h-11 items-center rounded-md border border-white/10 bg-white/[0.03] px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
             >
-              <span>{viewAllLabel}</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              {viewAllLabel}
             </Link>
           )}
         </div>
       </div>
 
-      {/* Embla Track */}
       <div ref={emblaRef} className="overflow-hidden">
         <div className="-ml-4 flex">
           {items.map((item, idx) => (

@@ -24,10 +24,7 @@ export function VideoGallery({
   return (
     <section aria-label="Official trailers and clips" className="space-y-5">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-          Official Reels
-        </p>
-        <h2 className="mt-1 text-2xl font-bold text-[#F5F2EB]">Trailers &amp; Featurettes</h2>
+        <h2 className="text-2xl font-bold text-[#F5F2EB]">Trailers &amp; Featurettes</h2>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -39,7 +36,7 @@ export function VideoGallery({
               openTrailer({
                 id,
                 mediaType,
-                title: `${title} — ${video.name}`,
+                title: `${title}: ${video.name}`,
                 initialVideoKey: video.key,
               })
             }

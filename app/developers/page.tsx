@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Code2, Cpu, Database, Lock } from 'lucide-react';
+import { Globe, Layers, Lock, Tv } from 'lucide-react';
+import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 export const metadata: Metadata = {
-  title: 'Developers & AI Architecture — MoveiHub',
+  title: 'Partners & Platform Solutions | MoveiHub',
   description:
-    'Explore MoveiHub API contracts, Gemini ToolLoopAgent architecture, Prisma ORM schema, and upcoming B2B cinema recommendation SDK.',
+    'Discover MoveiHub partner integrations: embeddable cinema discovery widgets, regional legal streaming lookups, and curated editorial programs.',
+  alternates: { canonical: '/developers' },
 };
 
 export default function DevelopersPage() {
@@ -13,84 +15,68 @@ export default function DevelopersPage() {
     <div className="min-h-screen bg-[#070709] pt-28 pb-16">
       <div className="mx-auto max-w-5xl space-y-12 px-4 sm:px-6 lg:px-10">
         <header className="border-b border-white/[0.08] pb-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-            Platform Engineering &amp; B2B Vision
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-            MoveiHub Developers
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
+            MoveiHub for Partners
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A6A29A] sm:text-base">
-            Technical overview of MoveiHub&apos;s server-first Next.js App Router architecture, Gemini AI Tool-Calling Concierge, Prisma PostgreSQL data layer, and planned B2B Cinema Discovery endpoints.
+            We are building white-label cinema discovery widgets, licensed streaming lookup links, and editorial curation modules for film festivals, independent cinemas, and entertainment portals.
           </p>
         </header>
 
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="rounded-2xl bg-[#101015] p-6 hairline">
-            <Cpu className="h-5 w-5 text-[#E5A93C]" aria-hidden="true" />
-            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">Gemini Tool-Calling Agent</h2>
+            <ConciergeMark className="h-5 w-5 text-[#E5A93C]" />
+            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">Embeddable Cinema Concierge</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#A6A29A]">
-              Built on Vercel AI SDK with <code className="font-mono text-xs text-[#E5A93C]">@ai-sdk/google</code> (and OpenAI failover). The server agent executes live TMDB catalog tools and streams structured UI movie parts directly to clients.
+              Integrate MoveiBot&apos;s curated recommendation widget into regional entertainment portals with built-in spoiler protection and licensed-only routing.
             </p>
           </div>
 
           <div className="rounded-2xl bg-[#101015] p-6 hairline">
-            <Database className="h-5 w-5 text-[#E5A93C]" aria-hidden="true" />
-            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">Prisma ORM Data Layer</h2>
+            <Tv className="h-5 w-5 text-[#E5A93C]" aria-hidden="true" />
+            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">Regional Watch Routing</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#A6A29A]">
-              Canonical PostgreSQL models in <code className="font-mono text-xs text-[#E5A93C]">prisma/schema.prisma</code> covering Users, WatchlistItems, CustomLists, Reviews, ReleaseAlerts, and AiUsageLogs.
+              Connect audiences directly to official subscription, rental, and purchase destinations across Southeast Asia, North America, Europe, and East Asia.
             </p>
           </div>
 
           <div className="rounded-2xl bg-[#101015] p-6 hairline">
-            <Lock className="h-5 w-5 text-[#E5A93C]" aria-hidden="true" />
-            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">Zero-Exposure API Proxy</h2>
+            <Layers className="h-5 w-5 text-[#E5A93C]" aria-hidden="true" />
+            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">Editorial Program Feeds</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#A6A29A]">
-              All TMDB and Gemini credentials remain strictly server-only. Client features communicate through Zod-validated, HTTP-cached internal Route Handlers with sliding-window rate limits.
+              Curated themed anthologies, premiere calendars, and festival spotlights ready for partner distribution and studio campaigns.
             </p>
           </div>
 
           <div className="rounded-2xl bg-[#101015] p-6 hairline">
-            <Code2 className="h-5 w-5 text-[#E5A93C]" aria-hidden="true" />
-            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">B2B Cinema Widget (Phase 4)</h2>
+            <div className="flex items-center gap-2 text-[#E5A93C]">
+              <Lock className="h-5 w-5" aria-hidden="true" />
+              <Globe className="h-4 w-4 opacity-70" aria-hidden="true" />
+            </div>
+            <h2 className="mt-3 text-lg font-bold text-[#F5F2EB]">Privacy &amp; Compliance First</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#A6A29A]">
-              Planned white-label AI recommendation API and embeddable Where-to-Watch widget for independent cinema chains, streaming portals, and telco entertainment hubs.
+              Designed for global deployment with strict data minimization, rate-limited access controls, and zero unauthorized media hosting.
             </p>
           </div>
         </section>
 
-        <section className="rounded-2xl bg-[#101015] p-6 hairline">
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-[#E5A93C]">
-            Active Internal Route Contracts
-          </h2>
-          <div className="mt-4 space-y-2 font-mono text-xs text-[#D4D0C8]">
-            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[#070709] px-4 py-3 hairline">
-              <span className="rounded bg-[#10B981]/20 px-2 py-0.5 text-[#10B981]">GET</span>
-              <span>/api/tmdb/search?q=&lt;query&gt;</span>
-              <span className="ml-auto text-[#726F69]">Zod-validated live multi-search</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[#070709] px-4 py-3 hairline">
-              <span className="rounded bg-[#10B981]/20 px-2 py-0.5 text-[#10B981]">GET</span>
-              <span>/api/tmdb/trailer?id=&lt;id&gt;&amp;type=movie|tv</span>
-              <span className="ml-auto text-[#726F69]">Official YouTube video keys</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[#070709] px-4 py-3 hairline">
-              <span className="rounded bg-[#10B981]/20 px-2 py-0.5 text-[#10B981]">GET</span>
-              <span>/api/tmdb/season?tvId=&lt;id&gt;&amp;season=&lt;n&gt;</span>
-              <span className="ml-auto text-[#726F69]">TV season episode catalog</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[#070709] px-4 py-3 hairline">
-              <span className="rounded bg-[#E5A93C]/20 px-2 py-0.5 text-[#E5A93C]">POST</span>
-              <span>/api/ai/concierge</span>
-              <span className="ml-auto text-[#726F69]">Streaming Gemini Tool-Calling Agent</span>
-            </div>
-          </div>
-
-          <div className="mt-6">
+        <section className="rounded-2xl bg-[#101015] p-8 hairline">
+          <h2 className="text-xl font-bold text-[#F5F2EB]">Experience the Platform Live</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A6A29A]">
+            Explore our interactive Compare Studio and MoveiBot Concierge to preview the curation quality available for upcoming partner integrations.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/compare"
+              className="inline-flex min-h-11 items-center rounded-md bg-[#E5A93C] px-5 text-xs font-bold text-[#09090B]"
+            >
+              Open Compare Studio
+            </Link>
             <Link
               href="/ai"
-              className="inline-flex min-h-11 items-center rounded-lg bg-[#E5A93C] px-5 text-xs font-bold text-[#09090B]"
+              className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-5 text-xs font-semibold text-[#F5F2EB]"
             >
-              Test Live AI Concierge
+              Launch MoveiBot
             </Link>
           </div>
         </section>

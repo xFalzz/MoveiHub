@@ -105,7 +105,7 @@ export default async function HomePage() {
           viewAllLabel={dict.home.viewAll}
         />
 
-        {/* 7. Gemini AI Concierge Interactive Showcase Band */}
+        {/* 7. MoveiBot Concierge & Compare Interactive Showcase Band */}
         <AiShowcaseBand />
 
         {/* 8. Landscape Premiere Calendar (Upcoming Releases) */}

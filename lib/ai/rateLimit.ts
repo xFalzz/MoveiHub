@@ -1,43 +1,70 @@
 import 'server-only';
 
-interface RateLimitBucket {
-  count: number;
-  resetAt: number;
+interface RateLimitState {
+  burstTimestamps: number[];
+  windowTimestamps: number[];
+  cooldownUntil: number;
 }
 
-const WINDOW_MS = 5 * 60 * 1000; // 5 minutes
-const MAX_REQUESTS = 25;
-const buckets = new Map<string, RateLimitBucket>();
+const BURST_WINDOW_MS = 30 * 1000; // 30 seconds
+const BURST_MAX = 6;
+
+const SUSTAINED_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
+const SUSTAINED_MAX = 20;
+
+const COOLDOWN_MS = 2 * 60 * 1000; // 2 minute cooldown on repeated abuse
+
+const states = new Map<string, RateLimitState>();
 
 export function checkAiRateLimit(key: string): {
   allowed: boolean;
-  remaining: number;
   retryAfterSec: number;
 } {
   const now = Date.now();
 
-  // Opportunistic pruning to keep memory bounded
-  if (buckets.size > 2000) {
-    for (const [k, v] of buckets.entries()) {
-      if (v.resetAt <= now) buckets.delete(k);
+  if (states.size > 2500) {
+    for (const [k, v] of states.entries()) {
+      const latest = v.windowTimestamps[v.windowTimestamps.length - 1] ?? 0;
+      if (now - latest > SUSTAINED_WINDOW_MS && v.cooldownUntil <= now) {
+        states.delete(k);
+      }
     }
   }
 
-  const existing = buckets.get(key);
-  if (!existing || existing.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    return { allowed: true, remaining: MAX_REQUESTS - 1, retryAfterSec: 0 };
+  let state = states.get(key);
+  if (!state) {
+    state = { burstTimestamps: [], windowTimestamps: [], cooldownUntil: 0 };
+    states.set(key, state);
   }
 
-  if (existing.count >= MAX_REQUESTS) {
-    const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
-    return { allowed: false, remaining: 0, retryAfterSec };
+  if (state.cooldownUntil > now) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((state.cooldownUntil - now) / 1000)),
+    };
   }
 
-  existing.count += 1;
-  return {
-    allowed: true,
-    remaining: Math.max(0, MAX_REQUESTS - existing.count),
-    retryAfterSec: 0,
-  };
+  state.burstTimestamps = state.burstTimestamps.filter((ts) => now - ts < BURST_WINDOW_MS);
+  state.windowTimestamps = state.windowTimestamps.filter((ts) => now - ts < SUSTAINED_WINDOW_MS);
+
+  if (state.burstTimestamps.length >= BURST_MAX) {
+    const oldestBurst = state.burstTimestamps[0] ?? now;
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((BURST_WINDOW_MS - (now - oldestBurst)) / 1000)),
+    };
+  }
+
+  if (state.windowTimestamps.length >= SUSTAINED_MAX) {
+    state.cooldownUntil = now + COOLDOWN_MS;
+    return {
+      allowed: false,
+      retryAfterSec: Math.ceil(COOLDOWN_MS / 1000),
+    };
+  }
+
+  state.burstTimestamps.push(now);
+  state.windowTimestamps.push(now);
+
+  return { allowed: true, retryAfterSec: 0 };
 }

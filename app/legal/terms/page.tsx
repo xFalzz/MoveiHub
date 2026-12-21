@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — MoveiHub',
-  description: 'Terms governing use of MoveiHub cinema discovery, Watch Hub, and MoveiBot AI.',
+  title: 'Terms of Service | MoveiHub',
+  description: 'Terms governing use of MoveiHub cinema discovery, Watch Hub, and MoveiBot Concierge.',
+  alternates: { canonical: '/legal/terms' },
 };
 
 export default function TermsPage() {

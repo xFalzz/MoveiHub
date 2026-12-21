@@ -130,8 +130,8 @@ export function WatchProvidersPanel({
               link={countryData.link}
             />
             {countryData.link && (
-              <div className="flex items-center justify-between pt-2 text-[11px] text-[#726F69]">
-                <span>Legal availability powered by JustWatch &amp; TMDB</span>
+              <div className="flex items-center justify-between pt-2 text-xs text-[#9A968E]">
+                <span>Legal availability provided by JustWatch &amp; TMDB</span>
                 <a
                   href={countryData.link}
                   target="_blank"
