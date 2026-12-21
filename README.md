@@ -192,9 +192,16 @@ npm run build
 
 ---
 
+## Progressive Web App (PWA) & Mobile Experience
+
+- **Installable Standalone App:** Full Web App Manifest (`app/manifest.ts`) with `192x192`, `512x512`, `maskable`, and Apple Touch icons, app shortcuts, and an in-app install prompt (`beforeinstallprompt` + iOS Safari guide).
+- **Offline Resilience (`public/sw.js`):** Network-first HTML navigation with graceful `/offline` fallback, Stale-While-Revalidate TMDB artwork cache, and strict bypass on `/api/*`, `/admin`, and video streams.
+- **Native Mobile Dock (`MobileBottomNav`):** Safe-area-aware bottom navigation bar (`Home`, `Watch`, `Discover`, `Vault`, `MoveiBot`) engineered for `320px`-`430px` mobile screens with `>= 44x44px` tap targets.
+
+---
+
 ## Project Documentation
 
-- **[docs/MOVEIHUB_MASTER_BLUEPRINT.md](docs/MOVEIHUB_MASTER_BLUEPRINT.md)** — Product architecture, multi-page roadmap, AI agent strategy, and business model.
 - **[docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md)** — Complete *Noir Celluloid & Projector Gold* visual specification, spacing rhythm, and accessibility standards.
 - **[docs/MOVEIHUB_STREAMING_ROADMAP.md](docs/MOVEIHUB_STREAMING_ROADMAP.md)** & **[docs/MOVEIHUB_STREAMING_ROADMAP.docx](docs/MOVEIHUB_STREAMING_ROADMAP.docx)** — Zero-Ad Native Legal Streaming architecture, licensing tiers, CDN economics, and creator revenue share blueprint.
 
