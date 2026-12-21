@@ -9,7 +9,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 border-t border-white/[0.08] bg-[#0B0B0F] pb-20 sm:pb-24">
+    <footer className="mt-20 border-t border-white/[0.08] bg-[#0B0B0F] pb-28 md:mt-24 md:pb-24">
       <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* Editorial Brand Summary */}
