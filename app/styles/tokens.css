@@ -1,0 +1,98 @@
+/* ============================================================================
+ * MoveiHub Design System Tokens — "Noir Celluloid & Projector Gold"
+ * Canonical CSS Custom Properties for Surfaces, Typography, Elevation & Motion
+ * ============================================================================ */
+
+:root {
+  /* Surface Hierarchy (60-30-10 Darkroom Elevation) */
+  --bg-canvas: #070709;
+  --bg-surface: #101015;
+  --bg-elevated: #181820;
+  --bg-surface-hover: #1d1d27;
+  --bg-overlay: rgba(7, 7, 9, 0.88);
+  --bg-theater-dim: rgba(0, 0, 0, 0.94);
+
+  /* Architectural Hairline Borders */
+  --border-subtle: rgba(245, 242, 235, 0.08);
+  --border-medium: rgba(245, 242, 235, 0.12);
+  --border-strong: rgba(245, 242, 235, 0.18);
+  --border-accent: rgba(229, 169, 60, 0.38);
+  --border-accent-strong: rgba(229, 169, 60, 0.65);
+
+  /* Editorial Ink Hierarchy (WCAG 2.1 AA >= 4.5:1 on #070709 & #101015) */
+  --ink-primary: #f5f2eb;
+  --ink-body: #d4d0c8;
+  --ink-secondary: #a6a29a;
+  --ink-caption: #9a968e;
+  --ink-muted: #726f69;
+
+  /* Signature Projector Gold & Live Accents */
+  --accent-primary: #e5a93c;
+  --accent-primary-hover: #f2be5c;
+  --accent-primary-muted: rgba(229, 169, 60, 0.14);
+  --accent-on-primary: #09090b;
+  --accent-live: #d9465f;
+  --accent-live-muted: rgba(217, 70, 95, 0.14);
+
+  /* Semantic Telemetry Tokens */
+  --semantic-high: #10b981;
+  --semantic-mid: #e5a93c;
+  --semantic-low: #ef4444;
+  --semantic-info: #38bdf8;
+
+  /* Spatial Scale (4px / 8px Grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Corner Radii (Nested Inner = Outer - Padding) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-pill: 9999px;
+
+  /* Typography Measure & Line-Height */
+  --measure-prose: 68ch;
+  --measure-narrow: 48ch;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.62;
+  --tracking-display: -0.025em;
+  --tracking-eyebrow: 0.2em;
+
+  /* Motion Curves & Durations */
+  --ease-cinema: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 480ms;
+
+  /* Safe-Area Insets for Standalone PWA & Mobile Browsers */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --mobile-dock-height: 62px;
+
+  /* Z-Index Elevation Stack */
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-cinema-backdrop: 40;
+  --z-navbar: 50;
+  --z-mobile-dock: 60;
+  --z-pwa-prompt: 65;
+  --z-fab: 70;
+  --z-modal: 90;
+  --z-skip-link: 100;
+}

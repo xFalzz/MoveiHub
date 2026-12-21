@@ -1,0 +1,100 @@
+/* ============================================================================
+ * MoveiHub Native Ad-Free Cinema Theater & WebVTT Subtitle Styles
+ * ============================================================================ */
+
+/* Cinema Subtitle Cues (::cue) for HTML5 Native Player */
+video::cue {
+  background-color: rgba(7, 7, 9, 0.82);
+  color: #f5f2eb;
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+}
+
+video::cue(i) {
+  font-style: italic;
+  color: #f2be5c;
+}
+
+/* Fullscreen Container Normalization */
+.cinema-player-stage:fullscreen,
+.cinema-player-stage:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  background-color: #000000;
+}
+
+.cinema-player-stage:fullscreen video,
+.cinema-player-stage:-webkit-full-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Scrubber & Volume Input Polish */
+input[type="range"].cinema-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].cinema-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid #09090b;
+  box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.25);
+  transition: transform var(--duration-fast) var(--ease-cinema);
+}
+
+input[type="range"].cinema-range:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].cinema-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid #09090b;
+}
+
+/* Cinema Poster Vignette & Aspect Framing */
+.screening-backdrop-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-elevated);
+  aspect-ratio: 16 / 9;
+}
+
+.screening-backdrop-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(16, 16, 21, 0.92) 0%,
+    rgba(7, 7, 9, 0.22) 48%,
+    rgba(7, 7, 9, 0.08) 100%
+  );
+}
+
+/* Cinema Mode Lights-Off Focus Ring */
+.cinema-lights-off-stage {
+  position: relative;
+  z-index: 50;
+  box-shadow:
+    0 0 0 1px rgba(229, 169, 60, 0.35),
+    0 32px 96px rgba(0, 0, 0, 0.95);
+}
