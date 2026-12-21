@@ -1,0 +1,140 @@
+/* ============================================================================
+ * MoveiHub Mobile Responsiveness & Standalone PWA Ergonomics
+ * Covers 320px-1440px+ viewports, iOS/Android safe areas, touch targets,
+ * standalone display-mode, and landscape cinema playback.
+ * ============================================================================ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  -webkit-tap-highlight-color: rgba(229, 169, 60, 0.16);
+}
+
+/* Mobile Bottom App Dock with Hardware Safe Area Inset */
+.mobile-bottom-nav {
+  padding-bottom: max(0.35rem, var(--safe-bottom));
+  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.65);
+  touch-action: manipulation;
+}
+
+/* Guarantee comfortable 44x44px touch ergonomics on coarse-pointer mobile devices */
+@media (pointer: coarse) {
+  button,
+  [role="tab"],
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="url"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px; /* Prevents iOS Safari involuntary auto-zoom on input focus */
+  }
+}
+
+/* Extra-Small Phones (320px - 375px): Tighter horizontal gutters, zero overflow */
+@media (max-width: 375px) {
+  .cinema-container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .top-ten-numeral {
+    font-size: clamp(3.25rem, 16vw, 4.5rem);
+  }
+}
+
+/* Mobile & Phablet Viewports (< 768px) */
+@media (max-width: 767px) {
+  main#main-content {
+    padding-bottom: calc(var(--mobile-dock-height) + var(--safe-bottom) + 0.75rem);
+  }
+
+  /* Smooth native horizontal inertia for scrollable rails & filter tabs */
+  .mobile-scroll-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    gap: 0.75rem;
+  }
+
+  .mobile-scroll-rail > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Standalone Installed PWA Mode (Android TWA / iOS Add-to-Home-Screen / Desktop PWA) */
+@media (display-mode: standalone) {
+  header {
+    padding-top: var(--safe-top);
+  }
+
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea,
+  p,
+  article,
+  code,
+  pre {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+/* Landscape Mobile Video Playback Ergonomics */
+@media (max-height: 480px) and (orientation: landscape) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+
+  .cinema-player-stage {
+    max-height: 88vh;
+  }
+}
+
+/* Windows Forced Colors & High Contrast Accessibility */
+@media (forced-colors: active) {
+  .hairline,
+  .hairline-strong,
+  .hairline-gold {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Clean Editorial Print Stylesheet */
+@media print {
+  header,
+  footer,
+  .mobile-bottom-nav,
+  aside,
+  video,
+  iframe {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

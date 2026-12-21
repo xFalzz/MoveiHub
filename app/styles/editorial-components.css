@@ -1,0 +1,111 @@
+/* ============================================================================
+ * MoveiHub Editorial Surfaces, Typography Accents & Motion Utilities
+ * ============================================================================ */
+
+/* Subtle 35mm celluloid atmospheric grain */
+.cinema-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Architectural Hairline Utilities */
+.hairline {
+  border: 1px solid var(--border-subtle);
+}
+
+.hairline-strong {
+  border: 1px solid var(--border-strong);
+}
+
+.hairline-gold {
+  border: 1px solid var(--border-accent);
+}
+
+/* Tabular figures for ratings, dates, durations, box-office, and timers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Top-10 Outlined Serif Numerals */
+.top-ten-numeral {
+  font-family: var(--font-serif);
+  -webkit-text-stroke: 1.5px rgba(245, 242, 235, 0.28);
+  color: rgba(7, 7, 9, 0.72);
+  text-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+  transition:
+    color var(--duration-base) var(--ease-cinema),
+    -webkit-text-stroke var(--duration-base) var(--ease-cinema);
+}
+
+.group:hover .top-ten-numeral {
+  -webkit-text-stroke: 1.5px rgba(229, 169, 60, 0.85);
+  color: rgba(229, 169, 60, 0.12);
+}
+
+/* Dimension-Matched Skeleton Shimmer (Zero CLS Layout Shift) */
+@keyframes cinemaShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #101015 0%,
+    #1a1a23 50%,
+    #101015 100%
+  );
+  background-size: 200% 100%;
+  animation: cinemaShimmer 1.6s ease-in-out infinite;
+}
+
+/* Custom Obsidian Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262632;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d4e;
+}
+
+/* Hide scrollbars cleanly inside horizontal filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Honor OS Reduced-Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skeleton-shimmer {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

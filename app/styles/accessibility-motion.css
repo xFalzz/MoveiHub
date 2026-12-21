@@ -1,0 +1,111 @@
+/* ==========================================================================
+   MoveiHub Accessibility, Reduced Motion & Print Stylesheet
+   WCAG 2.1 AA focus choreography, high-contrast adaptation, reduced motion
+   guardrails, and clean print layout for cinema dossiers & legal notices.
+   ========================================================================== */
+
+/* Skip-to-main navigation anchor for keyboard & screen-reader users */
+.mh-skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent-primary);
+  color: #070709;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: top 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mh-skip-link:focus {
+  top: 1rem;
+  outline: 2px solid #f5f2eb;
+  outline-offset: 2px;
+}
+
+/* High-contrast focus ring refinement for dark surfaces */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Tabular numerals for scores, runtimes, budgets, and telemetry */
+.mh-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Respect user preference for higher visual contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --bg-canvas: #000000;
+    --bg-surface: #0c0c10;
+    --bg-elevated: #16161e;
+    --ink-primary: #ffffff;
+    --ink-secondary: #e2dfd8;
+    --ink-muted: #c2beb5;
+    --accent-primary: #f3bd4f;
+  }
+
+  .mh-card-surface,
+  .mh-table-scroll {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Respect user preference for reduced motion across all UI animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print layout for legal copyright docs, film briefs, and dossiers */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  nav,
+  footer,
+  video,
+  iframe,
+  .mh-mobile-dock,
+  .mh-pwa-banner,
+  [data-no-print="true"] {
+    display: none !important;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555555;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  article,
+  section {
+    break-inside: avoid;
+  }
+}

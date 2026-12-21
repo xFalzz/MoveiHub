@@ -1,0 +1,251 @@
+/* ==========================================================================
+   MoveiHub Responsive Layout Architecture
+   Mobile-first breakpoints (375px -> 1440px+), touch scroll-snap rails,
+   adaptive grids, Compare Studio stacking, and Admin table card reflow.
+   ========================================================================== */
+
+:root {
+  --layout-max-width: 1440px;
+  --layout-gutter-mobile: 1rem;
+  --layout-gutter-tablet: 1.5rem;
+  --layout-gutter-desktop: 2.5rem;
+  --rail-gap-mobile: 0.75rem;
+  --rail-gap-desktop: 1.25rem;
+  --poster-ratio: 2 / 3;
+  --backdrop-ratio: 16 / 9;
+}
+
+/* Editorial page container with safe-area horizontal gutters */
+.mh-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: max(var(--layout-gutter-mobile), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--layout-gutter-mobile), env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 768px) {
+  .mh-container {
+    padding-inline: var(--layout-gutter-tablet);
+  }
+}
+
+@media (min-width: 1280px) {
+  .mh-container {
+    padding-inline: var(--layout-gutter-desktop);
+  }
+}
+
+/* Horizontal touch-optimized media rails with momentum snap */
+.mh-scroll-rail {
+  display: flex;
+  flex-direction: row;
+  gap: var(--rail-gap-mobile);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--layout-gutter-mobile);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+}
+
+.mh-scroll-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.mh-scroll-rail > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .mh-scroll-rail {
+    gap: var(--rail-gap-desktop);
+    scroll-padding-inline: var(--layout-gutter-desktop);
+  }
+}
+
+/* Responsive catalog poster grid (2-col phone -> 6-col wide desktop) */
+.mh-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+@media (min-width: 480px) {
+  .mh-poster-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .mh-poster-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .mh-poster-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .mh-poster-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Screening Room 16:9 cinema cards (1-col phone -> 3-col desktop) */
+.mh-screening-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .mh-screening-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .mh-screening-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+/* Hero billboard height scaling so CTA stays above fold on 375x667 phones */
+.mh-hero-stage {
+  position: relative;
+  min-height: clamp(26rem, 68svh, 46rem);
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+}
+
+@media (max-width: 639px) {
+  .mh-hero-stage {
+    min-height: clamp(24rem, 62svh, 34rem);
+  }
+}
+
+/* Filter chip bar with horizontal overflow and subtle right fade on mobile */
+.mh-filter-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.25rem;
+  mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+}
+
+.mh-filter-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mh-filter-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    mask-image: none;
+  }
+}
+
+/* Compare Studio side-by-side matrix -> stacked cards on narrow screens */
+.mh-compare-matrix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .mh-compare-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Theater watch page split layout (player + sidebar queue) */
+.mh-watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1180px) {
+  .mh-watch-layout {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    gap: 2rem;
+  }
+}
+
+/* Admin Studio data table horizontal scroll wrapper & mobile readability */
+.mh-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(245, 242, 235, 0.08);
+  background: var(--bg-surface);
+}
+
+.mh-table-scroll table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+}
+
+.mh-table-scroll th,
+.mh-table-scroll td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.06);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive fluid typography helpers for display headlines */
+.mh-display-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw + 0.75rem, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.mh-display-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 3vw + 0.75rem, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.mh-display-md {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 1.8vw + 0.75rem, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* Sticky mobile action footer spacer when MobileBottomNav is visible */
+@media (max-width: 767px) {
+  .mh-mobile-dock-clearance {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Touch-target enforcement on coarse pointers (phones & tablets) */
+@media (pointer: coarse) {
+  .mh-tap-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
