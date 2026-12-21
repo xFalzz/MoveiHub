@@ -139,18 +139,20 @@ def probe_batch(targets: list[tuple[str, str]], workers: int = 8, timeout_sec: f
 
 
 def collect_sample_artwork_urls(repo_root: Path, limit: int = 12) -> list[tuple[str, str]]:
-    """Extract sample TMDB backdrop URLs from the Screening Room catalogs."""
-    watch_dir = repo_root / "lib" / "watch"
+    """Extract sample TMDB backdrop URLs from canonical JSON Screening Room catalogs."""
+    data_dir = repo_root / "data"
     urls: list[tuple[str, str]] = []
-    for name in ("catalog.ts", "modern-catalog.ts"):
-        path = watch_dir / name
+    for name in ("catalog-modern.json", "catalog-core.json"):
+        path = data_dir / name
         if not path.exists():
             continue
-        text = path.read_text(encoding="utf-8")
-        for match in re.finditer(r"backdropPath:\s*'(/[^']+\.(?:jpg|png))'", text):
-            urls.append((f"https://image.tmdb.org/t/p/w780{match.group(1)}", "tmdb-backdrop"))
-            if len(urls) >= limit:
-                return urls
+        items = json.loads(path.read_text(encoding="utf-8"))
+        for item in items:
+            backdrop = str(item.get("backdropPath") or "")
+            if backdrop.startswith("/"):
+                urls.append((f"https://image.tmdb.org/t/p/w780{backdrop}", "tmdb-backdrop"))
+                if len(urls) >= limit:
+                    return urls
     return urls
 
 
