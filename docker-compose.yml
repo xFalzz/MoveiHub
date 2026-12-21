@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: moveihub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: moveihub
+      POSTGRES_PASSWORD: moveihub_dev_password
+      POSTGRES_DB: moveihub
+    ports:
+      - "5432:5432"
+    volumes:
+      - moveihub_pgdata:/var/lib/postgresql/data
+      - ./prisma/sql:/docker-entrypoint-initdb.d/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moveihub -d moveihub"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: moveihub-web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://moveihub:moveihub_dev_password@postgres:5432/moveihub
+      TMDB_API_KEY: ${TMDB_API_KEY:-}
+      GOOGLE_GENERATIVE_AI_API_KEY: ${GOOGLE_GENERATIVE_AI_API_KEY:-}
+      STREAM_SIGNING_SECRET: ${STREAM_SIGNING_SECRET:-}
+      BUNNY_STREAM_CDN_HOST: ${BUNNY_STREAM_CDN_HOST:-}
+      ADMIN_PASSCODE: ${ADMIN_PASSCODE:-}
+
+volumes:
+  moveihub_pgdata:
