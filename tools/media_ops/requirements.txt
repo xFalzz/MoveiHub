@@ -1,0 +1,2 @@
+# MoveiHub Media Operations Toolkit uses Python 3.10+ standard library only.
+# No third-party runtime dependencies are required for CI or container execution.
