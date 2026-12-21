@@ -1,0 +1,20 @@
+# Line ending normalization across Windows, macOS, and Linux CI
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.docx binary
+
+# GitHub Linguist explicit visibility for MoveiHub polyglot engineering layers
+app/styles/**/*.css linguist-detectable=true
+public/api-docs/**/*.html linguist-detectable=true
+public/api-docs/**/*.css linguist-detectable=true
+public/api-docs/**/*.js linguist-detectable=true
+public/sw.js linguist-detectable=true
+packages/moveihub-sdk/**/*.js linguist-detectable=true
+scripts/**/*.mjs linguist-detectable=true
+scripts/ops/**/*.sh linguist-detectable=true
+tools/media_ops/**/*.py linguist-detectable=true
+tools/stream-signer/**/*.go linguist-detectable=true
+prisma/sql/**/*.sql linguist-detectable=true linguist-language=PLpgSQL
+Dockerfile linguist-detectable=true
+Makefile linguist-detectable=true

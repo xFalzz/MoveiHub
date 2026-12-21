@@ -58,30 +58,30 @@
       </div>
 
       <div class="endpoint-grid">
-        <article class="endpoint-card" data-method="GET" data-path="/api/search?q=Interstellar&amp;lang=en">
+        <article class="endpoint-card" data-method="GET" data-path="/api/tmdb/search?q=Interstellar&amp;page=1">
           <div class="endpoint-top">
             <span class="method-pill method-get">GET</span>
-            <code>/api/search</code>
+            <code>/api/tmdb/search</code>
           </div>
-          <p>Multi-entity search across films, series, and creators with regional localization (`en` / `id`).</p>
+          <p>Multi-entity search across films, series, and creators with paginated normalized payloads.</p>
           <button type="button" class="try-btn" data-try="search">Load in Sandbox</button>
         </article>
 
-        <article class="endpoint-card" data-method="POST" data-path="/api/watch/authorize">
+        <article class="endpoint-card" data-method="GET" data-path="/api/stream/authorize?slug=sintel-2010">
           <div class="endpoint-top">
-            <span class="method-pill method-post">POST</span>
-            <code>/api/watch/authorize</code>
+            <span class="method-pill method-get">GET</span>
+            <code>/api/stream/authorize</code>
           </div>
           <p>Authorizes zero-ad legal playback for any published Screening Room slug and returns direct MP4 or signed Bunny HLS manifests.</p>
           <button type="button" class="try-btn" data-try="authorize">Load in Sandbox</button>
         </article>
 
-        <article class="endpoint-card" data-method="GET" data-path="/api/compare?leftId=157336&amp;leftType=movie&amp;rightId=27205&amp;rightType=movie&amp;region=ID">
+        <article class="endpoint-card" data-method="GET" data-path="/api/tmdb/compare?id=157336&amp;type=movie&amp;region=ID&amp;locale=en">
           <div class="endpoint-top">
             <span class="method-pill method-get">GET</span>
-            <code>/api/compare</code>
+            <code>/api/tmdb/compare</code>
           </div>
-          <p>Side-by-side cinema comparison payload including ratings, runtimes, box-office figures, genres, and regional availability.</p>
+          <p>Structured cinema intelligence payload including ratings, runtimes, box-office ROI, genres, and regional availability.</p>
           <button type="button" class="try-btn" data-try="compare">Load in Sandbox</button>
         </article>
 

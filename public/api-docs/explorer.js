@@ -5,17 +5,17 @@
 const PRESETS = {
   search: {
     method: "GET",
-    path: "/api/search?q=Interstellar&lang=en",
+    path: "/api/tmdb/search?q=Interstellar&page=1",
     body: "",
   },
   authorize: {
-    method: "POST",
-    path: "/api/watch/authorize",
-    body: JSON.stringify({ slug: "sintel-2010", region: "ID" }, null, 2),
+    method: "GET",
+    path: "/api/stream/authorize?slug=sintel-2010",
+    body: "",
   },
   compare: {
     method: "GET",
-    path: "/api/compare?leftId=157336&leftType=movie&rightId=27205&rightType=movie&region=ID",
+    path: "/api/tmdb/compare?id=157336&type=movie&region=ID&locale=en",
     body: "",
   },
   status: {

@@ -8,12 +8,11 @@ export interface MoveiHubClientOptions {
   headers?: Record<string, string>;
 }
 
-export interface CompareParams {
-  leftId: number;
-  leftType?: "movie" | "tv";
-  rightId: number;
-  rightType?: "movie" | "tv";
+export interface CompareTitleParams {
+  id: number;
+  type?: "movie" | "tv";
   region?: string;
+  locale?: "en" | "id";
 }
 
 export interface SignBunnyPathParams {
@@ -83,9 +82,9 @@ export class MoveiHubClient {
       headers?: Record<string, string>;
     }
   ): Promise<T>;
-  searchCatalog<T = unknown>(query: string, opts?: { page?: number; locale?: "en" | "id" }): Promise<T>;
-  authorizeStream<T = unknown>(slug: string, opts?: { region?: string }): Promise<T>;
-  compareTitles<T = unknown>(params: CompareParams): Promise<T>;
+  searchCatalog<T = unknown>(query: string, opts?: { page?: number }): Promise<T>;
+  authorizeStream<T = unknown>(slug: string): Promise<T>;
+  getCompareTitle<T = unknown>(params: CompareTitleParams): Promise<T>;
   getSeasonEpisodes<T = unknown>(tvId: number, seasonNumber: number): Promise<T>;
   getConciergeStatus<T = unknown>(): Promise<T>;
   submitCreatorFilm<T = unknown>(submission: Record<string, unknown>): Promise<T>;

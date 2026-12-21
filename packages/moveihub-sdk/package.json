@@ -1,6 +1,6 @@
 {
   "name": "@xfalzz/moveihub-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official zero-dependency JavaScript/TypeScript SDK for MoveiHub Cinema Intelligence, Screening Room authorization, Taste DNA scoring, and Bunny Stream Path Token V2 signing.",
   "type": "module",
   "main": "./index.js",
