@@ -44,7 +44,7 @@ interface CatalogToolOutput {
 }
 
 function ChatCinemaCard({ item }: { item: AgentCardItem }) {
-  const { dict } = usePreferences();
+  const { locale, dict } = usePreferences();
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const { openTrailer } = useTrailer();
   const saved = isInWatchlist(item.id, item.mediaType);
@@ -52,7 +52,7 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
   return (
     <div className="flex items-center gap-3 rounded-[10px] bg-[#0B0B0F] p-2.5 hairline transition-colors hover:border-[#E5A93C]/45">
       <Link
-        href={`/${item.mediaType}/${item.id}`}
+        href={item.freeWatchSlug ? `/watch/${item.freeWatchSlug}?play=1` : `/${item.mediaType}/${item.id}`}
         className="relative h-16 w-11 shrink-0 overflow-hidden rounded-[6px] bg-[#181820]"
       >
         <Image
@@ -66,12 +66,12 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
 
       <div className="min-w-0 flex-1">
         <Link
-          href={`/${item.mediaType}/${item.id}`}
+          href={item.freeWatchSlug ? `/watch/${item.freeWatchSlug}?play=1` : `/${item.mediaType}/${item.id}`}
           className="line-clamp-1 text-xs font-bold text-[#F5F2EB] transition-colors hover:text-[#E5A93C] sm:text-sm"
         >
           {item.title}
         </Link>
-        <div className="mt-0.5 flex items-center gap-2 font-mono text-[11px] tabular-nums text-[#A6A29A]">
+        <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[11px] tabular-nums text-[#A6A29A]">
           <span>{item.year || dict.common.tba}</span>
           <span>·</span>
           <span className="uppercase">
@@ -83,6 +83,11 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
               {item.rating.toFixed(1)}
             </span>
           )}
+          {item.zeroAdNative && (
+            <span className="rounded bg-[#10B981]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#10B981]">
+              {locale === 'id' ? '0% Iklan' : 'Zero-Ad'}
+            </span>
+          )}
         </div>
         {item.overview && (
           <p className="mt-1 line-clamp-1 text-xs text-[#9A968E]">{item.overview}</p>
@@ -90,20 +95,31 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() =>
-            openTrailer({
-              id: item.id,
-              mediaType: item.mediaType,
-              title: item.title,
-            })
-          }
-          aria-label={`Play trailer for ${item.title}`}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-[#E5A93C] text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
-        >
-          <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
-        </button>
+        {item.freeWatchSlug ? (
+          <Link
+            href={`/watch/${item.freeWatchSlug}?play=1`}
+            aria-label={`${dict.home.watchNow}: ${item.title}`}
+            className="inline-flex h-11 items-center gap-1.5 rounded-md bg-[#E5A93C] px-3 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
+          >
+            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            <span className="hidden sm:inline">{dict.home.watchNow}</span>
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() =>
+              openTrailer({
+                id: item.id,
+                mediaType: item.mediaType,
+                title: item.title,
+              })
+            }
+            aria-label={`Play trailer for ${item.title}`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-[#E5A93C] text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
+          >
+            <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
+          </button>
+        )}
         <button
           type="button"
           onClick={() =>
@@ -360,7 +376,8 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
                     if (
                       part.type === 'tool-searchCatalog' ||
                       part.type === 'tool-discoverCatalog' ||
-                      part.type === 'tool-getTrendingCatalog'
+                      part.type === 'tool-getTrendingCatalog' ||
+                      part.type === 'tool-searchScreeningRoom'
                     ) {
                       const toolPart = part as {
                         state?: string;

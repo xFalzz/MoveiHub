@@ -10,6 +10,10 @@ const ServerEnvSchema = z.object({
   OPENAI_API_KEY: z.string().min(1).optional(),
   DATABASE_URL: z.string().min(1).optional(),
   NEXT_PUBLIC_SITE_URL: z.string().url().optional(),
+  STREAM_SIGNING_SECRET: z.string().min(16).optional(),
+  BUNNY_STREAM_CDN_HOST: z.string().min(1).optional(),
+  BUNNY_STREAM_TOKEN_KEY: z.string().min(1).optional(),
+  CLOUDFLARE_STREAM_DOMAIN: z.string().min(1).optional(),
 });
 
 export function getServerEnv() {
@@ -23,5 +27,9 @@ export function getServerEnv() {
     openaiApiKey: env.OPENAI_API_KEY || '',
     databaseUrl: env.DATABASE_URL || '',
     siteUrl: env.NEXT_PUBLIC_SITE_URL || 'https://moveihub.vercel.app',
+    streamSigningSecret: env.STREAM_SIGNING_SECRET || '',
+    bunnyCdnHost: env.BUNNY_STREAM_CDN_HOST || '',
+    bunnyTokenKey: env.BUNNY_STREAM_TOKEN_KEY || '',
+    cloudflareStreamDomain: env.CLOUDFLARE_STREAM_DOMAIN || '',
   };
 }

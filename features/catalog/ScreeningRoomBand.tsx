@@ -96,7 +96,9 @@ export function ScreeningRoomBand() {
                 {film.synopsis}
               </p>
               <div className="mt-3 flex items-center justify-between gap-2 pt-1 text-[11px]">
-                <span className="truncate font-medium text-[#10B981]">{film.licenseLabel}</span>
+                <span className="truncate font-medium text-[#10B981]">
+                  {film.zeroAdNative ? dict.watch.zeroAdBadge : dict.watch.studioEmbedBadge}
+                </span>
                 <Link
                   href={`/watch/${film.slug}?play=1`}
                   className="shrink-0 font-semibold text-[#E5A93C] hover:underline"

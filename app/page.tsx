@@ -60,7 +60,7 @@ export default async function HomePage() {
       {/* 1. Full-Bleed Cinema Hero Spotlight */}
       <HeroSpotlight items={spotlights} />
 
-      {/* Alternating Editorial Rhythm — Never Repetitive Identical Grids */}
+      {/* Alternating Editorial Rhythm: Never Repetitive Identical Grids */}
       <div className="space-y-20 py-16 md:space-y-24 md:py-20">
         {/* 2. Monumental Top 10 Trending Cinema Rail */}
         <Suspense fallback={<RailSkeleton />}>

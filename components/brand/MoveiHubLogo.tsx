@@ -58,7 +58,7 @@ export function ConciergeMark({
 }
 
 /**
- * Unified Architectural Wordmark — Clean, balanced, timeless.
+ * Unified Architectural Wordmark: Clean, balanced, timeless.
  */
 export function MoveiHubWordmark({
   compact = false,

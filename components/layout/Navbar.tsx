@@ -184,7 +184,7 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
                     transition={{ duration: 0.14 }}
-                    className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#181820] p-3.5 hairline-strong shadow-2xl"
+                    className="absolute right-0 mt-2 w-80 rounded-2xl bg-[#181820] p-3.5 hairline-strong shadow-2xl"
                   >
                     <p className="mb-2 text-xs font-semibold text-[#A6A29A]">
                       {dict.nav.interfaceLanguage}
@@ -221,7 +221,7 @@ export function Navbar() {
                             setRegion(item.code);
                             setIsLocaleMenuOpen(false);
                           }}
-                          className={`flex min-h-10 items-center justify-between rounded-md px-2.5 text-xs transition-colors ${
+                          className={`flex min-h-10 items-center justify-between gap-2 rounded-md px-2.5 text-xs transition-colors ${
                             region === item.code
                               ? 'bg-[#E5A93C]/20 font-semibold text-[#E5A93C]'
                               : 'text-[#A6A29A] hover:bg-white/5 hover:text-[#F5F2EB]'
@@ -230,7 +230,7 @@ export function Navbar() {
                           <span className="truncate">
                             {locale === 'id' ? item.idLabel : item.label}
                           </span>
-                          <span className="font-mono text-[10px] opacity-85">{item.code}</span>
+                          <span className="shrink-0 font-mono text-[10px] opacity-85">{item.code}</span>
                         </button>
                       ))}
                     </div>

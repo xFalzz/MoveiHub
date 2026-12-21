@@ -81,7 +81,7 @@ export function MediaCard({ item, forcedType, rank, priority = false }: MediaCar
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#070709]/95 via-[#070709]/35 to-transparent" />
 
-          {/* Rating & 44px Accessible Watchlist Control (Crisp Opaque Surfaces — No Card Blur) */}
+          {/* Rating & 44px Accessible Watchlist Control (Crisp Opaque Surfaces, No Card Blur) */}
           <div className="absolute inset-x-2 top-2 flex items-center justify-between gap-2">
             {rating > 0 ? (
               <span className="inline-flex items-center gap-1 rounded-md bg-[#070709]/90 px-2 py-1 font-mono text-[11px] font-semibold tabular-nums hairline">

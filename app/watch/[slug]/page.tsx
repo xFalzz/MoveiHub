@@ -68,7 +68,10 @@ export default async function WatchFilmPage({ params, searchParams }: WatchFilmP
         description: localized.synopsis,
         thumbnailUrl: getBackdropUrl(film.backdropPath, 'w1280'),
         duration: `PT${film.runtimeMinutes}M`,
-        embedUrl: `https://www.youtube-nocookie.com/embed/${film.youtubeId}`,
+        ...(film.directMp4Url ? { contentUrl: film.directMp4Url } : {}),
+        ...(film.youtubeId
+          ? { embedUrl: `https://www.youtube-nocookie.com/embed/${film.youtubeId}` }
+          : {}),
         isAccessibleForFree: true,
       },
       {

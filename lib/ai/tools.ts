@@ -13,6 +13,12 @@ import {
 } from '@/lib/tmdb/client';
 import { getYear } from '@/lib/tmdb/images';
 import type { MediaItem, MediaType } from '@/lib/tmdb/types';
+import {
+  getScreeningFilmByTmdbId,
+  isNativeZeroAdFilm,
+  type ScreeningMoodTag,
+} from '@/lib/watch/catalog';
+import { queryScreeningRoomCatalog } from '@/lib/watch/recommendations';
 
 export interface AgentCardItem {
   id: number;
@@ -22,6 +28,8 @@ export interface AgentCardItem {
   rating: number;
   posterPath: string | null;
   overview: string;
+  freeWatchSlug?: string;
+  zeroAdNative?: boolean;
 }
 
 function toAgentCards(items: MediaItem[], forcedType?: MediaType, limit = 5): AgentCardItem[] {
@@ -31,6 +39,7 @@ function toAgentCards(items: MediaItem[], forcedType?: MediaType, limit = 5): Ag
     .map((item) => {
       const mediaType: MediaType =
         forcedType ?? (item.media_type === 'tv' || (!item.title && Boolean(item.name)) ? 'tv' : 'movie');
+      const freeScreening = mediaType === 'movie' ? getScreeningFilmByTmdbId(item.id) : undefined;
       return {
         id: item.id,
         mediaType,
@@ -39,6 +48,8 @@ function toAgentCards(items: MediaItem[], forcedType?: MediaType, limit = 5): Ag
         rating: Number((item.vote_average ?? 0).toFixed(1)),
         posterPath: item.poster_path,
         overview: (item.overview || '').slice(0, 180),
+        freeWatchSlug: freeScreening?.slug,
+        zeroAdNative: freeScreening ? isNativeZeroAdFilm(freeScreening) : undefined,
       };
     });
 }
@@ -184,6 +195,7 @@ export function createMoveiBotTools(defaultRegion: string) {
 
         const movie = await getMovieDetails(id);
         if (!movie) return { found: false };
+        const freeScreening = getScreeningFilmByTmdbId(movie.id);
         return {
           found: true,
           id: movie.id,
@@ -199,6 +211,51 @@ export function createMoveiBotTools(defaultRegion: string) {
             .map((c) => c.name),
           topCast: (movie.credits?.cast ?? []).slice(0, 5).map((c) => c.name),
           overview: movie.overview,
+          freeWatchSlug: freeScreening?.slug ?? null,
+          zeroAdNative: freeScreening ? isNativeZeroAdFilm(freeScreening) : false,
+        };
+      },
+    }),
+
+    searchScreeningRoom: tool({
+      description:
+        'Search MoveiHub\'s own 100% legal, free, ad-free full-length Screening Room catalog (39 verified Public Domain classics, official studio sci-fi, Indonesian cinema, open animation, vintage Technicolor animation, and documentaries playable directly in MoveiHub Theater). Always invoke this when a user asks for free, ad-free, or immediately watchable full films on MoveiHub.',
+      inputSchema: z.object({
+        query: z.string().max(100).optional().describe('Optional title, director, country, or genre keyword'),
+        category: z
+          .enum(['all', 'classics', 'scifi', 'indonesian', 'animation', 'documentary', 'vintage_animation'])
+          .optional()
+          .default('all'),
+        mood: z
+          .enum(['short', 'warm', 'suspense', 'midnight', 'scifi', 'heritage'])
+          .optional()
+          .describe('Viewing mood preset'),
+        maxMinutes: z.number().int().min(4).max(180).optional().describe('Maximum film duration in minutes'),
+        zeroAdNativeOnly: z.boolean().optional().default(false),
+      }),
+      execute: async (input) => {
+        const matches = queryScreeningRoomCatalog({
+          query: input.query,
+          category: input.category,
+          mood: input.mood as ScreeningMoodTag | undefined,
+          maxMinutes: input.maxMinutes,
+          zeroAdNativeOnly: input.zeroAdNativeOnly,
+          limit: 5,
+        });
+        const cards: AgentCardItem[] = matches.map((film) => ({
+          id: film.tmdbId,
+          mediaType: 'movie',
+          title: film.title,
+          year: String(film.year),
+          rating: film.rating,
+          posterPath: film.posterPath,
+          overview: `${film.runtimeMinutes}m · ${film.director} · ${film.synopsisEn}`.slice(0, 180),
+          freeWatchSlug: film.slug,
+          zeroAdNative: isNativeZeroAdFilm(film),
+        }));
+        return {
+          count: cards.length,
+          titles: cards,
         };
       },
     }),

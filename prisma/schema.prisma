@@ -40,11 +40,13 @@ model User {
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 
-  watchlistItems  WatchlistItem[]
-  customLists     CustomList[]
-  reviews         Review[]
-  releaseAlerts   ReleaseAlert[]
-  aiUsageLogs     AiUsageLog[]
+  watchlistItems    WatchlistItem[]
+  customLists       CustomList[]
+  reviews           Review[]
+  releaseAlerts     ReleaseAlert[]
+  aiUsageLogs       AiUsageLog[]
+  playbackSessions  PlaybackSession[]
+  tvodTransactions  TvodTransaction[]
 
   @@index([email])
   @@index([username])
@@ -153,4 +155,185 @@ model AiUsageLog {
 
   @@index([userId, createdAt])
   @@index([agentType, createdAt])
+}
+
+// ============================================================================
+// MoveiHub Zero-Ad Native Legal Streaming & Creator Portal Models (v2.0)
+// ============================================================================
+
+enum ScreeningStatus {
+  DRAFT
+  PUBLISHED
+  TAKEDOWN
+}
+
+enum AccessTier {
+  FREE
+  PRO
+  TVOD
+}
+
+enum LicenseCategory {
+  PUBLIC_DOMAIN
+  CC0
+  CC_BY
+  CC_BY_SA
+  CC_BY_NC_SA
+  STUDIO_FREE
+  DIRECT_NON_EXCLUSIVE
+  SVOD_AGGREGATOR
+}
+
+enum SubmissionStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum TransactionStatus {
+  PENDING
+  PAID
+  EXPIRED
+  REFUNDED
+}
+
+model ScreeningAsset {
+  id              String          @id @default(cuid())
+  slug            String          @unique
+  tmdbId          Int
+  title           String
+  releaseYear     Int
+  runtimeSec      Int
+  director        String
+  strand          String
+  hlsMasterPath   String?
+  directMp4Url    String?
+  providerAssetId String?
+  accessTier      AccessTier      @default(FREE)
+  priceMinor      Int             @default(0)
+  currency        String          @default("IDR")
+  status          ScreeningStatus @default(DRAFT)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  license          RightsLicense?
+  subtitleTracks   SubtitleTrack[]
+  playbackSessions PlaybackSession[]
+  transactions     TvodTransaction[]
+  takedownLogs     TakedownAuditLog[]
+
+  @@index([status, strand])
+  @@index([tmdbId])
+}
+
+model RightsLicense {
+  id                  String          @id @default(cuid())
+  assetId             String          @unique
+  licenseType         LicenseCategory
+  isCommercialAllowed Boolean         @default(true)
+  rightsHolderName    String
+  contractDocUrl      String?
+  allowedTerritories  String[]        @default(["GLOBAL"])
+  validFrom           DateTime        @default(now())
+  validUntil          DateTime?
+  verifiedBy          String?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  asset ScreeningAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@index([licenseType, isCommercialAllowed])
+}
+
+model SubtitleTrack {
+  id        String   @id @default(cuid())
+  assetId   String
+  langCode  String
+  label     String
+  vttUrl    String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  asset ScreeningAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([assetId, langCode])
+  @@index([assetId])
+}
+
+model CreatorSubmission {
+  id                        String           @id @default(cuid())
+  creatorEmail              String
+  studioName                String
+  filmTitle                 String
+  releaseYear               Int
+  runtimeMinutes            Int
+  country                   String
+  genre                     String
+  screenerUrl               String
+  synopsis                  String
+  licensePreference         LicenseCategory  @default(DIRECT_NON_EXCLUSIVE)
+  rightsDeclarationAccepted Boolean          @default(false)
+  reviewStatus              SubmissionStatus @default(PENDING)
+  reviewerNotes             String?
+  createdAt                 DateTime         @default(now())
+  updatedAt                 DateTime         @updatedAt
+
+  @@index([reviewStatus, createdAt])
+  @@index([creatorEmail])
+}
+
+model PlaybackSession {
+  id               String   @id @default(cuid())
+  userId           String?
+  anonHash         String?
+  assetId          String
+  lastPositionSec  Int      @default(0)
+  completed        Boolean  @default(false)
+  watchDurationSec Int      @default(0)
+  countryCode      String   @default("ID")
+  updatedAt        DateTime @updatedAt
+  createdAt        DateTime @default(now())
+
+  user  User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  asset ScreeningAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, assetId])
+  @@index([assetId, updatedAt])
+  @@index([anonHash, assetId])
+}
+
+model TvodTransaction {
+  id              String            @id @default(cuid())
+  userId          String
+  assetId         String?
+  planType        AccessTier
+  idempotencyKey  String            @unique
+  amountMinor     Int
+  currency        String            @default("IDR")
+  gateway         String
+  status          TransactionStatus @default(PENDING)
+  accessExpiresAt DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset ScreeningAsset? @relation(fields: [assetId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@index([assetId, status])
+}
+
+model TakedownAuditLog {
+  id          String    @id @default(cuid())
+  assetId     String
+  claimant    String
+  reason      String
+  receivedAt  DateTime  @default(now())
+  resolvedAt  DateTime?
+  actionTaken String?
+
+  asset ScreeningAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@index([assetId, receivedAt])
 }

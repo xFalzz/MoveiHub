@@ -29,9 +29,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/ai', priority: 0.8, freq: 'weekly' as const },
     { path: '/about', priority: 0.6, freq: 'monthly' as const },
     { path: '/pro', priority: 0.6, freq: 'monthly' as const },
+    { path: '/creators', priority: 0.75, freq: 'monthly' as const },
     { path: '/developers', priority: 0.6, freq: 'monthly' as const },
     { path: '/legal/privacy', priority: 0.4, freq: 'yearly' as const },
     { path: '/legal/terms', priority: 0.4, freq: 'yearly' as const },
+    { path: '/legal/copyright', priority: 0.5, freq: 'yearly' as const },
   ];
 
   const entries: MetadataRoute.Sitemap = [

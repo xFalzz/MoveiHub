@@ -98,6 +98,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/creators" className="transition-colors hover:text-[#F5F2EB]">
+                    {dict.footer.links.creatorPortal}
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about" className="transition-colors hover:text-[#F5F2EB]">
                     {dict.footer.links.aboutMoveihub}
                   </Link>
@@ -116,6 +121,11 @@ export function Footer() {
                 <li>
                   <Link href="/legal/terms" className="transition-colors hover:text-[#F5F2EB]">
                     {dict.footer.links.terms}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/legal/copyright" className="transition-colors hover:text-[#F5F2EB]">
+                    {dict.footer.links.copyrightPolicy}
                   </Link>
                 </li>
               </ul>

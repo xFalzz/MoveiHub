@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -13,8 +13,10 @@ import {
   Film,
   Lightbulb,
   LightbulbOff,
+  Loader2,
   Play,
   ShieldCheck,
+  Sparkles,
   Star,
 } from 'lucide-react';
 import {
@@ -22,11 +24,31 @@ import {
   SCREENING_CATALOG,
   type ScreeningFilm,
 } from '@/lib/watch/catalog';
+import { getDoubleFeatureCompanion } from '@/lib/watch/recommendations';
 import { getBackdropUrl } from '@/lib/tmdb/images';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useWatchlist } from '@/features/watchlist/WatchlistContext';
 import { useMoveiBot } from '@/features/ai-agents/MoveiBotContext';
 import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
+import {
+  NativeCinemaPlayer,
+  type SubtitleTrackOption,
+} from '@/features/watch/NativeCinemaPlayer';
+
+interface StreamAuthResponse {
+  slug: string;
+  countryCode: string;
+  accessTier: string;
+  isCommercialAllowed: boolean;
+  zeroAdNative: boolean;
+  hlsUrl: string | null;
+  directMp4Url: string | null;
+  fallbackYoutubeId: string | null;
+  archiveUrl: string | null;
+  subtitles: SubtitleTrackOption[];
+  token: string;
+  expiresAt: string;
+}
 
 export function ScreeningTheater({
   film,
@@ -41,38 +63,89 @@ export function ScreeningTheater({
 
   const [isPlaying, setIsPlaying] = useState(initialAutoPlay);
   const [cinemaMode, setCinemaMode] = useState(false);
+  const [streamAuth, setStreamAuth] = useState<StreamAuthResponse | null>(null);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [preferAlternateEmbed, setPreferAlternateEmbed] = useState(false);
 
-  const localized = localizeScreeningFilm(film, locale);
+  const localized = useMemo(() => localizeScreeningFilm(film, locale), [film, locale]);
+  const doubleFeature = useMemo(() => getDoubleFeatureCompanion(film, locale), [film, locale]);
   const saved = isInWatchlist(film.tmdbId, 'movie');
 
-  const upNext = SCREENING_CATALOG.filter((item) => item.slug !== film.slug)
-    .sort((a, b) => {
-      if (a.category === film.category && b.category !== film.category) return -1;
-      if (b.category === film.category && a.category !== film.category) return 1;
-      return b.rating - a.rating;
-    })
-    .slice(0, 8)
-    .map((item) => localizeScreeningFilm(item, locale));
+  const upNext = useMemo(
+    () =>
+      SCREENING_CATALOG.filter(
+        (item) => item.slug !== film.slug && item.slug !== doubleFeature?.companion.slug
+      )
+        .sort((a, b) => {
+          if (a.category === film.category && b.category !== film.category) return -1;
+          if (b.category === film.category && a.category !== film.category) return 1;
+          return b.rating - a.rating;
+        })
+        .slice(0, 8)
+        .map((item) => localizeScreeningFilm(item, locale)),
+    [film.slug, film.category, doubleFeature?.companion.slug, locale]
+  );
 
   useEffect(() => {
     setIsPlaying(initialAutoPlay);
+    setStreamAuth(null);
+    setAuthError(null);
+    setPreferAlternateEmbed(false);
   }, [film.slug, initialAutoPlay]);
 
+  // Authorize playback session via server-side signed stream API whenever user plays
   useEffect(() => {
-    recordView({
-      id: film.tmdbId,
-      mediaType: 'movie',
-      title: film.title,
-      posterPath: film.posterPath,
-      releaseYear: String(film.year),
-      rating: film.rating,
-    });
-    setActiveTitle({
-      id: film.tmdbId,
-      mediaType: 'movie',
-      title: film.title,
-      year: String(film.year),
-    });
+    if (!isPlaying) return;
+    let cancelled = false;
+    setAuthLoading(true);
+    setAuthError(null);
+
+    fetch(`/api/stream/authorize?slug=${encodeURIComponent(film.slug)}`, {
+      cache: 'no-store',
+    })
+      .then(async (res) => {
+        const data = (await res.json()) as StreamAuthResponse & { error?: string };
+        if (!res.ok) {
+          throw new Error(data.error || 'Playback authorization failed.');
+        }
+        return data;
+      })
+      .then((data) => {
+        if (!cancelled) {
+          setStreamAuth(data);
+          setAuthLoading(false);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setAuthError(err instanceof Error ? err.message : 'Unable to authorize stream.');
+          setAuthLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isPlaying, film.slug]);
+
+  useEffect(() => {
+    if (film.isDirectTmdbMatch !== false) {
+      recordView({
+        id: film.tmdbId,
+        mediaType: 'movie',
+        title: film.title,
+        posterPath: film.posterPath,
+        releaseYear: String(film.year),
+        rating: film.rating,
+      });
+      setActiveTitle({
+        id: film.tmdbId,
+        mediaType: 'movie',
+        title: film.title,
+        year: String(film.year),
+      });
+    }
     return () => setActiveTitle(null);
   }, [film, recordView, setActiveTitle]);
 
@@ -84,6 +157,10 @@ export function ScreeningTheater({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [cinemaMode]);
+
+  const canUseNative = Boolean(streamAuth?.hlsUrl || streamAuth?.directMp4Url);
+  const usingNativePlayer = canUseNative && !preferAlternateEmbed;
+  const activeYoutubeId = streamAuth?.fallbackYoutubeId ?? film.youtubeId ?? null;
 
   return (
     <div className="min-h-screen bg-[#070709] pt-24 pb-16">
@@ -107,27 +184,41 @@ export function ScreeningTheater({
             <span>{dict.watch.theater.backToRoom}</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setCinemaMode((prev) => !prev)}
-            className={`relative z-50 inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-xs font-semibold transition-colors ${
-              cinemaMode
-                ? 'bg-[#E5A93C] text-[#09090B]'
-                : 'border border-white/15 bg-[#101015] text-[#F5F2EB] hover:border-[#E5A93C]/50 hover:text-[#E5A93C]'
-            }`}
-          >
-            {cinemaMode ? (
-              <>
-                <Lightbulb className="h-4 w-4" aria-hidden="true" />
-                <span>{dict.watch.theater.cinemaModeOn}</span>
-              </>
-            ) : (
-              <>
-                <LightbulbOff className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
-                <span>{dict.watch.theater.cinemaModeOff}</span>
-              </>
+          <div className="flex flex-wrap items-center gap-2">
+            {canUseNative && activeYoutubeId && (
+              <button
+                type="button"
+                onClick={() => setPreferAlternateEmbed((prev) => !prev)}
+                className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[#101015] px-3.5 text-xs font-semibold text-[#A6A29A] transition-colors hover:border-[#E5A93C]/50 hover:text-[#F5F2EB]"
+              >
+                {preferAlternateEmbed
+                  ? dict.watch.theater.switchToNative
+                  : dict.watch.theater.switchToAlt}
+              </button>
             )}
-          </button>
+
+            <button
+              type="button"
+              onClick={() => setCinemaMode((prev) => !prev)}
+              className={`relative z-50 inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-xs font-semibold transition-colors ${
+                cinemaMode
+                  ? 'bg-[#E5A93C] text-[#09090B]'
+                  : 'border border-white/15 bg-[#101015] text-[#F5F2EB] hover:border-[#E5A93C]/50 hover:text-[#E5A93C]'
+              }`}
+            >
+              {cinemaMode ? (
+                <>
+                  <Lightbulb className="h-4 w-4" aria-hidden="true" />
+                  <span>{dict.watch.theater.cinemaModeOn}</span>
+                </>
+              ) : (
+                <>
+                  <LightbulbOff className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
+                  <span>{dict.watch.theater.cinemaModeOff}</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Main Theater + Up Next Split */}
@@ -140,16 +231,7 @@ export function ScreeningTheater({
               }`}
             >
               <div className="relative aspect-video w-full bg-black">
-                {isPlaying ? (
-                  <iframe
-                    key={film.youtubeId}
-                    src={`https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
-                    title={`${film.title} (${film.year})`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                ) : (
+                {!isPlaying ? (
                   <button
                     type="button"
                     onClick={() => setIsPlaying(true)}
@@ -166,6 +248,15 @@ export function ScreeningTheater({
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/30" />
 
+                    <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                      {localized.zeroAdNative && (
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#10B981] hairline">
+                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{dict.watch.zeroAdBadge}</span>
+                        </span>
+                      )}
+                    </div>
+
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center">
                       <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#E5A93C] text-[#09090B] shadow-2xl transition-transform duration-200 group-hover:scale-110">
                         <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
@@ -180,7 +271,48 @@ export function ScreeningTheater({
                       </div>
                     </div>
                   </button>
-                )}
+                ) : authLoading ? (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#070709] px-6 text-center">
+                    <Loader2 className="h-9 w-9 animate-spin text-[#E5A93C]" aria-hidden="true" />
+                    <p className="text-xs font-medium text-[#D4D0C8]">
+                      {dict.watch.theater.authorizingStream}
+                    </p>
+                  </div>
+                ) : authError ? (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[#070709] px-6 text-center">
+                    <p className="max-w-md text-sm text-[#D4D0C8]">{authError}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsPlaying(false);
+                        window.setTimeout(() => setIsPlaying(true), 50);
+                      }}
+                      className="inline-flex min-h-11 items-center rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] hover:bg-[#F2BE5C]"
+                    >
+                      {dict.common.retry}
+                    </button>
+                  </div>
+                ) : usingNativePlayer && streamAuth ? (
+                  <NativeCinemaPlayer
+                    slug={film.slug}
+                    title={film.title}
+                    posterUrl={getBackdropUrl(film.backdropPath, 'w1280')}
+                    hlsUrl={streamAuth.hlsUrl}
+                    directMp4Url={streamAuth.directMp4Url}
+                    subtitles={streamAuth.subtitles}
+                    fallbackYoutubeId={streamAuth.fallbackYoutubeId}
+                    onFallbackToOfficialEmbed={() => setPreferAlternateEmbed(true)}
+                  />
+                ) : activeYoutubeId ? (
+                  <iframe
+                    key={activeYoutubeId}
+                    src={`https://www.youtube-nocookie.com/embed/${activeYoutubeId}?autoplay=1&rel=0&modestbranding=1`}
+                    title={`${film.title} (${film.year})`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : null}
               </div>
 
               {/* Verified License & Direct Source Footer */}
@@ -195,15 +327,11 @@ export function ScreeningTheater({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={`https://www.youtube.com/watch?v=${film.youtubeId}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#E5A93C] hover:underline"
-                  >
-                    <span>{dict.watch.theater.watchOnYoutube}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  {film.isCommercialAllowed === false && (
+                    <span className="rounded bg-[#E5A93C]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#E5A93C]">
+                      {dict.watch.theater.nonCommercialNotice}
+                    </span>
+                  )}
                   {film.archiveUrl && (
                     <a
                       href={film.archiveUrl}
@@ -212,6 +340,17 @@ export function ScreeningTheater({
                       className="inline-flex items-center gap-1 font-medium text-[#A6A29A] hover:text-[#F5F2EB] hover:underline"
                     >
                       <span>{dict.watch.theater.archiveMirror}</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                  {film.youtubeId && (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${film.youtubeId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-[#E5A93C] hover:underline"
+                    >
+                      <span>{dict.watch.theater.watchOnYoutube}</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
@@ -267,55 +406,61 @@ export function ScreeningTheater({
 
               {/* Action Strip */}
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    toggleWatchlist({
-                      id: film.tmdbId,
-                      mediaType: 'movie',
-                      title: film.title,
-                      posterPath: film.posterPath,
-                      releaseYear: String(film.year),
-                      rating: film.rating,
-                    })
-                  }
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-xs font-semibold transition-colors ${
-                    saved
-                      ? 'border border-[#E5A93C]/50 bg-[#E5A93C]/15 text-[#E5A93C]'
-                      : 'border border-white/15 bg-white/[0.04] text-[#F5F2EB] hover:border-white/30'
-                  }`}
-                >
-                  {saved ? (
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Bookmark className="h-4 w-4" aria-hidden="true" />
-                  )}
-                  <span>{saved ? dict.detail.inWatchlist : dict.detail.addToWatchlist}</span>
-                </button>
+                {film.isDirectTmdbMatch !== false && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        toggleWatchlist({
+                          id: film.tmdbId,
+                          mediaType: 'movie',
+                          title: film.title,
+                          posterPath: film.posterPath,
+                          releaseYear: String(film.year),
+                          rating: film.rating,
+                        })
+                      }
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-xs font-semibold transition-colors ${
+                        saved
+                          ? 'border border-[#E5A93C]/50 bg-[#E5A93C]/15 text-[#E5A93C]'
+                          : 'border border-white/15 bg-white/[0.04] text-[#F5F2EB] hover:border-white/30'
+                      }`}
+                    >
+                      {saved ? (
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Bookmark className="h-4 w-4" aria-hidden="true" />
+                      )}
+                      <span>{saved ? dict.detail.inWatchlist : dict.detail.addToWatchlist}</span>
+                    </button>
 
-                <Link
-                  href={`/movie/${film.tmdbId}`}
-                  className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-white/[0.04] px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
-                >
-                  {dict.watch.theater.openDossier}
-                </Link>
+                    <Link
+                      href={`/movie/${film.tmdbId}`}
+                      className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-white/[0.04] px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+                    >
+                      {dict.watch.theater.openDossier}
+                    </Link>
 
-                <Link
-                  href={`/compare?a=movie:${film.tmdbId}`}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
-                >
-                  <ArrowLeftRight className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
-                  <span>{dict.watch.theater.compareTitle}</span>
-                </Link>
+                    <Link
+                      href={`/compare?a=movie:${film.tmdbId}`}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+                    >
+                      <ArrowLeftRight className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
+                      <span>{dict.watch.theater.compareTitle}</span>
+                    </Link>
+                  </>
+                )}
 
                 <button
                   type="button"
                   onClick={() =>
                     openBot(
                       locale === 'id'
-                        ? `Berikan analisis bebas spoiler tentang "${film.title}" (${film.year}) karya ${film.director}, konteks sejarahnya, dan 3 film serupa.`
+                        ? `Berikan analisis bebas spoiler tentang "${film.title}" (${film.year}) karya ${film.director}, konteks sejarahnya, dan 3 film serupa yang bisa saya tonton.`
                         : `Give me a spoiler-free breakdown of "${film.title}" (${film.year}) by ${film.director}, its significance in cinema history, and 3 similar recommendations.`,
-                      { id: film.tmdbId, mediaType: 'movie', title: film.title, year: String(film.year) }
+                      film.isDirectTmdbMatch !== false
+                        ? { id: film.tmdbId, mediaType: 'movie', title: film.title, year: String(film.year) }
+                        : undefined
                     )
                   }
                   className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
@@ -345,6 +490,70 @@ export function ScreeningTheater({
                 </div>
               </div>
             </div>
+
+            {/* Layer 2: Curated Double-Feature Pairing Card */}
+            {doubleFeature && (
+              <section
+                aria-label={dict.watch.theater.doubleFeatureTitle}
+                className="overflow-hidden rounded-2xl bg-[#101015] p-5 hairline-gold sm:p-6"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E5A93C]">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <span>{dict.watch.theater.doubleFeatureTitle}</span>
+                </div>
+
+                <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <Link
+                    href={`/watch/${doubleFeature.companion.slug}?play=1`}
+                    className="group relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-[#181820] sm:w-56"
+                  >
+                    <Image
+                      src={getBackdropUrl(doubleFeature.companion.backdropPath, 'w780')}
+                      alt={doubleFeature.companion.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 224px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/25">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E5A93C] text-[#09090B]">
+                        <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </Link>
+
+                  <div className="min-w-0 flex-1 space-y-2.5">
+                    <div>
+                      <p className="font-mono text-xs tabular-nums text-[#A6A29A]">
+                        {doubleFeature.companion.year} · {doubleFeature.companion.runtimeMinutes}{' '}
+                        {dict.home.minUnit} · {doubleFeature.companion.rating.toFixed(1)} TMDB
+                      </p>
+                      <h3 className="mt-1 text-lg font-bold text-[#F5F2EB]">
+                        {doubleFeature.companion.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#D4D0C8]">{doubleFeature.note}</p>
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <Link
+                        href={`/watch/${doubleFeature.companion.slug}?play=1`}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] hover:bg-[#F2BE5C]"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                        <span>{dict.watch.theater.watchCompanion}</span>
+                      </Link>
+                      {doubleFeature.compareHref && (
+                        <Link
+                          href={doubleFeature.compareHref}
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-4 text-xs font-semibold text-[#F5F2EB] hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+                        >
+                          <ArrowLeftRight className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
+                          <span>{dict.watch.theater.comparePair}</span>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Right: Up Next Full-Film Queue */}
@@ -384,7 +593,11 @@ export function ScreeningTheater({
                         <Star className="h-3 w-3 fill-[#E5A93C] text-[#E5A93C]" aria-hidden="true" />
                         {nextFilm.rating.toFixed(1)}
                       </span>
-                      <span className="truncate text-[#10B981]">{nextFilm.licenseLabel}</span>
+                      <span className="truncate text-[#10B981]">
+                        {nextFilm.zeroAdNative
+                          ? dict.watch.zeroAdBadge
+                          : dict.watch.studioEmbedBadge}
+                      </span>
                     </div>
                   </div>
                 </Link>
