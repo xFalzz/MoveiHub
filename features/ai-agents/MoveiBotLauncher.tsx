@@ -22,10 +22,10 @@ export function MoveiBotLauncher() {
           type="button"
           onClick={() => openBot()}
           aria-label="Open MoveiBot Cinema Concierge"
-          className="fixed bottom-4 right-4 z-[70] inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-[#E5A93C] text-xs font-bold text-[#09090B] shadow-2xl transition-all hover:scale-[1.04] hover:bg-[#F2BE5C] sm:bottom-6 sm:right-6 sm:w-auto sm:px-5"
+          className="fixed bottom-6 right-6 z-[70] hidden h-12 items-center justify-center gap-2 rounded-full bg-[#E5A93C] px-5 text-xs font-bold text-[#09090B] shadow-2xl transition-all hover:scale-[1.04] hover:bg-[#F2BE5C] md:inline-flex"
         >
           <ConciergeMark className="h-4 w-4 shrink-0" />
-          <span className="hidden sm:inline">MoveiBot</span>
+          <span>MoveiBot</span>
         </button>
       )}
 

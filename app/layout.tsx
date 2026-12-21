@@ -8,7 +8,9 @@ import { WatchlistProvider } from '@/features/watchlist/WatchlistContext';
 import { TrailerProvider } from '@/features/catalog/TrailerContext';
 import { MoveiBotProvider } from '@/features/ai-agents/MoveiBotContext';
 import { Navbar } from '@/components/layout/Navbar';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Footer } from '@/components/layout/Footer';
+import { PwaInstallPrompt } from '@/components/pwa/PwaInstallPrompt';
 import { MoveiBotLauncher } from '@/features/ai-agents/MoveiBotLauncher';
 import { ToastViewport } from '@/components/ui/ToastViewport';
 
@@ -37,6 +39,7 @@ const { siteUrl } = getServerEnv();
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   themeColor: '#070709',
 };
 
@@ -57,6 +60,12 @@ export const metadata: Metadata = {
     'official trailers',
     'film curation',
   ],
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'MoveiHub',
+  },
   alternates: {
     canonical: '/',
   },
@@ -133,6 +142,8 @@ export default async function RootLayout({
                   {children}
                 </main>
                 <Footer />
+                <MobileBottomNav />
+                <PwaInstallPrompt />
                 <MoveiBotLauncher />
                 <ToastViewport />
               </MoveiBotProvider>
