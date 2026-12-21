@@ -38,7 +38,7 @@ test("MoveiHubClient retries transient 503 on GET and returns parsed JSON", asyn
   assert.equal(status.ready, true);
 });
 
-test("MoveiHubClient sends POST JSON payload for authorizeStream", async () => {
+test("MoveiHubClient calls GET /api/stream/authorize with slug query parameter", async () => {
   let capturedInit = null;
   let capturedUrl = "";
 
@@ -57,9 +57,8 @@ test("MoveiHubClient sends POST JSON payload for authorizeStream", async () => {
   const client = new MoveiHubClient({ region: "SG", fetchImpl: mockFetch });
   const result = await client.authorizeStream("sintel-2010");
 
-  assert.equal(capturedUrl, "https://moveihub.vercel.app/api/watch/authorize");
-  assert.equal(capturedInit.method, "POST");
-  assert.deepEqual(JSON.parse(capturedInit.body), { slug: "sintel-2010", region: "SG" });
+  assert.equal(capturedUrl, "https://moveihub.vercel.app/api/stream/authorize?slug=sintel-2010");
+  assert.equal(capturedInit.method, "GET");
   assert.equal(result.authorized, true);
 });
 

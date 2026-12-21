@@ -143,17 +143,16 @@ export class MoveiHubClient {
   /**
    * Search movies, series, and people across MoveiHub's global catalog.
    * @param {string} query
-   * @param {{ page?: number; locale?: 'en' | 'id' }} [opts]
+   * @param {{ page?: number }} [opts]
    */
   searchCatalog(query, opts = {}) {
     if (!query || !query.trim()) {
       throw new MoveiHubError("Search query must be non-empty", { code: "VALIDATION_ERROR" });
     }
-    return this.request("/api/search", {
+    return this.request("/api/tmdb/search", {
       query: {
         q: query.trim(),
         page: opts.page ?? 1,
-        lang: opts.locale || this.locale,
       },
     });
   }
@@ -161,33 +160,29 @@ export class MoveiHubClient {
   /**
    * Authorize a verified legal Screening Room film stream (zero-ad native HLS/MP4).
    * @param {string} slug
-   * @param {{ region?: string }} [opts]
    */
-  authorizeStream(slug, opts = {}) {
+  authorizeStream(slug) {
     if (!slug || !slug.trim()) {
       throw new MoveiHubError("Film slug is required", { code: "VALIDATION_ERROR" });
     }
-    return this.request("/api/watch/authorize", {
-      method: "POST",
-      body: {
+    return this.request("/api/stream/authorize", {
+      query: {
         slug: slug.trim(),
-        region: (opts.region || this.region).toUpperCase(),
       },
     });
   }
 
   /**
-   * Compare two titles side-by-side via MoveiHub Compare Studio API.
-   * @param {{ leftId: number; leftType?: 'movie' | 'tv'; rightId: number; rightType?: 'movie' | 'tv'; region?: string }} params
+   * Fetch structured comparison intelligence for a movie or series.
+   * @param {{ id: number; type?: 'movie' | 'tv'; region?: string; locale?: 'en' | 'id' }} params
    */
-  compareTitles(params) {
-    return this.request("/api/compare", {
+  getCompareTitle(params) {
+    return this.request("/api/tmdb/compare", {
       query: {
-        leftId: params.leftId,
-        leftType: params.leftType || "movie",
-        rightId: params.rightId,
-        rightType: params.rightType || "movie",
+        id: params.id,
+        type: params.type || "movie",
         region: (params.region || this.region).toUpperCase(),
+        locale: params.locale || this.locale,
       },
     });
   }
@@ -198,8 +193,11 @@ export class MoveiHubClient {
    * @param {number} seasonNumber
    */
   getSeasonEpisodes(tvId, seasonNumber) {
-    return this.request(`/api/tv/${encodeURIComponent(tvId)}/season/${encodeURIComponent(seasonNumber)}`, {
-      query: { lang: this.locale },
+    return this.request("/api/tmdb/season", {
+      query: {
+        tvId,
+        season: seasonNumber,
+      },
     });
   }
 
