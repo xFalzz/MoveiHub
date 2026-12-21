@@ -10,7 +10,7 @@
 - [Movies Index](https://moveihub.vercel.app/movies/trending): Trending, Popular, Top Rated, Now Playing, and Upcoming feature films.
 - [TV Series Index](https://moveihub.vercel.app/tv-shows/trending): Trending, Popular, Top Rated, and Airing Today television series with full season and episode guides.
 - [Curated Collections](https://moveihub.vercel.app/collections): Editorial anthologies covering sci-fi mysteries, Indonesian cinema, Korean thrillers, animation auteurs, prestige TV, and late-night horror.
-- [Legal Watch Hub](https://moveihub.vercel.app/watch): Official theatrical trailers theater and regional legal streaming directory.
+- [Screening Room & Legal Watch Hub](https://moveihub.vercel.app/watch): Free 100% legal full-length screening room featuring verified Public Domain classic features, official studio sci-fi films, Indonesian cinema shorts, and Creative Commons open animation, plus official trailers and regional OTT directory.
 - [Personal Watchlist & Taste DNA](https://moveihub.vercel.app/watchlist): Status tracking, Taste DNA preference breakdown, Tonight's Pick roulette, and portable JSON backup.
 - [MoveiBot Concierge](https://moveihub.vercel.app/ai): Interactive cinema advisor for mood-based curation, spoiler-safe plot guidance, and regional availability checks.
 
@@ -26,4 +26,4 @@
 
 - Catalog metadata and audience ratings are attributed explicitly to TMDB.
 - Regional streaming, rent, and purchase availability is sourced via JustWatch through TMDB.
-- MoveiHub strictly supports licensed streaming platforms and official studio trailers; it does not host or link to unauthorized streams.
+- MoveiHub strictly supports licensed streaming platforms, verified Public Domain cinema, Creative Commons open films, and official studio releases; it never hosts or links to unauthorized streams.

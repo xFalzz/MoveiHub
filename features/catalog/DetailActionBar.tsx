@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeftRight, Bookmark, Check, Play, Share2 } from 'lucide-react';
+import { ArrowLeftRight, Bookmark, Check, Film, Play, Share2 } from 'lucide-react';
 import type { MediaType } from '@/lib/tmdb/types';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useWatchlist } from '@/features/watchlist/WatchlistContext';
@@ -18,6 +18,7 @@ interface DetailActionBarProps {
   releaseYear: string;
   rating: number;
   trailerKey: string | null;
+  freeWatchSlug?: string | null;
 }
 
 export function DetailActionBar({
@@ -28,6 +29,7 @@ export function DetailActionBar({
   releaseYear,
   rating,
   trailerKey,
+  freeWatchSlug = null,
 }: DetailActionBarProps) {
   const { locale, dict } = usePreferences();
   const { isInWatchlist, toggleWatchlist, recordView, pushToast } = useWatchlist();
@@ -77,6 +79,16 @@ export function DetailActionBar({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
+      {freeWatchSlug && (
+        <Link
+          href={`/watch/${freeWatchSlug}?play=1`}
+          className="inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-[#E5A93C] px-6 text-sm font-bold text-[#09090B] transition-all hover:bg-[#F2BE5C] active:scale-[0.98]"
+        >
+          <Film className="h-4 w-4" aria-hidden="true" />
+          <span>{dict.detail.watchFullFilm}</span>
+        </Link>
+      )}
+
       <button
         type="button"
         onClick={() =>
@@ -87,7 +99,11 @@ export function DetailActionBar({
             initialVideoKey: trailerKey,
           })
         }
-        className="inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-[#E5A93C] px-6 text-sm font-bold text-[#09090B] transition-all hover:bg-[#F2BE5C] active:scale-[0.98]"
+        className={`inline-flex min-h-12 items-center gap-2.5 rounded-lg px-6 text-sm font-bold transition-all active:scale-[0.98] ${
+          freeWatchSlug
+            ? 'border border-white/15 bg-white/[0.05] text-[#F5F2EB] hover:border-[#E5A93C]/50 hover:text-[#E5A93C]'
+            : 'bg-[#E5A93C] text-[#09090B] hover:bg-[#F2BE5C]'
+        }`}
       >
         <Play className="h-4 w-4 fill-current" aria-hidden="true" />
         <span>{dict.detail.watchTrailer}</span>

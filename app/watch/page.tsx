@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, Film, ShieldCheck, Tv } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Tv } from 'lucide-react';
 import { getNewTrailersShowcase } from '@/lib/tmdb/client';
 import { STREAMING_PROVIDERS } from '@/lib/tmdb/constants';
 import { getRequestPreferences } from '@/lib/i18n/server';
 import { getDictionary } from '@/lib/i18n/dictionaries';
+import { FreeScreeningCatalog } from '@/features/watch/FreeScreeningCatalog';
 import { WatchTrailersGrid } from '@/features/watch/WatchTrailersGrid';
 
 export const metadata: Metadata = {
-  title: 'Watch Hub: Official Trailers & Legal Streaming Guide',
+  title: 'Screening Room & Legal Watch Hub | Watch Free Legal Full Films',
   description:
-    'Watch official cinema trailers in-app and discover legal streaming availability across Netflix, Disney+, Prime Video, Vidio, and Apple TV+.',
+    'Watch verified full-length Public Domain classics, official studio sci-fi films, Indonesian cinema shorts, and open animation legally for free inside MoveiHub, plus browse regional OTT catalogs.',
   alternates: { canonical: '/watch' },
 };
 
@@ -25,8 +26,8 @@ export default async function WatchHubPage() {
     <div className="min-h-screen bg-[#070709] pt-28 pb-16">
       <div className="mx-auto max-w-[1440px] space-y-16 px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
+        <header className="max-w-3xl border-b border-white/[0.08] pb-8">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#10B981]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {dict.watch.badge} · {dict.nav.regionLabel} {region}
@@ -38,9 +39,12 @@ export default async function WatchHubPage() {
           <p className="mt-3 text-sm leading-relaxed text-[#A6A29A] sm:text-base">
             {dict.watch.subtitle}
           </p>
-        </div>
+        </header>
 
-        {/* Regional Legal Streaming Quick-Launch */}
+        {/* 1. Real Playable 18-Film Legal Screening Room */}
+        <FreeScreeningCatalog />
+
+        {/* 2. Regional Licensed OTT Quick-Launch */}
         <section aria-label={dict.watch.browseStreaming}>
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -78,7 +82,7 @@ export default async function WatchHubPage() {
           </div>
         </section>
 
-        {/* Official Theater Trailers Grid */}
+        {/* 3. Official Theater Trailers Grid */}
         <section aria-label={dict.watch.latestTrailers}>
           <div className="mb-6">
             <h2 className="text-2xl font-bold text-[#F5F2EB] sm:text-3xl">
@@ -86,30 +90,6 @@ export default async function WatchHubPage() {
             </h2>
           </div>
           <WatchTrailersGrid items={trailers} />
-        </section>
-
-        {/* Legal Indie Showcase Coming Soon Banner */}
-        <section className="rounded-2xl bg-[#101015] p-6 hairline-gold sm:p-10">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#E5A93C]">
-                <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{dict.watch.upcomingBadge}</span>
-              </p>
-              <h2 className="mt-2 font-serif text-3xl italic text-[#F5F2EB]">
-                {dict.watch.upcomingTitle}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#A6A29A]">
-                {dict.watch.upcomingBody}
-              </p>
-            </div>
-            <Link
-              href="/about"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg border border-[#E5A93C]/50 bg-[#E5A93C]/10 px-6 text-xs font-bold text-[#E5A93C] transition-colors hover:bg-[#E5A93C] hover:text-[#09090B]"
-            >
-              {dict.watch.partnerCta}
-            </Link>
-          </div>
         </section>
       </div>
     </div>

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getServerEnv } from '@/lib/env';
 import { CURATED_COLLECTIONS } from '@/lib/tmdb/constants';
 import { getPopularMovies, getTrendingMovies, getTrendingTv } from '@/lib/tmdb/client';
+import { SCREENING_CATALOG } from '@/lib/watch/catalog';
 
 export const revalidate = 3600;
 
@@ -45,6 +46,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
+    })),
+    ...SCREENING_CATALOG.map((film) => ({
+      url: `${siteUrl}/watch/${film.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
     })),
   ];
 

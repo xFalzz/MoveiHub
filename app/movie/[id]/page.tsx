@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, Star } from 'lucide-react';
 import { getMovieDetails, pickBestTrailerKey } from '@/lib/tmdb/client';
 import { getGenreLabel } from '@/lib/tmdb/constants';
+import { getScreeningFilmByTmdbId } from '@/lib/watch/catalog';
 import {
   formatCurrency,
   formatDate,
@@ -61,6 +62,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
   const title = movie.title || movie.name || 'Untitled';
   const year = getYear(movie.release_date);
   const trailerKey = pickBestTrailerKey(movie.videos?.results);
+  const screeningFilm = getScreeningFilmByTmdbId(movie.id);
   const directors = (movie.credits?.crew ?? []).filter((c) => c.job === 'Director');
   const writers = (movie.credits?.crew ?? [])
     .filter((c) => c.department === 'Writing')
@@ -246,6 +248,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
                   releaseYear={year}
                   rating={movie.vote_average}
                   trailerKey={trailerKey}
+                  freeWatchSlug={screeningFilm?.slug ?? null}
                 />
               </div>
             </div>

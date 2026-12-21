@@ -15,6 +15,7 @@ import { HeroSpotlight } from '@/features/catalog/HeroSpotlight';
 import { MediaRail } from '@/features/catalog/MediaRail';
 import { MoodPlatformStrip } from '@/features/catalog/MoodPlatformStrip';
 import { EditorialSpotlightCard } from '@/features/catalog/EditorialSpotlightCard';
+import { ScreeningRoomBand } from '@/features/catalog/ScreeningRoomBand';
 import { UpcomingCalendarRail } from '@/features/catalog/UpcomingCalendarRail';
 import { AiShowcaseBand } from '@/features/catalog/AiShowcaseBand';
 
@@ -74,7 +75,10 @@ export default async function HomePage() {
           />
         </Suspense>
 
-        {/* 3. Interactive Mood & Legal Streaming Platform Quick-Launch */}
+        {/* 3. Free Legal Full-Length Screening Room */}
+        <ScreeningRoomBand />
+
+        {/* 4. Interactive Mood & Legal Streaming Platform Quick-Launch */}
         <MoodPlatformStrip />
 
         {/* 4. Asymmetric Editorial Collection Feature */}
