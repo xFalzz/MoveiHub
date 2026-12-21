@@ -1,0 +1,566 @@
+{
+  "common": {
+    "skipToContent": "Skip to main content",
+    "film": "Film",
+    "series": "Series",
+    "person": "Person",
+    "all": "All",
+    "page": "Page",
+    "retry": "Try Again",
+    "resetAll": "Reset All",
+    "resetFilters": "Reset Filters",
+    "close": "Close",
+    "clear": "Clear",
+    "backHome": "Back to Home",
+    "openPage": "Open Page",
+    "tba": "TBA",
+    "notDisclosed": "Not disclosed",
+    "notApplicable": "Not applicable",
+    "notAvailable": "Not available",
+    "notListed": "Not listed"
+  },
+  "nav": {
+    "home": "Home",
+    "movies": "Movies",
+    "tv": "Series",
+    "discover": "Discover",
+    "compare": "Compare",
+    "collections": "Collections",
+    "watch": "Watch",
+    "watchlist": "Vault",
+    "ai": "MoveiBot",
+    "searchTrigger": "Search",
+    "searchPlaceholder": "Search films, series, directors...",
+    "interfaceLanguage": "Interface Language",
+    "streamingRegion": "Streaming Region",
+    "regionLabel": "Region"
+  },
+  "searchPalette": {
+    "minChars": "Type at least 2 characters to search across global films, series, actors, and directors.",
+    "noMatches": "No direct matches found. Press Enter to open full archive search.",
+    "navigate": "Navigate",
+    "open": "Open",
+    "close": "Close",
+    "viewAllFor": "View all results for"
+  },
+  "hero": {
+    "spotlightLabel": "Featured",
+    "watchTrailer": "Watch Trailer",
+    "addToWatchlist": "Save",
+    "inWatchlist": "Saved",
+    "details": "Details",
+    "tmdbScore": "TMDB",
+    "paused": "Paused",
+    "auto": "Auto",
+    "pauseSlideshow": "Pause spotlight rotation",
+    "playSlideshow": "Resume spotlight rotation"
+  },
+  "home": {
+    "topTenTitle": "Top 10 This Week",
+    "topTenSubtitle": "Most watched films worldwide right now",
+    "moodTitle": "Filter by Platform or Mood",
+    "moodSubtitle": "Jump straight into curated cinema available in your region",
+    "openDiscoverStudio": "Open Discover Studio",
+    "legalPlatforms": "Legal Platforms",
+    "moodPresets": "Mood Presets",
+    "editorialTitle": "Editorial Collection",
+    "stillFrame": "Still Frame",
+    "openCollection": "Open Full Collection",
+    "allCollections": "All Collections",
+    "trendingTvTitle": "Acclaimed Series",
+    "trendingTvSubtitle": "Television series capturing global audiences right now",
+    "popularMoviesTitle": "Popular Motion Pictures",
+    "topRatedTitle": "Cinema Canon",
+    "topRatedSubtitle": "Highest-rated motion pictures of all time",
+    "upcomingTitle": "Coming to Theaters",
+    "upcomingSubtitle": "Release calendar of anticipated premieres",
+    "synopsisComingSoon": "Release synopsis coming soon.",
+    "aiBandEyebrow": "MoveiBot Concierge",
+    "aiBandTitle": "Curate tonight by mood, craft, or streaming platform",
+    "aiBandSubtitle": "Live catalog lookup, regional legal streaming verification, and spoiler-safe cinema guidance in one focused conversation.",
+    "askMoveiBot": "Ask MoveiBot",
+    "compareTwoTitles": "Compare Two Titles",
+    "aiBandCta": "Open Studio",
+    "screeningBandBadge": "MoveiHub Screening Room · Ad-Free",
+    "screeningBandTitle": "Watch Full Films Right Now",
+    "screeningBandSubtitle": "Stream 65+ rights-verified full-length films: Oscar-winning modern shorts, Indonesian indie cinema, contemporary sci-fi & horror, open animation, and restored classics.",
+    "screeningBandCta": "Open Screening Room",
+    "watchNow": "Watch Full Film",
+    "minUnit": "min",
+    "tryPromptLabel": "Try a live cinema prompt",
+    "starterPrompts": [
+      "Curate 4 cerebral sci-fi films rated above 7.8",
+      "Top Indonesian thriller or horror films worth watching",
+      "Where can I stream Dune: Part Two legally right now?",
+      "Pick a concise under-2-hour drama for a rainy evening"
+    ],
+    "viewAll": "View All"
+  },
+  "movies": {
+    "sectionLabel": "Motion Pictures",
+    "advancedFilters": "Advanced Filters",
+    "empty": "No movies found for this page.",
+    "returnTrending": "Return to Trending",
+    "categories": {
+      "trending": {
+        "tab": "Trending",
+        "title": "Trending Movies",
+        "subtitle": "Motion pictures generating the highest global momentum this week"
+      },
+      "popular": {
+        "tab": "Popular",
+        "title": "Popular Movies",
+        "subtitle": "Most-watched feature films across audiences worldwide"
+      },
+      "top-rated": {
+        "tab": "Top Rated",
+        "title": "Top Rated Canon",
+        "subtitle": "Critically acclaimed masterpieces with the highest TMDB audience scores"
+      },
+      "now-playing": {
+        "tab": "Now Playing",
+        "title": "Now Playing in Theaters",
+        "subtitle": "Current theatrical releases screening right now"
+      },
+      "upcoming": {
+        "tab": "Upcoming",
+        "title": "Upcoming Premieres",
+        "subtitle": "Anticipated cinema releases arriving in theaters soon"
+      }
+    }
+  },
+  "tv": {
+    "sectionLabel": "Television",
+    "advancedFilters": "Advanced Filters",
+    "empty": "No TV series found for this page.",
+    "returnTrending": "Return to Trending",
+    "categories": {
+      "trending": {
+        "tab": "Trending",
+        "title": "Trending TV Series",
+        "subtitle": "Television series capturing global conversation this week"
+      },
+      "popular": {
+        "tab": "Popular",
+        "title": "Popular TV Series",
+        "subtitle": "Most streamed and discussed series around the world"
+      },
+      "top-rated": {
+        "tab": "Top Rated",
+        "title": "Top Rated Television",
+        "subtitle": "Highest-rated drama, sci-fi, anime, and limited series of all time"
+      },
+      "airing-today": {
+        "tab": "Airing Today",
+        "title": "Airing Today",
+        "subtitle": "Shows releasing fresh episodes on broadcast and streaming today"
+      }
+    }
+  },
+  "discover": {
+    "title": "Discover & Filter Studio",
+    "subtitle": "Combine genres, eras, audience scores, original languages, and regional streaming platforms in real time. Every filter combination generates a shareable URL.",
+    "moviesTab": "Movies",
+    "tvTab": "TV Series",
+    "sortOrder": "Sort Order",
+    "era": "Era",
+    "minRating": "Min Rating",
+    "language": "Language",
+    "platform": "Platform",
+    "allPlatforms": "All Platforms",
+    "anyScore": "Any Score",
+    "anyEra": "Any Era",
+    "genresLabel": "Genres (Combine Multiple)",
+    "showingPrefix": "Showing",
+    "of": "of",
+    "indexedFilms": "indexed films",
+    "indexedSeries": "indexed series",
+    "emptyTitle": "No titles match this exact filter combination",
+    "emptyBody": "Try lowering the minimum rating, switching the streaming region, or removing one genre constraint.",
+    "sortOptions": {
+      "popular": "Most Popular",
+      "rated": "Highest Rated",
+      "reviewed": "Most Reviewed",
+      "newest": "Newest Releases"
+    },
+    "ratingOptions": {
+      "r6": "6.0+ Good",
+      "r7": "7.0+ Great",
+      "r75": "7.5+ Acclaimed",
+      "r8": "8.0+ Masterpiece"
+    }
+  },
+  "compare": {
+    "title": "Cinema Compare Studio",
+    "subtitle": "Evaluate two films or television series side-by-side across audience ratings, runtime, box office return, creative leadership, shared genre DNA, and licensed streaming availability in your region.",
+    "slotA": "Title A",
+    "slotB": "Title B",
+    "pickerPlaceholder": "Switch title (search movie or series)...",
+    "swapSides": "Swap Sides",
+    "compareWithAi": "Compare With MoveiBot",
+    "trailer": "Trailer",
+    "save": "Save",
+    "saved": "Saved",
+    "sharedGenreDna": "Shared Genre DNA:",
+    "noListingRegion": "No listing in region",
+    "rentPrefix": "Rent:",
+    "metrics": {
+      "score": "TMDB Audience Score",
+      "duration": "Duration / Format",
+      "budget": "Production Budget",
+      "boxOffice": "Global Box Office",
+      "roi": "Commercial Multiple (ROI)",
+      "creators": "Direction / Creators",
+      "cast": "Lead Cast",
+      "streaming": "Legal Streaming",
+      "votes": "votes",
+      "seasonsUnit": "Seasons",
+      "budgetMultiple": "x budget"
+    }
+  },
+  "detail": {
+    "backMovies": "Back to Movies",
+    "backTv": "Back to Series",
+    "watchTrailer": "Watch Official Trailer",
+    "watchFullFilm": "Watch Full Film Free",
+    "addToWatchlist": "Save to Vault",
+    "inWatchlist": "Saved in Vault",
+    "share": "Share",
+    "compare": "Compare",
+    "linkCopied": "Link copied to clipboard",
+    "askAi": "Ask MoveiBot",
+    "whereToWatch": "Where to Watch",
+    "stream": "Stream",
+    "rent": "Rent",
+    "buy": "Buy",
+    "free": "Free",
+    "allWatchOptions": "All Watch Options",
+    "legalAttribution": "Legal availability provided by JustWatch & TMDB",
+    "noProviders": "No streaming availability listed for this region yet. Switch your streaming region to check other territories.",
+    "overview": "Overview",
+    "noOverviewMovie": "No synopsis is currently available for this film.",
+    "noOverviewTv": "No synopsis is currently available for this series.",
+    "cast": "Cast & Crew",
+    "writing": "Writing",
+    "episodes": "Seasons & Episodes",
+    "noEpisodes": "No episode list available for this season yet.",
+    "episodeNoSynopsis": "Episode synopsis has not been released yet.",
+    "episodeError": "Unable to load episodes for this season. Please try again.",
+    "videos": "Trailers & Featurettes",
+    "similar": "More Like This",
+    "director": "Director",
+    "creator": "Created By",
+    "status": "Status",
+    "budget": "Budget",
+    "revenue": "Box Office",
+    "language": "Original Language",
+    "runtime": "Runtime",
+    "seasons": "Seasons",
+    "episodesLabel": "Episodes",
+    "released": "Release Date",
+    "firstAired": "First Aired",
+    "theaterLabel": "Official Theater Preview",
+    "loadingReel": "Loading official reel...",
+    "noTrailer": "No official trailer is currently available for this title.",
+    "trailerError": "Unable to load trailer right now. Please try again."
+  },
+  "person": {
+    "backCatalog": "Back to Catalog",
+    "artistProfile": "Artist Profile",
+    "knownFor": "Known For",
+    "born": "Born",
+    "birthplace": "Birthplace",
+    "totalCredits": "Total Credits",
+    "titlesIndexed": "titles indexed",
+    "noBio": "Biography details are not yet published for this artist.",
+    "signatureWorks": "Signature Works",
+    "filmographyIndex": "Filmography Index"
+  },
+  "searchPage": {
+    "titleEmpty": "Search MoveiHub",
+    "resultsFor": "Results for",
+    "placeholder": "Search movies, series, actors, directors...",
+    "button": "Search",
+    "tabs": {
+      "all": "All Results",
+      "movie": "Movies",
+      "tv": "TV Series",
+      "person": "People & Cast"
+    },
+    "emptyHintPrefix": "Enter a title, director, actor, or franchise above, or press",
+    "emptyHintSuffix": "anywhere on MoveiHub for instant search.",
+    "matchesFound": "matches found",
+    "noResultsTitle": "No matches found for",
+    "noResultsBody": "Check the spelling, try the original title, or ask MoveiBot to identify a film by plot description.",
+    "browseDiscover": "Browse Discover Studio",
+    "askAi": "Ask MoveiBot"
+  },
+  "collections": {
+    "title": "Curated Cinema Collections",
+    "subtitle": "Hand-crafted film and television programs built around craft, atmosphere, and regional cinematic movements.",
+    "exploreProgram": "Explore Program",
+    "allCollections": "All Collections"
+  },
+  "watch": {
+    "badge": "Curated Screening Room · Ad-Free",
+    "title": "MoveiHub Screening Room & Legal Watch Hub",
+    "subtitle": "Stream verified full-length classics, sci-fi anthologies, Indonesian cinema, open animation, and documentaries directly inside MoveiHub's zero-ad cinema player, plus locate licensed OTT catalogs in your country.",
+    "browseStreaming": "Browse Licensed OTT Catalogs in",
+    "allFilters": "All Filters",
+    "latestTrailers": "Latest Theatrical Trailers",
+    "whereToWatchBtn": "Where to Watch",
+    "noTrailers": "No official trailers are currently queued. Check back shortly.",
+    "screeningTitle": "Curated Ad-Free Screening Room",
+    "screeningSubtitle": "Press play to stream complete, rights-verified motion pictures with zero video ads and full keyboard cinema controls.",
+    "fullFilmBadge": "Full Film",
+    "watchFullFilmBtn": "Watch Full Film",
+    "zeroAdNativeOnly": "Direct Ad-Free Stream",
+    "zeroAdBadge": "Direct · Ad-Free",
+    "studioEmbedBadge": "Official Studio",
+    "filmOfTheWeek": "Film of the Week",
+    "continueWatching": "Continue Watching",
+    "resumeAt": "Resume at",
+    "recommendedTitle": "Curated For Your Taste DNA",
+    "recommendedSubtitle": "Smart selections matched to your saved Vault items, watch history, and audience rating profile.",
+    "moodHeading": "Viewing Mood",
+    "allMoods": "Any Mood",
+    "noFilterMatch": "No screening titles match this filter combination.",
+    "submitFilmCta": "Submit Your Indie Film to MoveiHub",
+    "categories": {
+      "all": "All Films",
+      "indonesian": "Indonesian Cinema",
+      "scifi": "Sci-Fi & Cyberpunk",
+      "modern_horror": "Modern Horror",
+      "festival": "Festival & Oscar",
+      "animation": "Modern Animation",
+      "classics": "Classic Features",
+      "documentary": "Documentaries",
+      "vintage_animation": "Golden Age Cartoons"
+    },
+    "theater": {
+      "backToRoom": "Back to Screening Room",
+      "cinemaModeOn": "Exit Cinema Mode",
+      "cinemaModeOff": "Cinema Mode (Dim Lights)",
+      "pressToPlay": "Start Full Screening",
+      "authorizingStream": "Authorizing zero-ad licensed stream...",
+      "licenseVerified": "Verified Legal License",
+      "rightsHolder": "Source & Rights",
+      "watchOnYoutube": "Official YouTube Link",
+      "archiveMirror": "Internet Archive Source",
+      "curatorNote": "Curator Note",
+      "openDossier": "Full Film Dossier",
+      "compareTitle": "Compare Title",
+      "askAi": "Discuss With MoveiBot",
+      "upNext": "More Full Films to Watch",
+      "nowPlaying": "Now Screening",
+      "doubleFeatureTitle": "Curated Double-Feature Pairing",
+      "watchCompanion": "Watch Companion",
+      "comparePair": "Compare Both",
+      "switchToNative": "Switch to Zero-Ad Native Player",
+      "switchToAlt": "Alternate Official Source",
+      "nonCommercialNotice": "Strictly Free Non-Commercial License (CC BY-NC-SA)",
+      "embedFallbackHint": "Keyboard shortcuts in Native Player: Space/K Play-Pause, J/L Seek 10s, M Mute, F Fullscreen."
+    }
+  },
+  "watchlist": {
+    "title": "Personal Vault & Taste DNA",
+    "subtitle": "Track what you plan to watch, analyze your viewing profile, and export your library cleanly at any time.",
+    "pickTonight": "Pick For Tonight",
+    "exportJson": "Export JSON",
+    "importJson": "Import",
+    "tonightSelection": "Tonight's Selection",
+    "tabs": {
+      "all": "All Saved",
+      "want_to_watch": "Want to Watch",
+      "watching": "Watching",
+      "watched": "Watched",
+      "favorites": "Favorites"
+    },
+    "statusOptions": {
+      "want_to_watch": "Want to Watch",
+      "watching": "Watching",
+      "watched": "Watched"
+    },
+    "emptyTitle": "Your vault is empty here",
+    "emptyBody": "Bookmark any film or series across MoveiHub to build your personal Taste DNA and watch queue.",
+    "openDiscover": "Open Discover Studio",
+    "compareTwo": "Compare Two Titles",
+    "recentlyViewed": "Recently Viewed",
+    "tasteDna": {
+      "title": "Personal Taste DNA",
+      "computedFrom": "Computed from",
+      "savedTitle": "saved title",
+      "savedTitles": "saved titles",
+      "avgScore": "Average TMDB Score",
+      "completion": "Completion Progress",
+      "formatBalance": "Format Balance",
+      "dominantEra": "Dominant Era & Favorites",
+      "favoritesWord": "favorites",
+      "inProgressWord": "in progress"
+    }
+  },
+  "ai": {
+    "titleAccent": "Concierge",
+    "subtitle": "Your dedicated film programmer for live catalog curation, directing craft comparisons, and legal streaming availability in your country.",
+    "statusActive": "MoveiBot Concierge Active",
+    "statusStandby": "Concierge Standby",
+    "viewingPrefix": "Viewing:",
+    "welcomeTitle": "MoveiBot Cinema Concierge",
+    "welcomeBody": "Curated recommendations, spoiler-safe breakdowns, and legal regional streaming lookup in English or Bahasa Indonesia.",
+    "you": "You",
+    "searchingCatalog": "Searching cinema archive...",
+    "verifyingPlatforms": "Verifying licensed platforms...",
+    "inspectingDossier": "Inspecting title dossier...",
+    "curating": "MoveiBot is curating...",
+    "errorText": "MoveiBot could not complete this request right now. Please try again.",
+    "placeholder": "Ask for mood curation, comparisons, or legal streaming...",
+    "drawerSubtitle": "Cinema Concierge",
+    "cards": {
+      "c1Title": "Live Verified Catalog",
+      "c1Body": "Every recommendation is verified live against the global archive and returned with interactive poster cards and trailers.",
+      "c2Title": "Regional Watch Lookup",
+      "c2Body": "Checks licensed streaming, rental, and purchase options across major OTT services tailored to your active region.",
+      "c3Title": "Craft & Mood Curation",
+      "c3Body": "Ask by pacing, cinematography, runtime, country of origin, or compare two titles before committing to tonight's watch.",
+      "c4Title": "Spoiler-Safe & Licensed Only",
+      "c4Body": "Protects plot endings unless you explicitly ask for spoilers, and strictly supports legal streaming platforms."
+    }
+  },
+  "about": {
+    "headlineStart": "Built for people who treat",
+    "headlineAccent": "cinema",
+    "headlineEnd": "with care.",
+    "lead": "MoveiHub is an independent cinema intelligence platform uniting structured film and series dossiers, head-to-head comparison tools, region-aware legal streaming availability, and editorial curation into one focused interface.",
+    "f1Title": "Precision Discovery",
+    "f1Body": "Combine genres, release eras, audience scores, original languages, and regional streaming platforms without fighting cluttered layouts or repetitive feeds.",
+    "f2Title": "Decision Intelligence",
+    "f2Body": "Compare any two titles side-by-side in our Compare Studio, track your viewing profile with Taste DNA, and decide faster on movie night.",
+    "f3Title": "Licensed Viewing First",
+    "f3Body": "We screen official studio trailers in-app and surface verified licensed OTT availability across Indonesia, the United States, Europe, Japan, and South Korea.",
+    "f4Title": "MoveiBot Concierge",
+    "f4Body": "Our dedicated cinema advisor verifies titles live against the global catalog, respects spoiler boundaries, and supports both English and Bahasa Indonesia.",
+    "attrTitle": "Data Attribution & Editorial Independence",
+    "attrBody": "MoveiHub surfaces film, series, and artist metadata through TMDB, alongside regional streaming availability powered by JustWatch. MoveiHub is independently operated and is not endorsed or certified by TMDB.",
+    "ctaDiscover": "Open Discover Studio",
+    "ctaCompare": "Try Compare Studio"
+  },
+  "pro": {
+    "label": "Membership",
+    "title": "MoveiHub Plans",
+    "subtitle": "Core cinema discovery, title comparisons, and legal streaming lookups remain free globally. MoveiHub Pro will unlock cloud synchronization and automated streaming alerts.",
+    "freeName": "Cinema Free",
+    "freeBadge": "Available Now",
+    "freePrice": "Free",
+    "freeDesc": "Complete access to global film and series intelligence, comparisons, trailers, and your local vault.",
+    "freeFeatures": [
+      "100% Zero-Ad experience: zero pre-roll, mid-roll, or pop-up ads anywhere",
+      "Full Movies, Series, Cast & Crew dossiers + 39 free legal full films",
+      "Head-to-head Compare Studio & Multi-Filter Discover",
+      "Personal Vault, Taste DNA analytics & Resume Watching sync",
+      "MoveiBot Concierge access (fair-use rate limits)"
+    ],
+    "freeCta": "Start Exploring",
+    "proName": "MoveiHub Pro",
+    "proBadge": "Zero-Ad Membership",
+    "proPrice": "Coming Soon",
+    "proDesc": "Designed for dedicated cinephiles seeking indie festival premieres, 1080p/4K zero-ad adaptive streaming, and cloud-synced vaults.",
+    "proFeatures": [
+      "Everything in Cinema Free with 100% zero-ad guarantee",
+      "Curated independent & festival premieres with 70/30 creator revenue share",
+      "Cross-device cloud vault, Resume Watching sync & custom collections",
+      "Automated OTT streaming arrival & theatrical release alerts",
+      "Extended MoveiBot Concierge priority & annual Cinema Wrapped"
+    ],
+    "proCta": "Explore MoveiBot Now"
+  },
+  "developers": {
+    "title": "MoveiHub for Partners",
+    "subtitle": "We are building white-label cinema discovery widgets, licensed streaming lookup links, and editorial curation modules for film festivals, independent cinemas, and entertainment portals.",
+    "c1Title": "Embeddable Cinema Concierge",
+    "c1Body": "Integrate MoveiBot's curated recommendation widget into regional entertainment portals with built-in spoiler protection and licensed-only routing.",
+    "c2Title": "Regional Watch Routing",
+    "c2Body": "Connect audiences directly to official subscription, rental, and purchase destinations across Southeast Asia, North America, Europe, and East Asia.",
+    "c3Title": "Editorial Program Feeds",
+    "c3Body": "Curated themed anthologies, premiere calendars, and festival spotlights ready for partner distribution and studio campaigns.",
+    "c4Title": "Privacy & Compliance First",
+    "c4Body": "Designed for global deployment with strict data minimization, rate-limited access controls, and zero unauthorized media hosting.",
+    "liveTitle": "Experience the Platform Live",
+    "liveBody": "Explore our interactive Compare Studio and MoveiBot Concierge to preview the curation quality available for upcoming partner integrations.",
+    "ctaCompare": "Open Compare Studio",
+    "ctaAi": "Launch MoveiBot"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "privacyDate": "Effective Date: December 2026 · Aligned with UU PDP (Indonesia) and GDPR principles",
+    "privacySections": [
+      {
+        "h": "1. Data Minimization",
+        "p": "MoveiHub operates without mandatory registration. Your language and streaming region preferences are stored in functional cookies, and your Personal Vault (Watchlist and Taste DNA) is stored locally in your browser."
+      },
+      {
+        "h": "2. MoveiBot Concierge Interactions",
+        "p": "Messages submitted to MoveiBot are processed securely through MoveiHub servers strictly to generate cinema recommendations and verify live catalog availability. Please avoid entering sensitive personal or financial information in chat prompts."
+      },
+      {
+        "h": "3. Official Video Embeds & External Links",
+        "p": "Official trailers are played in privacy-enhanced mode only when you choose to watch a trailer. External streaming links route you to licensed third-party platforms governed by their respective privacy policies."
+      },
+      {
+        "h": "4. Your Control",
+        "p": "You may export or remove your saved Vault data at any time directly from your browser or the Vault page."
+      }
+    ],
+    "termsTitle": "Terms of Service",
+    "termsDate": "Effective Date: December 2026",
+    "termsSections": [
+      {
+        "h": "1. Scope of Service",
+        "p": "MoveiHub is a cinema intelligence, comparison, official trailer screening, and legal streaming discovery platform. MoveiHub does not host or distribute copyrighted full-length feature films without authorization."
+      },
+      {
+        "h": "2. Catalog & Provider Accuracy",
+        "p": "Film metadata, ratings, release schedules, and regional streaming availability are sourced from TMDB and JustWatch. Availability on third-party platforms can change at any time based on territory licensing windows."
+      },
+      {
+        "h": "3. Fair Use of MoveiBot Concierge",
+        "p": "Automated scraping, abusive prompt flooding, or attempts to bypass rate limits on MoveiHub endpoints are prohibited to keep the platform responsive and fair for all visitors."
+      }
+    ]
+  },
+  "errors": {
+    "notFoundTitle": "This frame is missing from the archive",
+    "notFoundBody": "The film, series, or page you requested could not be found. Browse our latest releases or search the global catalog instead.",
+    "exploreCatalog": "Explore Catalog",
+    "trendingNow": "Trending Now",
+    "runtimeLabel": "Projection Interrupted",
+    "runtimeTitle": "Something went wrong while loading this reel",
+    "runtimeBody": "The cinema catalog service experienced a temporary interruption. Retry the request or return to the homepage."
+  },
+  "footer": {
+    "tagline": "Global cinema intelligence, side-by-side title comparison, legal streaming discovery, and editorial curation.",
+    "compareCta": "Compare Titles",
+    "aiCta": "Open MoveiBot",
+    "explore": "Explore",
+    "platform": "Platform",
+    "legal": "Legal",
+    "links": {
+      "trendingMovies": "Trending Movies",
+      "popularSeries": "Popular Series",
+      "discoverStudio": "Discover Studio",
+      "compareStudio": "Compare Studio",
+      "curatedCollections": "Curated Collections",
+      "legalWatchHub": "Legal Watch Hub",
+      "moveibotConcierge": "MoveiBot Concierge",
+      "vaultTasteDna": "Vault & Taste DNA",
+      "moveihubPro": "MoveiHub Pro",
+      "partnersApi": "Partners & API",
+      "creatorPortal": "Creator Portal",
+      "aboutMoveihub": "About MoveiHub",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "copyrightPolicy": "Copyright & Takedown"
+    },
+    "copyright": "MoveiHub. Crafted for global cinema.",
+    "attribution": "Catalog metadata provided by TMDB. Regional streaming availability provided by JustWatch. MoveiHub is not endorsed or certified by TMDB."
+  }
+}

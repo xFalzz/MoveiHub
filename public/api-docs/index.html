@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveiHub Developer API &amp; SDK Reference</title>
+  <meta name="description" content="Interactive OpenAPI &amp; SDK sandbox for MoveiHub Global Cinema Intelligence, Zero-Ad Legal Screening Authorization, and Taste DNA." />
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="/api-docs/styles.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="docs-shell docs-header-inner">
+      <a class="brand-lockup" href="/">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-copy">
+          <strong>MoveiHub</strong>
+          <small>Developer API &amp; SDK v5.0</small>
+        </span>
+      </a>
+      <nav class="docs-nav" aria-label="API documentation links">
+        <a href="#endpoints">Endpoints</a>
+        <a href="#sandbox">Live Sandbox</a>
+        <a href="#sdk">JavaScript SDK</a>
+        <a href="/watch" class="nav-cta">Open Screening Room</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-shell">
+    <section class="hero-card">
+      <p class="eyebrow">GLOBAL CINEMA INTELLIGENCE · ZERO-AD STREAMING API</p>
+      <h1>Build with MoveiHub Public APIs &amp; <code>@xfalzz/moveihub-sdk</code></h1>
+      <p class="hero-lead">
+        Inspect real-time cinema metadata, regional legal watch providers, side-by-side comparison metrics,
+        and zero-ad verified legal screening playback tokens directly from your browser or server runtime.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <span class="metric-label">Base URL</span>
+          <code id="base-url-readout">https://moveihub.vercel.app</code>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">SDK Registry</span>
+          <code>@xfalzz/moveihub-sdk</code>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Container Image</span>
+          <code>ghcr.io/xfalzz/moveihub</code>
+        </div>
+      </div>
+    </section>
+
+    <section id="endpoints" class="section-block">
+      <div class="section-head">
+        <h2>Core HTTP Endpoints</h2>
+        <p>Every endpoint enforces strict schema validation, zero vendor disclosure, and deterministic JSON envelopes.</p>
+      </div>
+
+      <div class="endpoint-grid">
+        <article class="endpoint-card" data-method="GET" data-path="/api/search?q=Interstellar&amp;lang=en">
+          <div class="endpoint-top">
+            <span class="method-pill method-get">GET</span>
+            <code>/api/search</code>
+          </div>
+          <p>Multi-entity search across films, series, and creators with regional localization (`en` / `id`).</p>
+          <button type="button" class="try-btn" data-try="search">Load in Sandbox</button>
+        </article>
+
+        <article class="endpoint-card" data-method="POST" data-path="/api/watch/authorize">
+          <div class="endpoint-top">
+            <span class="method-pill method-post">POST</span>
+            <code>/api/watch/authorize</code>
+          </div>
+          <p>Authorizes zero-ad legal playback for any published Screening Room slug and returns direct MP4 or signed Bunny HLS manifests.</p>
+          <button type="button" class="try-btn" data-try="authorize">Load in Sandbox</button>
+        </article>
+
+        <article class="endpoint-card" data-method="GET" data-path="/api/compare?leftId=157336&amp;leftType=movie&amp;rightId=27205&amp;rightType=movie&amp;region=ID">
+          <div class="endpoint-top">
+            <span class="method-pill method-get">GET</span>
+            <code>/api/compare</code>
+          </div>
+          <p>Side-by-side cinema comparison payload including ratings, runtimes, box-office figures, genres, and regional availability.</p>
+          <button type="button" class="try-btn" data-try="compare">Load in Sandbox</button>
+        </article>
+
+        <article class="endpoint-card" data-method="GET" data-path="/api/ai/status">
+          <div class="endpoint-top">
+            <span class="method-pill method-get">GET</span>
+            <code>/api/ai/status</code>
+          </div>
+          <p>Health probe for MoveiBot Cinema Concierge readiness and supported region context without exposing internal engine vendors.</p>
+          <button type="button" class="try-btn" data-try="status">Load in Sandbox</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="sandbox" class="section-block">
+      <div class="section-head">
+        <h2>Interactive Request Sandbox</h2>
+        <p>Execute live requests against the current origin and inspect HTTP status, latency, and JSON responses.</p>
+      </div>
+
+      <div class="sandbox-panel">
+        <div class="sandbox-controls">
+          <label class="field">
+            <span>Method</span>
+            <select id="sandbox-method">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+            </select>
+          </label>
+          <label class="field field-grow">
+            <span>Endpoint Path</span>
+            <input id="sandbox-path" type="text" value="/api/ai/status" />
+          </label>
+          <button id="sandbox-run" type="button" class="primary-btn">Send Request</button>
+        </div>
+
+        <label class="field" id="sandbox-body-wrap" hidden>
+          <span>JSON Request Body</span>
+          <textarea id="sandbox-body" rows="4">{"slug":"sintel-2010","region":"ID"}</textarea>
+        </label>
+
+        <div class="response-meta">
+          <span id="response-status">Ready</span>
+          <span id="response-latency">—</span>
+        </div>
+        <pre id="response-output" class="code-output">{ "hint": "Click 'Send Request' or pick an endpoint above." }</pre>
+      </div>
+    </section>
+
+    <section id="sdk" class="section-block">
+      <div class="section-head">
+        <h2>Quick Start with <code>@xfalzz/moveihub-sdk</code></h2>
+        <p>Zero-dependency ESM client published to GitHub Packages with built-in retries, Taste DNA scoring, and Bunny Token V2 signing.</p>
+      </div>
+      <pre class="code-output"><code>import { MoveiHubClient, scoreTasteDna } from "@xfalzz/moveihub-sdk";
+
+const client = new MoveiHubClient({
+  baseUrl: "https://moveihub.vercel.app",
+  region: "ID",
+  locale: "en",
+});
+
+const stream = await client.authorizeStream("sintel-2010");
+console.log(stream);</code></pre>
+    </section>
+  </main>
+
+  <footer class="docs-footer">
+    <div class="docs-shell">
+      <p>MoveiHub Developer Documentation · Noir Celluloid Architecture · MIT Licensed SDK</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/api-docs/explorer.js"></script>
+</body>
+</html>

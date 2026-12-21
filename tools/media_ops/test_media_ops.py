@@ -6,9 +6,9 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from catalog_analytics import analyze_catalog, parse_catalog_file
+from catalog_analytics import analyze_catalog, load_all_catalogs
 from hls_media_probe import parse_hls_master_playlist
-from recommendation_eval import DEFAULT_PERSONAS, extract_mood_map, score_candidates
+from recommendation_eval import DEFAULT_PERSONAS, score_candidates
 from tmdb_sync_pipeline import normalize_tmdb_payload
 from vtt_validator import (
     convert_srt_to_webvtt,
@@ -86,11 +86,7 @@ class TestHlsMasterParser(unittest.TestCase):
 class TestCatalogAnalytics(unittest.TestCase):
     def test_live_repository_catalog_passes_governance(self) -> None:
         repo_root = Path(__file__).resolve().parents[2]
-        entries = []
-        for name in ("catalog.ts", "modern-catalog.ts"):
-            path = repo_root / "lib" / "watch" / name
-            if path.exists():
-                entries.extend(parse_catalog_file(path))
+        entries = load_all_catalogs(repo_root)
         self.assertGreaterEqual(len(entries), 60)
         summary = analyze_catalog(entries)
         governance = summary["governance"]
@@ -101,13 +97,8 @@ class TestCatalogAnalytics(unittest.TestCase):
 class TestRecommendationAndTmdbSync(unittest.TestCase):
     def test_taste_dna_recommender_returns_diverse_ranked_picks(self) -> None:
         repo_root = Path(__file__).resolve().parents[2]
-        entries = []
-        for name in ("catalog.ts", "modern-catalog.ts"):
-            path = repo_root / "lib" / "watch" / name
-            if path.exists():
-                entries.extend(parse_catalog_file(path))
-        mood_map = extract_mood_map(repo_root)
-        picks = score_candidates(entries, mood_map, DEFAULT_PERSONAS[0], top_k=5)
+        entries = load_all_catalogs(repo_root)
+        picks = score_candidates(entries, DEFAULT_PERSONAS[0], top_k=5)
         self.assertEqual(len(picks), 5)
         self.assertEqual(len({p.slug for p in picks}), 5)
 

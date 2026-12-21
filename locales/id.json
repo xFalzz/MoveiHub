@@ -1,0 +1,566 @@
+{
+  "common": {
+    "skipToContent": "Lewati ke konten utama",
+    "film": "Film",
+    "series": "Serial",
+    "person": "Tokoh",
+    "all": "Semua",
+    "page": "Halaman",
+    "retry": "Coba Lagi",
+    "resetAll": "Atur Ulang",
+    "resetFilters": "Reset Filter",
+    "close": "Tutup",
+    "clear": "Bersihkan",
+    "backHome": "Kembali ke Beranda",
+    "openPage": "Buka Halaman",
+    "tba": "Segera",
+    "notDisclosed": "Tidak dipublikasikan",
+    "notApplicable": "Tidak tersedia",
+    "notAvailable": "Belum tersedia",
+    "notListed": "Belum terdata"
+  },
+  "nav": {
+    "home": "Beranda",
+    "movies": "Film",
+    "tv": "Serial",
+    "discover": "Eksplorasi",
+    "compare": "Bandingkan",
+    "collections": "Koleksi",
+    "watch": "Tonton",
+    "watchlist": "Vault",
+    "ai": "MoveiBot",
+    "searchTrigger": "Cari",
+    "searchPlaceholder": "Cari film, serial, sutradara...",
+    "interfaceLanguage": "Bahasa Antarmuka",
+    "streamingRegion": "Wilayah Streaming",
+    "regionLabel": "Wilayah"
+  },
+  "searchPalette": {
+    "minChars": "Ketik minimal 2 karakter untuk mencari film, serial, aktor, dan sutradara global.",
+    "noMatches": "Belum ada hasil langsung. Tekan Enter untuk pencarian arsip penuh.",
+    "navigate": "Navigasi",
+    "open": "Buka",
+    "close": "Tutup",
+    "viewAllFor": "Lihat semua hasil untuk"
+  },
+  "hero": {
+    "spotlightLabel": "Sorotan",
+    "watchTrailer": "Putar Trailer",
+    "addToWatchlist": "Simpan",
+    "inWatchlist": "Tersimpan",
+    "details": "Detail",
+    "tmdbScore": "TMDB",
+    "paused": "Dijeda",
+    "auto": "Otomatis",
+    "pauseSlideshow": "Jeda rotasi sorotan",
+    "playSlideshow": "Lanjutkan rotasi sorotan"
+  },
+  "home": {
+    "topTenTitle": "Top 10 Minggu Ini",
+    "topTenSubtitle": "Film yang paling banyak diperbincangkan secara global saat ini",
+    "moodTitle": "Saring Menurut Platform atau Mood",
+    "moodSubtitle": "Langsung masuk ke katalog terkurasi sesuai wilayah Anda",
+    "openDiscoverStudio": "Buka Studio Eksplorasi",
+    "legalPlatforms": "Platform Resmi",
+    "moodPresets": "Pilihan Mood",
+    "editorialTitle": "Koleksi Editorial",
+    "stillFrame": "Cuplikan Adegan",
+    "openCollection": "Buka Koleksi Lengkap",
+    "allCollections": "Semua Koleksi",
+    "trendingTvTitle": "Serial Unggulan",
+    "trendingTvSubtitle": "Serial televisi terbaik yang sedang mendominasi penonton global",
+    "popularMoviesTitle": "Film Populer Saat Ini",
+    "topRatedTitle": "Kanon Sinema",
+    "topRatedSubtitle": "Film dengan penilaian penonton tertinggi sepanjang masa",
+    "upcomingTitle": "Segera Tayang di Bioskop",
+    "upcomingSubtitle": "Kalender rilis film yang paling dinantikan",
+    "synopsisComingSoon": "Sinopsis resmi akan segera tersedia.",
+    "aiBandEyebrow": "Kurator MoveiBot",
+    "aiBandTitle": "Kurasi tontonan malam ini sesuai mood, gaya, atau platform Anda",
+    "aiBandSubtitle": "Pencarian katalog real-time, cek ketersediaan streaming legal per negara, dan panduan sinema bebas spoiler dalam satu percakapan.",
+    "askMoveiBot": "Tanya MoveiBot",
+    "compareTwoTitles": "Bandingkan 2 Judul",
+    "aiBandCta": "Buka Studio",
+    "screeningBandBadge": "Ruang Tayang MoveiHub · Tanpa Iklan",
+    "screeningBandTitle": "Tonton Film Penuh Sekarang",
+    "screeningBandSubtitle": "Tonton langsung 65+ film penuh resmi: film pendek pemenang Oscar, sinema indie Indonesia modern, sci-fi & horor modern, animasi 4K terbuka, hingga film klasik restorasi.",
+    "screeningBandCta": "Buka Ruang Tayang",
+    "watchNow": "Tonton Penuh",
+    "minUnit": "mnt",
+    "tryPromptLabel": "Coba contoh pertanyaan sinema",
+    "starterPrompts": [
+      "Rekomendasikan 4 film sci-fi mind-bending rating di atas 7,8",
+      "Film thriller atau horor Indonesia terbaik yang wajib ditonton",
+      "Di mana saya bisa menonton Dune: Part Two secara legal?",
+      "Carikan film drama hangat di bawah 2 jam untuk malam hujan"
+    ],
+    "viewAll": "Lihat Semua"
+  },
+  "movies": {
+    "sectionLabel": "Film Layar Lebar",
+    "advancedFilters": "Filter Lanjutan",
+    "empty": "Tidak ada film yang ditemukan untuk halaman ini.",
+    "returnTrending": "Kembali ke Trending",
+    "categories": {
+      "trending": {
+        "tab": "Trending",
+        "title": "Film Trending",
+        "subtitle": "Film layar lebar dengan momentum global tertinggi minggu ini"
+      },
+      "popular": {
+        "tab": "Populer",
+        "title": "Film Populer",
+        "subtitle": "Film yang paling banyak ditonton audiens di seluruh dunia"
+      },
+      "top-rated": {
+        "tab": "Rating Tertinggi",
+        "title": "Kanon Rating Tertinggi",
+        "subtitle": "Karya sinema terbaik dengan skor audiens TMDB tertinggi sepanjang masa"
+      },
+      "now-playing": {
+        "tab": "Sedang Tayang",
+        "title": "Sedang Tayang di Bioskop",
+        "subtitle": "Film terbaru yang sedang diputar di jaringan bioskop saat ini"
+      },
+      "upcoming": {
+        "tab": "Segera Tayang",
+        "title": "Segera Tayang",
+        "subtitle": "Jadwal film baru yang paling dinantikan penayangannya"
+      }
+    }
+  },
+  "tv": {
+    "sectionLabel": "Serial Televisi",
+    "advancedFilters": "Filter Lanjutan",
+    "empty": "Tidak ada serial TV yang ditemukan untuk halaman ini.",
+    "returnTrending": "Kembali ke Trending",
+    "categories": {
+      "trending": {
+        "tab": "Trending",
+        "title": "Serial TV Trending",
+        "subtitle": "Serial televisi yang paling ramai dibahas secara global minggu ini"
+      },
+      "popular": {
+        "tab": "Populer",
+        "title": "Serial TV Populer",
+        "subtitle": "Serial paling banyak ditonton di berbagai layanan streaming dunia"
+      },
+      "top-rated": {
+        "tab": "Rating Tertinggi",
+        "title": "Serial Rating Tertinggi",
+        "subtitle": "Drama, fiksi ilmiah, anime, dan miniseri terbaik sepanjang masa"
+      },
+      "airing-today": {
+        "tab": "Tayang Hari Ini",
+        "title": "Tayang Hari Ini",
+        "subtitle": "Serial dengan episode terbaru yang rilis pada hari ini"
+      }
+    }
+  },
+  "discover": {
+    "title": "Studio Eksplorasi & Filter",
+    "subtitle": "Gabungkan genre, dekade, skor audiens, bahasa asli, dan platform streaming sesuai wilayah Anda secara real-time. Setiap kombinasi filter memiliki tautan yang bisa dibagikan.",
+    "moviesTab": "Film",
+    "tvTab": "Serial TV",
+    "sortOrder": "Urutkan",
+    "era": "Dekade",
+    "minRating": "Skor Minimal",
+    "language": "Bahasa Asli",
+    "platform": "Platform",
+    "allPlatforms": "Semua Platform",
+    "anyScore": "Semua Skor",
+    "anyEra": "Semua Era",
+    "genresLabel": "Genre (Bisa Pilih Lebih dari Satu)",
+    "showingPrefix": "Menampilkan",
+    "of": "dari",
+    "indexedFilms": "film terindeks",
+    "indexedSeries": "serial terindeks",
+    "emptyTitle": "Tidak ada judul yang cocok dengan kombinasi filter ini",
+    "emptyBody": "Coba turunkan batas skor minimal, ganti wilayah streaming, atau kurangi salah satu pilihan genre.",
+    "sortOptions": {
+      "popular": "Paling Populer",
+      "rated": "Skor Tertinggi",
+      "reviewed": "Paling Banyak Dinilai",
+      "newest": "Rilis Terbaru"
+    },
+    "ratingOptions": {
+      "r6": "6.0+ Bagus",
+      "r7": "7.0+ Sangat Bagus",
+      "r75": "7.5+ Unggulan",
+      "r8": "8.0+ Mahakarya"
+    }
+  },
+  "compare": {
+    "title": "Studio Perbandingan Sinema",
+    "subtitle": "Bandingkan dua film atau serial TV secara berdampingan dari skor audiens, durasi, performa box office, sutradara/kreator, irisan genre, hingga ketersediaan streaming resmi di negara Anda.",
+    "slotA": "Judul A",
+    "slotB": "Judul B",
+    "pickerPlaceholder": "Ganti judul (cari film atau serial)...",
+    "swapSides": "Tukar Posisi",
+    "compareWithAi": "Bandingkan dengan MoveiBot",
+    "trailer": "Trailer",
+    "save": "Simpan",
+    "saved": "Tersimpan",
+    "sharedGenreDna": "Irisan Genre:",
+    "noListingRegion": "Belum tersedia di wilayah ini",
+    "rentPrefix": "Sewa:",
+    "metrics": {
+      "score": "Skor Audiens TMDB",
+      "duration": "Durasi / Format",
+      "budget": "Anggaran Produksi",
+      "boxOffice": "Box Office Global",
+      "roi": "Kelipatan Komersial (ROI)",
+      "creators": "Sutradara / Kreator",
+      "cast": "Pemeran Utama",
+      "streaming": "Streaming Resmi",
+      "votes": "suara",
+      "seasonsUnit": "Season",
+      "budgetMultiple": "x anggaran"
+    }
+  },
+  "detail": {
+    "backMovies": "Kembali ke Film",
+    "backTv": "Kembali ke Serial",
+    "watchTrailer": "Putar Trailer Resmi",
+    "watchFullFilm": "Tonton Film Penuh Gratis",
+    "addToWatchlist": "Simpan ke Vault",
+    "inWatchlist": "Tersimpan di Vault",
+    "share": "Bagikan",
+    "compare": "Bandingkan",
+    "linkCopied": "Tautan disalin ke clipboard",
+    "askAi": "Tanya MoveiBot",
+    "whereToWatch": "Tersedia Resmi di",
+    "stream": "Langganan",
+    "rent": "Sewa",
+    "buy": "Beli",
+    "free": "Gratis",
+    "allWatchOptions": "Semua Opsi Tonton",
+    "legalAttribution": "Ketersediaan resmi disediakan oleh JustWatch & TMDB",
+    "noProviders": "Belum ada data layanan streaming untuk wilayah ini. Ganti wilayah untuk memeriksa ketersediaan di negara lain.",
+    "overview": "Sinopsis",
+    "noOverviewMovie": "Sinopsis resmi belum tersedia untuk film ini.",
+    "noOverviewTv": "Sinopsis resmi belum tersedia untuk serial ini.",
+    "cast": "Pemeran & Kru",
+    "writing": "Penulis Naskah",
+    "episodes": "Season & Episode",
+    "noEpisodes": "Daftar episode untuk season ini belum tersedia.",
+    "episodeNoSynopsis": "Sinopsis episode ini belum dipublikasikan.",
+    "episodeError": "Gagal memuat daftar episode. Silakan coba kembali.",
+    "videos": "Trailer & Cuplikan Resmi",
+    "similar": "Rekomendasi Serupa",
+    "director": "Sutradara",
+    "creator": "Kreator",
+    "status": "Status",
+    "budget": "Anggaran",
+    "revenue": "Pendapatan Box Office",
+    "language": "Bahasa Asli",
+    "runtime": "Durasi",
+    "seasons": "Season",
+    "episodesLabel": "Episode",
+    "released": "Tanggal Rilis",
+    "firstAired": "Tayang Perdana",
+    "theaterLabel": "Pemutaran Trailer Resmi",
+    "loadingReel": "Memuat cuplikan resmi...",
+    "noTrailer": "Trailer resmi belum tersedia untuk judul ini.",
+    "trailerError": "Trailer tidak dapat dimuat saat ini. Silakan coba lagi."
+  },
+  "person": {
+    "backCatalog": "Kembali ke Katalog",
+    "artistProfile": "Profil Tokoh",
+    "knownFor": "Bidang Utama",
+    "born": "Tanggal Lahir",
+    "birthplace": "Tempat Lahir",
+    "totalCredits": "Total Kredit",
+    "titlesIndexed": "judul terindeks",
+    "noBio": "Biografi untuk tokoh ini belum dipublikasikan.",
+    "signatureWorks": "Karya Ikonik",
+    "filmographyIndex": "Indeks Filmografi"
+  },
+  "searchPage": {
+    "titleEmpty": "Cari di MoveiHub",
+    "resultsFor": "Hasil untuk",
+    "placeholder": "Cari film, serial, aktor, sutradara...",
+    "button": "Cari",
+    "tabs": {
+      "all": "Semua Hasil",
+      "movie": "Film",
+      "tv": "Serial TV",
+      "person": "Pemeran & Kru"
+    },
+    "emptyHintPrefix": "Masukkan judul, sutradara, aktor, atau waralaba di atas, atau tekan",
+    "emptyHintSuffix": "di halaman mana saja untuk pencarian instan.",
+    "matchesFound": "hasil ditemukan",
+    "noResultsTitle": "Tidak ditemukan hasil untuk",
+    "noResultsBody": "Periksa ejaan, coba judul aslinya, atau minta MoveiBot menebak film dari deskripsi ceritanya.",
+    "browseDiscover": "Buka Studio Eksplorasi",
+    "askAi": "Tanya MoveiBot"
+  },
+  "collections": {
+    "title": "Koleksi Sinema Terkurasi",
+    "subtitle": "Program film dan serial pilihan yang disusun berdasarkan atmosfer, pengerjaan sinematik, dan gelombang sinema regional.",
+    "exploreProgram": "Lihat Program",
+    "allCollections": "Semua Koleksi"
+  },
+  "watch": {
+    "badge": "Ruang Tayang Terkurasi · Tanpa Iklan",
+    "title": "Ruang Tayang MoveiHub & Panduan Streaming Legal",
+    "subtitle": "Tonton langsung film panjang klasik Domain Publik, antologi sci-fi, sinema Indonesia, animasi terbuka, dan dokumenter di pemutar bioskop bebas iklan MoveiHub, serta temukan katalog OTT berlisensi di negara Anda.",
+    "browseStreaming": "Jelajahi Katalog OTT Resmi di",
+    "allFilters": "Semua Filter",
+    "latestTrailers": "Trailer Bioskop Terbaru",
+    "whereToWatchBtn": "Cek Platform",
+    "noTrailers": "Belum ada antrean trailer terbaru saat ini.",
+    "screeningTitle": "Ruang Tayang Terkurasi Bebas Iklan",
+    "screeningSubtitle": "Tekan putar untuk menonton film utuh terverifikasi tanpa gangguan iklan dan lengkap dengan pintasan keyboard bioskop.",
+    "fullFilmBadge": "Film Penuh",
+    "watchFullFilmBtn": "Tonton Film Penuh",
+    "zeroAdNativeOnly": "Stream Langsung · Tanpa Iklan",
+    "zeroAdBadge": "Langsung · Tanpa Iklan",
+    "studioEmbedBadge": "Resmi Studio",
+    "filmOfTheWeek": "Film Pilihan Minggu Ini",
+    "continueWatching": "Lanjutkan Menonton",
+    "resumeAt": "Lanjut dari",
+    "recommendedTitle": "Rekomendasi Sesuai Taste DNA Anda",
+    "recommendedSubtitle": "Pilihan cerdas yang disusun otomatis dari koleksi Vault, riwayat tontonan, dan standar skor sinema Anda.",
+    "moodHeading": "Mood Menonton",
+    "allMoods": "Semua Mood",
+    "noFilterMatch": "Belum ada film yang cocok dengan kombinasi filter ini.",
+    "submitFilmCta": "Daftarkan Film Independen Anda ke MoveiHub",
+    "categories": {
+      "all": "Semua Film",
+      "indonesian": "Sinema Indonesia",
+      "scifi": "Sci-Fi & Cyberpunk",
+      "modern_horror": "Horor Modern",
+      "festival": "Festival & Oscar",
+      "animation": "Animasi Modern",
+      "classics": "Film Klasik Panjang",
+      "documentary": "Dokumenter",
+      "vintage_animation": "Animasi Klasik"
+    },
+    "theater": {
+      "backToRoom": "Kembali ke Ruang Tayang",
+      "cinemaModeOn": "Keluar Mode Bioskop",
+      "cinemaModeOff": "Mode Bioskop (Redupkan Layar)",
+      "pressToPlay": "Mulai Pemutaran Penuh",
+      "authorizingStream": "Memverifikasi stream resmi bebas iklan...",
+      "licenseVerified": "Lisensi Legal Terverifikasi",
+      "rightsHolder": "Sumber & Pemegang Hak",
+      "watchOnYoutube": "Tautan Resmi YouTube",
+      "archiveMirror": "Sumber Arsip Internet Archive",
+      "curatorNote": "Catatan Kurator",
+      "openDossier": "Profil Film Lengkap",
+      "compareTitle": "Bandingkan Judul",
+      "askAi": "Diskusi dengan MoveiBot",
+      "upNext": "Film Penuh Lainnya",
+      "nowPlaying": "Sedang Diputar",
+      "doubleFeatureTitle": "Rekomendasi Pasangan Double-Feature",
+      "watchCompanion": "Tonton Pasangan",
+      "comparePair": "Bandingkan Keduanya",
+      "switchToNative": "Gunakan Pemutar Native 0% Iklan",
+      "switchToAlt": "Sumber Resmi Alternatif",
+      "nonCommercialNotice": "Lisensi Gratis Non-Komersial (CC BY-NC-SA)",
+      "embedFallbackHint": "Pintasan keyboard Pemutar Native: Spasi/K Putar-Jeda, J/L Geser 10 detik, M Bisukan, F Layar Penuh."
+    }
+  },
+  "watchlist": {
+    "title": "Vault Pribadi & Taste DNA",
+    "subtitle": "Catat daftar tontonan Anda, pantau profil selera sinema secara otomatis, dan ekspor koleksi kapan saja.",
+    "pickTonight": "Pilihkan Malam Ini",
+    "exportJson": "Ekspor JSON",
+    "importJson": "Impor",
+    "tonightSelection": "Pilihan Malam Ini",
+    "tabs": {
+      "all": "Semua Tersimpan",
+      "want_to_watch": "Ingin Ditonton",
+      "watching": "Sedang Ditonton",
+      "watched": "Selesai Ditonton",
+      "favorites": "Favorit"
+    },
+    "statusOptions": {
+      "want_to_watch": "Ingin Ditonton",
+      "watching": "Sedang Ditonton",
+      "watched": "Selesai Ditonton"
+    },
+    "emptyTitle": "Vault Anda masih kosong",
+    "emptyBody": "Simpan film atau serial apa saja di MoveiHub untuk membentuk Taste DNA dan daftar tontonan pribadi Anda.",
+    "openDiscover": "Buka Studio Eksplorasi",
+    "compareTwo": "Bandingkan 2 Judul",
+    "recentlyViewed": "Baru Dilihat",
+    "tasteDna": {
+      "title": "Taste DNA Pribadi",
+      "computedFrom": "Dihitung dari",
+      "savedTitle": "judul tersimpan",
+      "savedTitles": "judul tersimpan",
+      "avgScore": "Rata-rata Skor TMDB",
+      "completion": "Progres Menonton",
+      "formatBalance": "Proporsi Format",
+      "dominantEra": "Era Dominan & Favorit",
+      "favoritesWord": "favorit",
+      "inProgressWord": "sedang ditonton"
+    }
+  },
+  "ai": {
+    "titleAccent": "Concierge",
+    "subtitle": "Kurator sinema pribadi untuk rekomendasi berbasis mood, perbandingan gaya penyutradaraan, dan pengecekan streaming legal sesuai negara Anda.",
+    "statusActive": "MoveiBot Concierge Aktif",
+    "statusStandby": "Concierge Siaga",
+    "viewingPrefix": "Melihat:",
+    "welcomeTitle": "MoveiBot Kurator Sinema",
+    "welcomeBody": "Rekomendasi terkurasi, analisis bebas spoiler, dan pengecekan layanan streaming legal dalam Bahasa Indonesia maupun Inggris.",
+    "you": "Anda",
+    "searchingCatalog": "Mencari arsip sinema...",
+    "verifyingPlatforms": "Memeriksa platform resmi...",
+    "inspectingDossier": "Membaca profil judul...",
+    "curating": "MoveiBot sedang mengkurasi...",
+    "errorText": "MoveiBot belum dapat memproses permintaan ini. Silakan coba kembali.",
+    "placeholder": "Tanya rekomendasi mood, perbandingan film, atau lokasi streaming resmi...",
+    "drawerSubtitle": "Kurator Sinema",
+    "cards": {
+      "c1Title": "Katalog Terverifikasi Real-Time",
+      "c1Body": "Setiap rekomendasi diperiksa langsung terhadap arsip global dan disajikan bersama kartu poster interaktif dan trailer.",
+      "c2Title": "Cek Streaming Sesuai Negara",
+      "c2Body": "Memeriksa opsi langganan, sewa, dan beli resmi pada berbagai layanan OTT sesuai wilayah aktif Anda.",
+      "c3Title": "Kurasi Mood & Sinematografi",
+      "c3Body": "Minta saran berdasarkan tempo cerita, durasi, negara asal, atau bandingkan dua judul sebelum menentukan tontonan.",
+      "c4Title": "Bebas Spoiler & Legal",
+      "c4Body": "Menjaga kerahasiaan akhir cerita kecuali diminta secara eksplisit, serta hanya merujuk platform streaming berlisensi."
+    }
+  },
+  "about": {
+    "headlineStart": "Dirancang bagi penikmat yang memandang",
+    "headlineAccent": "sinema",
+    "headlineEnd": "secara mendalam.",
+    "lead": "MoveiHub adalah platform kecerdasan sinema independen yang menyatukan profil film dan serial terstruktur, studio perbandingan judul, informasi streaming resmi per wilayah, serta kurasi editorial dalam satu antarmuka yang bersih.",
+    "f1Title": "Eksplorasi Presisi",
+    "f1Body": "Kombinasikan genre, era rilis, skor audiens, bahasa asli, dan platform streaming regional tanpa tampilan penuh gangguan.",
+    "f2Title": "Kecerdasan Keputusan",
+    "f2Body": "Bandingkan dua judul berdampingan di Studio Perbandingan, pahami selera Anda lewat Taste DNA, dan pilih tontonan lebih cepat.",
+    "f3Title": "Mengutamakan Penayangan Resmi",
+    "f3Body": "Kami memutar trailer studio resmi langsung di aplikasi dan menampilkan ketersediaan layanan OTT berlisensi di Indonesia, AS, Eropa, Jepang, dan Korea Selatan.",
+    "f4Title": "Kurator MoveiBot",
+    "f4Body": "Asisten sinema khusus yang memverifikasi judul secara langsung terhadap katalog global, menjaga batas spoiler, dan mendukung Bahasa Indonesia serta Inggris.",
+    "attrTitle": "Atribusi Data & Independensi Editorial",
+    "attrBody": "MoveiHub menyajikan metadata film, serial, dan tokoh melalui TMDB bersama data ketersediaan streaming regional dari JustWatch. MoveiHub dikelola secara independen dan tidak berafiliasi atau disertifikasi oleh TMDB.",
+    "ctaDiscover": "Buka Studio Eksplorasi",
+    "ctaCompare": "Coba Studio Perbandingan"
+  },
+  "pro": {
+    "label": "Keanggotaan",
+    "title": "Paket MoveiHub",
+    "subtitle": "Eksplorasi katalog, perbandingan judul, dan pengecekan streaming resmi tetap gratis secara global. MoveiHub Pro akan menghadirkan sinkronisasi cloud dan notifikasi rilis otomatis.",
+    "freeName": "Cinema Free",
+    "freeBadge": "Tersedia Sekarang",
+    "freePrice": "Gratis",
+    "freeDesc": "Akses penuh kecerdasan film dan serial global, studio perbandingan, trailer resmi, serta Vault lokal Anda.",
+    "freeFeatures": [
+      "Pengalaman 100% Bebas Iklan: tanpa pre-roll, mid-roll, atau pop-up",
+      "Profil lengkap Film, Serial, Pemeran & Kru + 39 film penuh resmi gratis",
+      "Studio Perbandingan & Studio Eksplorasi Multi-Filter",
+      "Vault Pribadi, analitik Taste DNA & fitur Lanjutkan Menonton",
+      "Akses MoveiBot Concierge (batas pemakaian wajar)"
+    ],
+    "freeCta": "Mulai Menjelajah",
+    "proName": "MoveiHub Pro",
+    "proBadge": "Keanggotaan 0% Iklan",
+    "proPrice": "Segera",
+    "proDesc": "Dirancang bagi sinefil yang menginginkan premier film independen & festival, streaming adaptif bebas iklan, serta sinkronisasi cloud.",
+    "proFeatures": [
+      "Seluruh fitur Cinema Free dengan jaminan 100% bebas iklan",
+      "Premier film independen & festival dengan bagi hasil adil 70/30 untuk kreator",
+      "Sinkronisasi cloud lintas perangkat, Lanjutkan Menonton & koleksi kustom",
+      "Notifikasi otomatis saat film masuk layanan OTT atau bioskop",
+      "Prioritas MoveiBot Concierge & arsip tahunan Cinema Wrapped"
+    ],
+    "proCta": "Coba MoveiBot Sekarang"
+  },
+  "developers": {
+    "title": "MoveiHub untuk Mitra",
+    "subtitle": "Kami membangun widget eksplorasi sinema white-label, tautan ketersediaan streaming resmi, dan program kurasi editorial untuk festival film, bioskop independen, dan portal hiburan.",
+    "c1Title": "Widget Kurator Sinema",
+    "c1Body": "Sematkan pengalaman kurasi MoveiBot ke portal hiburan regional lengkap dengan perlindungan spoiler dan rujukan platform resmi.",
+    "c2Title": "Rute Tontonan Regional",
+    "c2Body": "Arahkan audiens langsung ke opsi langganan, sewa, dan beli resmi di Asia Tenggara, Amerika Utara, Eropa, dan Asia Timur.",
+    "c3Title": "Program Kurasi Editorial",
+    "c3Body": "Antologi bertema, kalender rilis, dan sorotan festival yang siap didistribusikan untuk kampanye studio dan mitra.",
+    "c4Title": "Privasi & Kepatuhan Utama",
+    "c4Body": "Dirancang untuk skala global dengan minimasi data ketat, perlindungan akses terkendali, serta tanpa hosting konten tidak berlisensi.",
+    "liveTitle": "Rasakan Platform Secara Langsung",
+    "liveBody": "Coba Studio Perbandingan dan MoveiBot Concierge untuk melihat kualitas kurasi yang disiapkan bagi integrasi mitra.",
+    "ctaCompare": "Buka Studio Perbandingan",
+    "ctaAi": "Buka MoveiBot"
+  },
+  "legal": {
+    "privacyTitle": "Kebijakan Privasi",
+    "privacyDate": "Berlaku sejak: Desember 2026 · Selaras dengan prinsip UU PDP (Indonesia) dan GDPR",
+    "privacySections": [
+      {
+        "h": "1. Minimasi Data",
+        "p": "MoveiHub dapat digunakan tanpa pendaftaran wajib. Preferensi bahasa dan wilayah streaming Anda disimpan pada cookie fungsional, sementara Vault Pribadi (Watchlist dan Taste DNA) disimpan secara lokal di peramban Anda."
+      },
+      {
+        "h": "2. Interaksi MoveiBot Concierge",
+        "p": "Pesan yang dikirim ke MoveiBot diproses secara aman melalui server MoveiHub semata-mata untuk menyusun rekomendasi sinema dan memverifikasi ketersediaan katalog. Mohon tidak memasukkan data pribadi sensitif atau finansial ke dalam percakapan."
+      },
+      {
+        "h": "3. Trailer Resmi & Tautan Eksternal",
+        "p": "Trailer resmi diputar dalam mode peningkatan privasi hanya ketika Anda memilih memutarnya. Tautan streaming eksternal mengarahkan Anda ke layanan berlisensi pihak ketiga sesuai kebijakan privasi masing-masing."
+      },
+      {
+        "h": "4. Kendali Penuh Anda",
+        "p": "Anda dapat mengekspor atau menghapus seluruh data Vault tersimpan kapan saja langsung dari peramban atau halaman Vault."
+      }
+    ],
+    "termsTitle": "Ketentuan Layanan",
+    "termsDate": "Berlaku sejak: Desember 2026",
+    "termsSections": [
+      {
+        "h": "1. Ruang Lingkup Layanan",
+        "p": "MoveiHub adalah platform kecerdasan sinema, perbandingan judul, pemutaran trailer resmi, dan panduan layanan streaming legal. MoveiHub tidak meng-host atau mendistribusikan film penuh berhak cipta tanpa izin."
+      },
+      {
+        "h": "2. Akurasi Katalog & Platform",
+        "p": "Metadata film, penilaian, jadwal rilis, dan ketersediaan streaming regional bersumber dari TMDB dan JustWatch. Ketersediaan di layanan pihak ketiga dapat berubah sewaktu-waktu sesuai lisensi wilayah."
+      },
+      {
+        "h": "3. Penggunaan Wajar MoveiBot Concierge",
+        "p": "Pengambilan data otomatis massal, pengiriman spam berlebih, atau upaya melewati batas laju permintaan dilarang demi menjaga keandalan layanan bagi semua pengunjung."
+      }
+    ]
+  },
+  "errors": {
+    "notFoundTitle": "Halaman ini tidak ditemukan di arsip",
+    "notFoundBody": "Film, serial, atau halaman yang Anda tuju tidak tersedia. Jelajahi rilis terbaru atau cari langsung melalui katalog global kami.",
+    "exploreCatalog": "Jelajahi Katalog",
+    "trendingNow": "Sedang Trending",
+    "runtimeLabel": "Pemutaran Terganggu",
+    "runtimeTitle": "Terjadi kendala saat memuat halaman ini",
+    "runtimeBody": "Layanan katalog sinema mengalami gangguan sementara. Silakan coba muat ulang atau kembali ke beranda."
+  },
+  "footer": {
+    "tagline": "Platform kecerdasan sinema global, perbandingan judul, panduan streaming legal, dan kurasi editorial.",
+    "compareCta": "Bandingkan Judul",
+    "aiCta": "Buka MoveiBot",
+    "explore": "Jelajahi",
+    "platform": "Platform",
+    "legal": "Legal",
+    "links": {
+      "trendingMovies": "Film Trending",
+      "popularSeries": "Serial Populer",
+      "discoverStudio": "Studio Eksplorasi",
+      "compareStudio": "Studio Perbandingan",
+      "curatedCollections": "Koleksi Terkurasi",
+      "legalWatchHub": "Pusat Tontonan Resmi",
+      "moveibotConcierge": "MoveiBot Concierge",
+      "vaultTasteDna": "Vault & Taste DNA",
+      "moveihubPro": "MoveiHub Pro",
+      "partnersApi": "Mitra & API",
+      "creatorPortal": "Portal Kreator",
+      "aboutMoveihub": "Tentang MoveiHub",
+      "privacy": "Kebijakan Privasi",
+      "terms": "Ketentuan Layanan",
+      "copyrightPolicy": "Hak Cipta & Takedown"
+    },
+    "copyright": "MoveiHub. Dirancang untuk sinema global.",
+    "attribution": "Metadata katalog disediakan oleh TMDB. Data ketersediaan streaming disediakan oleh JustWatch. MoveiHub tidak berafiliasi atau disertifikasi oleh TMDB."
+  }
+}

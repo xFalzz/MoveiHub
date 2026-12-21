@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """MoveiHub Legal Screening Catalog Analytics & Rights Compliance Engine.
 
-Static analyzer written in Python 3.10+ that inspects MoveiHub's canonical
-Screening Room catalogs (`lib/watch/catalog.ts` and `lib/watch/modern-catalog.ts`)
-to verify rights governance, era distribution, editorial strand balance, bilingual
-metadata completeness, and zero-ad playback readiness.
-
-Outputs JSON, Markdown executive reports, or CSV spreadsheets for curation reviews.
+Reads MoveiHub's canonical JSON Screening Room manifests (`data/catalog-modern.json`
+and `data/catalog-core.json`) to audit rights governance, era distribution,
+category balance, bilingual EN/ID metadata completeness, and zero-ad readiness.
 """
 
 from __future__ import annotations
@@ -14,19 +11,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 import statistics
 import sys
 from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
-
-SLUG_BLOCK_SPLIT_RE = re.compile(r"\{\s*slug:\s*['\"]([^'\"]+)['\"]")
+from typing import Any
 
 
 @dataclass(frozen=True)
 class FilmEntry:
-    """Normalized catalog record extracted from TypeScript source files."""
+    """Normalized catalog record loaded from canonical JSON manifests."""
 
     slug: str
     source_file: str
@@ -35,7 +30,7 @@ class FilmEntry:
     year: int
     runtime_min: int
     director: str
-    strand: str
+    category: str
     rating: float
     license_type: str
     commercial_allowed: bool
@@ -45,7 +40,7 @@ class FilmEntry:
     has_youtube_id: bool
     has_poster: bool
     has_backdrop: bool
-    mood_count: int
+    mood_tags: tuple[str, ...]
     featured: bool
 
     @property
@@ -61,78 +56,58 @@ class FilmEntry:
         return "1920s-1940s Restored Classics"
 
 
-def _extract_string(block: str, key: str, default: str = "") -> str:
-    match = re.search(rf"\b{key}\s*:\s*(['\"`])((?:\\.|(?!\1).)*)\1", block, re.DOTALL)
-    return match.group(2).strip() if match else default
-
-
-def _extract_int(block: str, key: str, default: int = 0) -> int:
-    match = re.search(rf"\b{key}\s*:\s*(\d+)", block)
-    return int(match.group(1)) if match else default
-
-
-def _extract_float(block: str, key: str, default: float = 0.0) -> float:
-    match = re.search(rf"\b{key}\s*:\s*(\d+(?:\.\d+)?)", block)
-    return float(match.group(1)) if match else default
-
-
-def _extract_bool(block: str, key: str, default: bool = False) -> bool:
-    match = re.search(rf"\b{key}\s*:\s*(true|false)", block)
-    if not match:
-        return default
-    return match.group(1) == "true"
-
-
-def _count_mood_tags(block: str) -> int:
-    match = re.search(r"\bmoodTags\s*:\s*\[([^\]]*)\]", block, re.DOTALL)
-    if not match:
-        return 0
-    return len(re.findall(r"['\"][^'\"]+['\"]", match.group(1)))
-
-
 def parse_catalog_file(file_path: Path) -> list[FilmEntry]:
-    """Parse all film object literals from a MoveiHub TypeScript catalog file."""
-    text = file_path.read_text(encoding="utf-8")
-    matches = list(SLUG_BLOCK_SPLIT_RE.finditer(text))
+    """Load and normalize film records from a MoveiHub JSON catalog manifest."""
+    raw_items: list[dict[str, Any]] = json.loads(file_path.read_text(encoding="utf-8"))
     entries: list[FilmEntry] = []
 
-    for idx, match in enumerate(matches):
-        slug = match.group(1)
-        start = match.start()
-        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
-        block = text[start:end]
-
-        direct_mp4 = _extract_string(block, "directMp4Url")
-        hls_path = _extract_string(block, "hlsMasterPath")
-        youtube_id = _extract_string(block, "youtubeId")
-        playback_mode = _extract_string(block, "playbackMode")
-        if not playback_mode:
-            playback_mode = "native-mp4" if direct_mp4 else ("native-hls" if hls_path else "youtube-official")
+    for item in raw_items:
+        direct_mp4 = str(item.get("directMp4Url") or "")
+        hls_path = str(item.get("hlsPath") or "")
+        youtube_id = str(item.get("youtubeId") or "")
+        playback_mode = (
+            "native-hls"
+            if hls_path
+            else ("native-mp4" if direct_mp4 else "youtube-official")
+        )
+        license_type = str(item.get("licenseType") or "unknown")
+        commercial_allowed = bool(item.get("isCommercialAllowed", license_type != "cc_by_nc_sa"))
 
         entries.append(
             FilmEntry(
-                slug=slug,
+                slug=str(item.get("slug", "")),
                 source_file=file_path.name,
-                tmdb_id=_extract_int(block, "tmdbId"),
-                title=_extract_string(block, "title", slug),
-                year=_extract_int(block, "year"),
-                runtime_min=_extract_int(block, "runtimeMin"),
-                director=_extract_string(block, "director"),
-                strand=_extract_string(block, "strand", "unknown"),
-                rating=_extract_float(block, "rating"),
-                license_type=_extract_string(block, "licenseType", "UNKNOWN"),
-                commercial_allowed=_extract_bool(block, "commercialAllowed", True),
+                tmdb_id=int(item.get("tmdbId") or 0),
+                title=str(item.get("title") or item.get("slug") or ""),
+                year=int(item.get("year") or 0),
+                runtime_min=int(item.get("runtimeMinutes") or 0),
+                director=str(item.get("director") or ""),
+                category=str(item.get("category") or "unknown"),
+                rating=float(item.get("rating") or 0.0),
+                license_type=license_type,
+                commercial_allowed=commercial_allowed,
                 playback_mode=playback_mode,
                 has_direct_mp4=bool(direct_mp4),
                 has_hls_path=bool(hls_path),
                 has_youtube_id=bool(youtube_id),
-                has_poster=bool(_extract_string(block, "posterPath")),
-                has_backdrop=bool(_extract_string(block, "backdropPath")),
-                mood_count=_count_mood_tags(block),
-                featured=_extract_bool(block, "featured", False),
+                has_poster=bool(item.get("posterPath")),
+                has_backdrop=bool(item.get("backdropPath")),
+                mood_tags=tuple(str(t).lower() for t in (item.get("moodTags") or [])),
+                featured=bool(item.get("featured", False)),
             )
         )
 
+    return entries
+
+
+def load_all_catalogs(repo_root: Path) -> list[FilmEntry]:
+    """Load both modern and core Screening Room JSON catalogs."""
+    data_dir = repo_root / "data"
+    entries: list[FilmEntry] = []
+    for name in ("catalog-modern.json", "catalog-core.json"):
+        path = data_dir / name
+        if path.exists():
+            entries.extend(parse_catalog_file(path))
     return entries
 
 
@@ -144,7 +119,7 @@ def analyze_catalog(entries: list[FilmEntry]) -> dict[str, object]:
     nc_violations = [
         e.slug
         for e in entries
-        if e.license_type == "CC BY-NC-SA" and e.commercial_allowed
+        if e.license_type == "cc_by_nc_sa" and e.commercial_allowed
     ]
     missing_playback = [
         e.slug
@@ -170,7 +145,7 @@ def analyze_catalog(entries: list[FilmEntry]) -> dict[str, object]:
         "median_runtime_min": round(statistics.median(runtimes), 1) if runtimes else 0.0,
         "total_catalog_hours": round(sum(runtimes) / 60.0, 1),
         "by_era": dict(Counter(e.era_bucket for e in entries).most_common()),
-        "by_strand": dict(Counter(e.strand for e in entries).most_common()),
+        "by_category": dict(Counter(e.category for e in entries).most_common()),
         "by_license": dict(Counter(e.license_type for e in entries).most_common()),
         "by_playback_mode": dict(Counter(e.playback_mode for e in entries).most_common()),
         "governance": {
@@ -202,6 +177,10 @@ def render_markdown(summary: dict[str, object]) -> str:
     for era, count in summary["by_era"].items():  # type: ignore[union-attr]
         lines.append(f"- {era}: **{count}**")
     lines.append("")
+    lines.append("## Category Distribution")
+    for cat, count in summary["by_category"].items():  # type: ignore[union-attr]
+        lines.append(f"- `{cat}`: **{count}**")
+    lines.append("")
     lines.append("## License Distribution")
     for lic, count in summary["by_license"].items():  # type: ignore[union-attr]
         lines.append(f"- `{lic}`: **{count}**")
@@ -210,42 +189,25 @@ def render_markdown(summary: dict[str, object]) -> str:
 
 def export_csv(entries: list[FilmEntry], output_path: Path) -> None:
     """Export all parsed film entries to a UTF-8 CSV file."""
-    fieldnames = list(asdict(entries[0]).keys()) if entries else []
+    rows = [asdict(e) for e in entries]
+    if not rows:
+        return
     with output_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
         writer.writeheader()
-        for entry in entries:
-            writer.writerow(asdict(entry))
+        for row in rows:
+            row["mood_tags"] = "|".join(row["mood_tags"])
+            writer.writerow(row)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Audit MoveiHub Screening Room catalogs.")
-    parser.add_argument(
-        "--root",
-        type=Path,
-        default=Path(__file__).resolve().parents[2],
-        help="Repository root directory",
-    )
-    parser.add_argument(
-        "--format",
-        choices=("markdown", "json"),
-        default="markdown",
-        help="Report output format",
-    )
-    parser.add_argument("--export-csv", type=Path, help="Optional path to export catalog CSV")
+    parser = argparse.ArgumentParser(description="Audit MoveiHub Screening Room JSON catalogs.")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
+    parser.add_argument("--export-csv", type=Path)
     args = parser.parse_args(argv)
 
-    watch_dir = args.root / "lib" / "watch"
-    catalog_files = [
-        watch_dir / "catalog.ts",
-        watch_dir / "modern-catalog.ts",
-    ]
-
-    entries: list[FilmEntry] = []
-    for path in catalog_files:
-        if path.exists():
-            entries.extend(parse_catalog_file(path))
-
+    entries = load_all_catalogs(args.root)
     if not entries:
         print("No catalog entries discovered.", file=sys.stderr)
         return 1

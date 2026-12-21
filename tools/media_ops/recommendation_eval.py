@@ -2,11 +2,11 @@
 """MoveiHub Offline 5-Layer Taste DNA & Recommendation Evaluator.
 
 Simulates and benchmarks MoveiHub's Screening Room recommendation engine
-against the live curated catalog:
-  Layer 1: Editorial Mood Tag cosine/Jaccard affinity
-  Layer 2: Strand & Director continuity scoring
-  Layer 3: Era balance boost (prevents classic-only or modern-only echo chambers)
-  Layer 4: Curatorial quality prior (Bayesian-damped rating score)
+against the canonical JSON catalogs (`data/catalog-modern.json`, `data/catalog-core.json`):
+  Layer 1: Editorial Mood Tag Jaccard affinity
+  Layer 2: Category continuity scoring
+  Layer 3: Era balance weighting
+  Layer 4: Bayesian-damped curatorial quality prior
   Layer 5: Maximal Marginal Relevance (MMR) diversity reranking
 """
 
@@ -15,11 +15,10 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from catalog_analytics import FilmEntry, parse_catalog_file
+from catalog_analytics import FilmEntry, load_all_catalogs
 
 
 @dataclass(frozen=True)
@@ -28,7 +27,7 @@ class ViewerProfile:
 
     name: str
     preferred_moods: tuple[str, ...]
-    preferred_strands: tuple[str, ...]
+    preferred_categories: tuple[str, ...]
     prefer_modern: bool = True
     watched_slugs: tuple[str, ...] = ()
 
@@ -40,37 +39,13 @@ class ScoredCandidate:
     slug: str
     title: str
     year: int
-    strand: str
+    category: str
     rating: float
     total_score: float
     mood_score: float
-    strand_score: float
+    category_score: float
     era_score: float
     quality_score: float
-
-
-def extract_mood_map(repo_root: Path) -> dict[str, set[str]]:
-    """Extract per-slug mood tags directly from MoveiHub catalog files."""
-    mood_map: dict[str, set[str]] = {}
-    watch_dir = repo_root / "lib" / "watch"
-    for name in ("catalog.ts", "modern-catalog.ts"):
-        path = watch_dir / name
-        if not path.exists():
-            continue
-        text = path.read_text(encoding="utf-8")
-        matches = list(re.finditer(r"\{\s*slug:\s*['\"]([^'\"]+)['\"]", text))
-        for idx, match in enumerate(matches):
-            slug = match.group(1)
-            start = match.start()
-            end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
-            block = text[start:end]
-            tags_match = re.search(r"\bmoodTags\s*:\s*\[([^\]]*)\]", block, re.DOTALL)
-            if tags_match:
-                tags = {t.lower() for t in re.findall(r"['\"]([^'\"]+)['\"]", tags_match.group(1))}
-            else:
-                tags = set()
-            mood_map[slug] = tags
-    return mood_map
 
 
 def jaccard_similarity(left: set[str], right: set[str]) -> float:
@@ -90,7 +65,6 @@ def bayesian_quality_prior(rating: float, global_mean: float = 7.4, damping: flo
 
 def score_candidates(
     entries: list[FilmEntry],
-    mood_map: dict[str, set[str]],
     profile: ViewerProfile,
     top_k: int = 8,
     diversity_lambda: float = 0.78,
@@ -98,16 +72,17 @@ def score_candidates(
     """Score and MMR-rerank catalog candidates for a Taste DNA viewer profile."""
     watched = set(profile.watched_slugs)
     pref_moods = {m.lower() for m in profile.preferred_moods}
-    pref_strands = {s.lower() for s in profile.preferred_strands}
+    pref_cats = {c.lower() for c in profile.preferred_categories}
 
+    mood_lookup = {film.slug: set(film.mood_tags) for film in entries}
     raw_scored: list[ScoredCandidate] = []
+
     for film in entries:
         if film.slug in watched:
             continue
 
-        film_moods = mood_map.get(film.slug, set())
-        mood_s = jaccard_similarity(pref_moods, film_moods)
-        strand_s = 1.0 if film.strand.lower() in pref_strands else 0.15
+        mood_s = jaccard_similarity(pref_moods, set(film.mood_tags))
+        cat_s = 1.0 if film.category.lower() in pref_cats else 0.15
 
         if profile.prefer_modern:
             era_s = 1.0 if film.year >= 2012 else (0.55 if film.year >= 1980 else 0.25)
@@ -119,7 +94,7 @@ def score_candidates(
 
         total = (
             (0.42 * mood_s)
-            + (0.24 * strand_s)
+            + (0.24 * cat_s)
             + (0.14 * era_s)
             + (0.20 * quality_s)
             + native_bonus
@@ -130,17 +105,16 @@ def score_candidates(
                 slug=film.slug,
                 title=film.title,
                 year=film.year,
-                strand=film.strand,
+                category=film.category,
                 rating=film.rating,
                 total_score=round(total, 4),
                 mood_score=round(mood_s, 4),
-                strand_score=round(strand_s, 4),
+                category_score=round(cat_s, 4),
                 era_score=round(era_s, 4),
                 quality_score=round(quality_s, 4),
             )
         )
 
-    # MMR reranking to prevent repeating the exact same strand back-to-back
     selected: list[ScoredCandidate] = []
     remaining = sorted(raw_scored, key=lambda c: c.total_score, reverse=True)
 
@@ -154,8 +128,8 @@ def score_candidates(
             else:
                 max_sim = max(
                     (
-                        0.65 * jaccard_similarity(mood_map.get(cand.slug, set()), mood_map.get(prev.slug, set()))
-                        + (0.35 if cand.strand == prev.strand else 0.0)
+                        0.65 * jaccard_similarity(mood_lookup.get(cand.slug, set()), mood_lookup.get(prev.slug, set()))
+                        + (0.35 if cand.category == prev.category else 0.0)
                     )
                     for prev in selected
                 )
@@ -179,20 +153,20 @@ def catalog_coverage_metric(recommendations: list[list[ScoredCandidate]], catalo
 DEFAULT_PERSONAS: tuple[ViewerProfile, ...] = (
     ViewerProfile(
         name="Modern Sci-Fi & Animation Explorer",
-        preferred_moods=("sci-fi", "visionary", "animated", "dystopian", "cyberpunk"),
-        preferred_strands=("open-cinema", "modern-indie"),
+        preferred_moods=("scifi", "short", "suspense"),
+        preferred_categories=("scifi", "animation"),
         prefer_modern=True,
     ),
     ViewerProfile(
-        name="Noir & Restored Classics Archivist",
-        preferred_moods=("noir", "atmospheric", "suspense", "classic", "expressionist"),
-        preferred_strands=("restored-classic", "noir-vault"),
+        name="Heritage & Restored Classics Archivist",
+        preferred_moods=("heritage", "suspense", "midnight"),
+        preferred_categories=("classics", "vintage_animation"),
         prefer_modern=False,
     ),
     ViewerProfile(
-        name="Documentary & Real-World Cinema",
-        preferred_moods=("documentary", "investigative", "inspiring", "thought-provoking"),
-        preferred_strands=("documentary", "studio-showcase"),
+        name="Indonesian & Festival Cinema Fan",
+        preferred_moods=("warm", "short"),
+        preferred_categories=("indonesian", "festival", "documentary"),
         prefer_modern=True,
     ),
 )
@@ -205,17 +179,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
 
-    entries: list[FilmEntry] = []
-    for name in ("catalog.ts", "modern-catalog.ts"):
-        path = args.root / "lib" / "watch" / name
-        if path.exists():
-            entries.extend(parse_catalog_file(path))
-
-    mood_map = extract_mood_map(args.root)
-    batches = [
-        score_candidates(entries, mood_map, persona, top_k=args.top_k)
-        for persona in DEFAULT_PERSONAS
-    ]
+    entries = load_all_catalogs(args.root)
+    batches = [score_candidates(entries, persona, top_k=args.top_k) for persona in DEFAULT_PERSONAS]
     coverage = catalog_coverage_metric(batches, len(entries))
 
     payload = {
@@ -223,10 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         "personas_evaluated": len(DEFAULT_PERSONAS),
         "unique_coverage_pct": coverage,
         "results": [
-            {
-                "persona": persona.name,
-                "picks": [c.__dict__ for c in batch],
-            }
+            {"persona": persona.name, "picks": [c.__dict__ for c in batch]}
             for persona, batch in zip(DEFAULT_PERSONAS, batches)
         ],
     }
@@ -239,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\n[{persona.name}]")
             for rank, item in enumerate(batch, start=1):
                 print(
-                    f"  {rank}. {item.title} ({item.year}) [{item.strand}] "
+                    f"  {rank}. {item.title} ({item.year}) [{item.category}] "
                     f"score={item.total_score:.3f} (mood={item.mood_score:.2f}, qual={item.quality_score:.2f})"
                 )
 
