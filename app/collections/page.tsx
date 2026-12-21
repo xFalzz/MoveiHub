@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { CURATED_COLLECTIONS } from '@/lib/tmdb/constants';
+import { CURATED_COLLECTIONS, localizeCollection } from '@/lib/tmdb/constants';
 import { discoverCatalog } from '@/lib/tmdb/client';
 import { getBackdropUrl, getPosterUrl } from '@/lib/tmdb/images';
+import { getRequestPreferences } from '@/lib/i18n/server';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 
 export const metadata: Metadata = {
   title: 'Curated Cinema Collections',
@@ -13,27 +15,29 @@ export const metadata: Metadata = {
 };
 
 export default async function CollectionsIndexPage() {
-  const previews = await Promise.all(
-    CURATED_COLLECTIONS.map((col) => discoverCatalog({ ...col.discoverParams, page: 1 }))
-  );
+  const [{ locale }, previews] = await Promise.all([
+    getRequestPreferences(),
+    Promise.all(
+      CURATED_COLLECTIONS.map((col) => discoverCatalog({ ...col.discoverParams, page: 1 }))
+    ),
+  ]);
+  const dict = getDictionary(locale);
 
   return (
     <div className="min-h-screen bg-[#070709] pt-28 pb-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-            Editorial Anthologies
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-            Curated Cinema Collections
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
+            {dict.collections.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#A6A29A] sm:text-base">
-            Hand-crafted film and television programs built around craft, atmosphere, and regional cinematic movements.
+            {dict.collections.subtitle}
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {CURATED_COLLECTIONS.map((col, idx) => {
+            const loc = localizeCollection(col, locale);
             const items = previews[idx]?.results ?? [];
             const heroItem = items.find((i) => i.backdrop_path) ?? items[0];
             const miniPosters = items.slice(0, 4);
@@ -47,25 +51,25 @@ export default async function CollectionsIndexPage() {
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#181820]">
                   <Image
                     src={getBackdropUrl(heroItem?.backdrop_path, 'w780')}
-                    alt={col.title}
+                    alt={loc.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#101015] via-[#101015]/40 to-transparent" />
                   <span className="absolute left-5 top-5 rounded-md bg-[#070709]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E5A93C] hairline">
-                    {col.eyebrow}
+                    {loc.eyebrow}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <h2 className="font-serif text-3xl italic text-[#F5F2EB] transition-colors group-hover:text-[#E5A93C]">
-                      {col.title}
+                      {loc.title}
                     </h2>
-                    <p className="mt-2 text-sm text-[#A6A29A]">{col.subtitle}</p>
+                    <p className="mt-2 text-sm text-[#A6A29A]">{loc.subtitle}</p>
                     <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#9A968E]">
-                      {col.editorialNote}
+                      {loc.editorialNote}
                     </p>
                   </div>
 
@@ -87,7 +91,7 @@ export default async function CollectionsIndexPage() {
                       ))}
                     </div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5A93C]">
-                      <span>Explore Program</span>
+                      <span>{dict.collections.exploreProgram}</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </span>
                   </div>

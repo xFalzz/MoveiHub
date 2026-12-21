@@ -18,7 +18,7 @@ export function SeasonEpisodeExplorer({
   seasons,
   initialSeason,
 }: SeasonEpisodeExplorerProps) {
-  const { locale } = usePreferences();
+  const { locale, dict } = usePreferences();
   const displaySeasons = seasons.filter((s) => s.season_number > 0);
   const validSeasons = displaySeasons.length > 0 ? displaySeasons : seasons;
 
@@ -46,7 +46,7 @@ export function SeasonEpisodeExplorer({
       const data = (await res.json()) as TmdbSeasonDetails;
       setSeasonCache((prev) => ({ ...prev, [seasonNumber]: data }));
     } catch {
-      setError('Unable to load episodes for this season. Please try again.');
+      setError(dict.detail.episodeError);
     } finally {
       setIsLoading(false);
     }
@@ -58,10 +58,7 @@ export function SeasonEpisodeExplorer({
     <section aria-label="Seasons and episodes" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-            Episode Guide
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-[#F5F2EB]">Seasons &amp; Episodes</h2>
+          <h2 className="text-2xl font-bold text-[#F5F2EB]">{dict.detail.episodes}</h2>
         </div>
 
         {/* Season Selector Tabs */}
@@ -107,7 +104,7 @@ export function SeasonEpisodeExplorer({
             onClick={() => handleSelectSeason(activeSeasonNum)}
             className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B]"
           >
-            Retry
+            {dict.common.retry}
           </button>
         </div>
       ) : activeData && activeData.episodes.length > 0 ? (
@@ -154,7 +151,7 @@ export function SeasonEpisodeExplorer({
                     )}
                   </div>
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A6A29A]">
-                    {ep.overview || 'Episode synopsis has not been released yet.'}
+                    {ep.overview || dict.detail.episodeNoSynopsis}
                   </p>
                 </div>
               </div>
@@ -163,7 +160,7 @@ export function SeasonEpisodeExplorer({
         </div>
       ) : (
         <div className="rounded-2xl bg-[#101015] p-8 text-center text-sm text-[#A6A29A] hairline">
-          No episode list available for this season yet.
+          {dict.detail.noEpisodes}
         </div>
       )}
     </section>

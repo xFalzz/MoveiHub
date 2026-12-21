@@ -29,7 +29,7 @@ export function DetailActionBar({
   rating,
   trailerKey,
 }: DetailActionBarProps) {
-  const { dict } = usePreferences();
+  const { locale, dict } = usePreferences();
   const { isInWatchlist, toggleWatchlist, recordView, pushToast } = useWatchlist();
   const { openTrailer } = useTrailer();
   const { openBot, setActiveTitle } = useMoveiBot();
@@ -67,7 +67,11 @@ export function DetailActionBar({
       await navigator.clipboard.writeText(shareUrl);
       pushToast(dict.detail.linkCopied);
     } catch {
-      pushToast('Copy the URL from your browser address bar to share');
+      pushToast(
+        locale === 'id'
+          ? 'Salin tautan dari bilah alamat peramban untuk berbagi'
+          : 'Copy the URL from your browser address bar to share'
+      );
     }
   };
 
@@ -119,7 +123,9 @@ export function DetailActionBar({
         type="button"
         onClick={() =>
           openBot(
-            `Give me a spoiler-free breakdown of "${title}" (${releaseYear || 'film'}) and recommend 3 titles with a similar atmosphere.`,
+            locale === 'id'
+              ? `Berikan ulasan bebas spoiler untuk "${title}" (${releaseYear || 'film'}) dan rekomendasikan 3 judul dengan atmosfer serupa.`
+              : `Give me a spoiler-free breakdown of "${title}" (${releaseYear || 'film'}) and recommend 3 titles with a similar atmosphere.`,
             { id, mediaType, title, year: releaseYear }
           )
         }
@@ -134,7 +140,7 @@ export function DetailActionBar({
         className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/15 bg-white/[0.05] px-4 text-sm font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
       >
         <ArrowLeftRight className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
-        <span>Compare</span>
+        <span>{dict.detail.compare}</span>
       </Link>
 
       <button

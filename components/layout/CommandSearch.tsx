@@ -183,7 +183,7 @@ export function CommandSearch({
               {query.trim().length < 2 ? (
                 <div className="px-3 py-6 text-center">
                   <p className="text-sm text-[#A6A29A]">
-                    Type at least 2 characters to search across global films, series, actors, and directors.
+                    {dict.searchPalette.minChars}
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     {['Interstellar', 'Dune', 'Parasite', 'Studio Ghibli', 'Christopher Nolan'].map(
@@ -237,7 +237,11 @@ export function CommandSearch({
                                 {item.mediaType === 'movie' && <Film className="h-3 w-3" aria-hidden="true" />}
                                 {item.mediaType === 'tv' && <Tv className="h-3 w-3" aria-hidden="true" />}
                                 {item.mediaType === 'person' && <User className="h-3 w-3" aria-hidden="true" />}
-                                {item.mediaType}
+                                {item.mediaType === 'movie'
+                                  ? dict.common.film
+                                  : item.mediaType === 'tv'
+                                  ? dict.common.series
+                                  : dict.common.person}
                               </span>
                               {year && <span className="tabular-nums">{year}</span>}
                               {item.knownForDepartment && <span>{item.knownForDepartment}</span>}
@@ -257,7 +261,7 @@ export function CommandSearch({
                 </ul>
               ) : !isLoading ? (
                 <div className="px-4 py-8 text-center text-sm text-[#A6A29A]">
-                  No direct matches for &ldquo;{query}&rdquo;. Press Enter to open full catalog search.
+                  {dict.searchPalette.noMatches}
                 </div>
               ) : null}
             </div>
@@ -266,13 +270,13 @@ export function CommandSearch({
             <div className="flex items-center justify-between border-t border-white/10 bg-[#0B0B0F] px-4 py-2.5 text-xs text-[#9A968E]">
               <div className="hidden items-center gap-3 sm:flex">
                 <span>
-                  <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#F5F2EB]">↑↓</kbd> Navigate
+                  <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#F5F2EB]">↑↓</kbd> {dict.searchPalette.navigate}
                 </span>
                 <span>
-                  <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#F5F2EB]">↵</kbd> Open
+                  <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#F5F2EB]">↵</kbd> {dict.searchPalette.open}
                 </span>
                 <span>
-                  <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#F5F2EB]">Esc</kbd> Close
+                  <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#F5F2EB]">Esc</kbd> {dict.searchPalette.close}
                 </span>
               </div>
               {query.trim().length > 0 && (
@@ -281,7 +285,7 @@ export function CommandSearch({
                   onClick={navigateToFullSearch}
                   className="ml-auto inline-flex items-center gap-1.5 font-medium text-[#E5A93C] hover:underline"
                 >
-                  View all results for &ldquo;{query.trim()}&rdquo;
+                  {dict.searchPalette.viewAllFor} &ldquo;{query.trim()}&rdquo;
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               )}

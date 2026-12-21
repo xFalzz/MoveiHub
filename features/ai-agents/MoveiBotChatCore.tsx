@@ -43,14 +43,8 @@ interface CatalogToolOutput {
   titles?: AgentCardItem[];
 }
 
-const QUICK_PROMPTS = [
-  'Top 4 cerebral sci-fi films rated above 7.8',
-  'Film thriller atau horor Indonesia terbaik',
-  'What movies are trending globally this week?',
-  'Where can I stream Interstellar legally?',
-];
-
 function ChatCinemaCard({ item }: { item: AgentCardItem }) {
+  const { dict } = usePreferences();
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const { openTrailer } = useTrailer();
   const saved = isInWatchlist(item.id, item.mediaType);
@@ -78,9 +72,11 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
           {item.title}
         </Link>
         <div className="mt-0.5 flex items-center gap-2 font-mono text-[11px] tabular-nums text-[#A6A29A]">
-          <span>{item.year || 'TBA'}</span>
+          <span>{item.year || dict.common.tba}</span>
           <span>·</span>
-          <span className="uppercase">{item.mediaType}</span>
+          <span className="uppercase">
+            {item.mediaType === 'tv' ? dict.common.series : dict.common.film}
+          </span>
           {item.rating > 0 && (
             <span className="inline-flex items-center gap-0.5 text-[#F5F2EB]">
               <Star className="h-3 w-3 fill-[#E5A93C] text-[#E5A93C]" aria-hidden="true" />
@@ -139,6 +135,7 @@ function ChatCinemaCard({ item }: { item: AgentCardItem }) {
 }
 
 function ProvidersCard({ output }: { output: WatchProvidersToolOutput }) {
+  const { dict } = usePreferences();
   const hasProviders =
     output.stream.length > 0 ||
     output.free.length > 0 ||
@@ -171,36 +168,38 @@ function ProvidersCard({ output }: { output: WatchProvidersToolOutput }) {
         <div className="mt-2.5 space-y-1.5 text-xs text-[#A6A29A]">
           {output.stream.length > 0 && (
             <p>
-              <strong className="text-[#F5F2EB]">Stream:</strong> {output.stream.join(', ')}
+              <strong className="text-[#F5F2EB]">{dict.detail.stream}:</strong>{' '}
+              {output.stream.join(', ')}
             </p>
           )}
           {output.free.length > 0 && (
             <p>
-              <strong className="text-[#F5F2EB]">Free:</strong> {output.free.join(', ')}
+              <strong className="text-[#F5F2EB]">{dict.detail.free}:</strong>{' '}
+              {output.free.join(', ')}
             </p>
           )}
           {output.rent.length > 0 && (
             <p>
-              <strong className="text-[#F5F2EB]">Rent:</strong> {output.rent.join(', ')}
+              <strong className="text-[#F5F2EB]">{dict.detail.rent}:</strong>{' '}
+              {output.rent.join(', ')}
             </p>
           )}
           {output.buy.length > 0 && (
             <p>
-              <strong className="text-[#F5F2EB]">Buy:</strong> {output.buy.join(', ')}
+              <strong className="text-[#F5F2EB]">{dict.detail.buy}:</strong>{' '}
+              {output.buy.join(', ')}
             </p>
           )}
         </div>
       ) : (
-        <p className="mt-2 text-xs text-[#A6A29A]">
-          No legal streaming providers listed for region {output.region} right now.
-        </p>
+        <p className="mt-2 text-xs text-[#A6A29A]">{dict.detail.noProviders}</p>
       )}
     </div>
   );
 }
 
 export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
-  const { region, locale } = usePreferences();
+  const { region, locale, dict } = usePreferences();
   const { activeTitle, pendingPrompt, consumePendingPrompt } = useMoveiBot();
   const [input, setInput] = useState('');
   const [isAvailable, setIsAvailable] = useState(true);
@@ -272,26 +271,28 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
             aria-hidden="true"
           />
           <span className="font-medium text-[#F5F2EB]">
-            {isAvailable ? 'MoveiBot Concierge Active' : 'Concierge Standby'}
+            {isAvailable ? dict.ai.statusActive : dict.ai.statusStandby}
           </span>
-          <span className="hidden text-[#9A968E] sm:inline">· Region {region}</span>
+          <span className="hidden text-[#9A968E] sm:inline">
+            · {dict.nav.regionLabel} {region}
+          </span>
         </div>
 
         <div className="flex items-center gap-2">
           {activeTitle && (
             <span className="hidden max-w-[180px] truncate rounded-md bg-[#E5A93C]/15 px-2 py-0.5 text-xs text-[#E5A93C] sm:inline">
-              Viewing: {activeTitle.title}
+              {dict.ai.viewingPrefix} {activeTitle.title}
             </span>
           )}
           {messages.length > 0 && (
             <button
               type="button"
               onClick={() => setMessages([])}
-              aria-label="Clear conversation"
+              aria-label={dict.common.clear}
               className="inline-flex h-10 items-center gap-1 rounded-md px-2.5 text-[#A6A29A] transition-colors hover:bg-white/5 hover:text-[#F5F2EB]"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Clear</span>
+              <span className="hidden sm:inline">{dict.common.clear}</span>
             </button>
           )}
         </div>
@@ -308,14 +309,14 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
               <ConciergeMark className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-[#F5F2EB]">MoveiBot Cinema Concierge</h3>
+              <h3 className="text-lg font-bold text-[#F5F2EB]">{dict.ai.welcomeTitle}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#A6A29A]">
-                Curated recommendations, spoiler-safe breakdowns, and legal regional streaming lookup ({region}) in English or Bahasa Indonesia.
+                {dict.ai.welcomeBody} ({region})
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-2 text-left sm:grid-cols-2">
-              {QUICK_PROMPTS.map((q) => (
+              {dict.home.starterPrompts.map((q) => (
                 <button
                   key={q}
                   type="button"
@@ -336,7 +337,7 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
                 className={`flex flex-col gap-1.5 ${isUser ? 'items-end' : 'items-start'}`}
               >
                 <span className="text-xs font-medium text-[#9A968E]">
-                  {isUser ? 'You' : 'MoveiBot'}
+                  {isUser ? dict.ai.you : 'MoveiBot'}
                 </span>
 
                 <div
@@ -381,7 +382,7 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
                             className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0F] px-3 py-1.5 text-xs text-[#E5A93C]"
                           >
                             <Film className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
-                            <span>Searching cinema archive...</span>
+                            <span>{dict.ai.searchingCatalog}</span>
                           </div>
                         );
                       }
@@ -406,7 +407,7 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
                           className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0F] px-3 py-1.5 text-xs text-[#E5A93C]"
                         >
                           <Tv className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
-                          <span>Verifying licensed platforms...</span>
+                          <span>{dict.ai.verifyingPlatforms}</span>
                         </div>
                       );
                     }
@@ -420,7 +421,7 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
                             className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0F] px-3 py-1.5 text-xs text-[#E5A93C]"
                           >
                             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                            <span>Inspecting title dossier...</span>
+                            <span>{dict.ai.inspectingDossier}</span>
                           </div>
                         );
                       }
@@ -437,7 +438,7 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
         {isBusy && (
           <div className="flex items-center gap-2 text-xs text-[#A6A29A]">
             <Loader2 className="h-4 w-4 animate-spin text-[#E5A93C]" aria-hidden="true" />
-            <span>MoveiBot is curating...</span>
+            <span>{dict.ai.curating}</span>
           </div>
         )}
 
@@ -445,7 +446,7 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
           <div className="flex items-start justify-between gap-3 rounded-[10px] border border-[#D9465F]/40 bg-[#D9465F]/10 p-3.5 text-xs text-[#F5F2EB]">
             <div className="flex items-start gap-2">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D9465F]" aria-hidden="true" />
-              <span>MoveiBot could not complete this request right now. Please try again.</span>
+              <span>{dict.ai.errorText}</span>
             </div>
             <button
               type="button"
@@ -453,7 +454,7 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
               className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md bg-white/10 px-3 font-semibold hover:bg-white/20"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              <span>Retry</span>
+              <span>{dict.common.retry}</span>
             </button>
           </div>
         )}
@@ -469,14 +470,14 @@ export function MoveiBotChatCore({ compact = false }: { compact?: boolean }) {
             htmlFor={compact ? 'moveibot-drawer-input' : 'moveibot-studio-input'}
             className="sr-only"
           >
-            Ask MoveiBot for movie or TV recommendations
+            {dict.ai.placeholder}
           </label>
           <input
             id={compact ? 'moveibot-drawer-input' : 'moveibot-studio-input'}
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask for mood curation, comparisons, or legal streaming..."
+            placeholder={dict.ai.placeholder}
             disabled={isBusy}
             maxLength={800}
             className="h-12 flex-1 rounded-md border border-white/15 bg-[#101015] px-4 text-sm text-[#F5F2EB] placeholder-[#9A968E] focus:border-[#E5A93C] focus:outline-none disabled:opacity-60"

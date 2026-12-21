@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Bookmark, Check, Play, Star } from 'lucide-react';
 import { getPosterUrl, getYear } from '@/lib/tmdb/images';
 import type { MediaItem, MediaType } from '@/lib/tmdb/types';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useWatchlist } from '@/features/watchlist/WatchlistContext';
 import { useTrailer } from '@/features/catalog/TrailerContext';
 
@@ -16,6 +17,7 @@ interface MediaCardProps {
 }
 
 export function MediaCard({ item, forcedType, rank, priority = false }: MediaCardProps) {
+  const { dict } = usePreferences();
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const { openTrailer } = useTrailer();
 
@@ -130,9 +132,9 @@ export function MediaCard({ item, forcedType, rank, priority = false }: MediaCar
           {title}
         </Link>
         <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-[#A6A29A]">
-          <span>{year || 'TBA'}</span>
+          <span>{year || dict.common.tba}</span>
           <span aria-hidden="true" className="text-[#9A968E]">·</span>
-          <span>{mediaType === 'tv' ? 'Series' : 'Film'}</span>
+          <span>{mediaType === 'tv' ? dict.common.series : dict.common.film}</span>
         </div>
       </div>
     </article>

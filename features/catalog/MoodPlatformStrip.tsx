@@ -6,7 +6,7 @@ import { MOOD_PRESETS, STREAMING_PROVIDERS } from '@/lib/tmdb/constants';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 
 export function MoodPlatformStrip() {
-  const { region, dict } = usePreferences();
+  const { locale, region, dict } = usePreferences();
 
   return (
     <section
@@ -27,7 +27,7 @@ export function MoodPlatformStrip() {
             className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-md bg-[#E5A93C] px-5 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C] lg:self-center"
           >
             <Compass className="h-4 w-4" aria-hidden="true" />
-            <span>Open Discover Studio</span>
+            <span>{dict.home.openDiscoverStudio}</span>
           </Link>
         </div>
 
@@ -35,7 +35,7 @@ export function MoodPlatformStrip() {
           <div>
             <p className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-[#A6A29A]">
               <Tv className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
-              <span>Legal Platforms ({region})</span>
+              <span>{dict.home.legalPlatforms} ({region})</span>
             </p>
             <div className="flex flex-wrap gap-2">
               {STREAMING_PROVIDERS.map((provider) => (
@@ -51,7 +51,7 @@ export function MoodPlatformStrip() {
           </div>
 
           <div>
-            <p className="mb-2.5 text-xs font-semibold text-[#A6A29A]">Mood Presets</p>
+            <p className="mb-2.5 text-xs font-semibold text-[#A6A29A]">{dict.home.moodPresets}</p>
             <div className="flex flex-wrap gap-2">
               {MOOD_PRESETS.map((mood) => (
                 <Link
@@ -59,7 +59,7 @@ export function MoodPlatformStrip() {
                   href={mood.href}
                   className="inline-flex min-h-11 items-center rounded-md border border-white/10 bg-white/[0.03] px-3.5 text-xs font-medium text-[#D4D0C8] transition-colors hover:border-[#E5A93C]/50 hover:bg-[#E5A93C]/10 hover:text-[#E5A93C]"
                 >
-                  {mood.label}
+                  {locale === 'id' ? mood.idLabel : mood.label}
                 </Link>
               ))}
             </div>

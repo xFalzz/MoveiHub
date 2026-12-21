@@ -80,7 +80,7 @@ export function Navbar() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[#E5A93C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#09090B]"
       >
-        Skip to main content
+        {dict.common.skipToContent}
       </a>
 
       <header
@@ -93,7 +93,7 @@ export function Navbar() {
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           {/* Bespoke MoveiHub Brand Mark */}
           <Link href="/" className="group shrink-0" aria-label="MoveiHub Home">
-            <MoveiHubWordmark showSubtitle />
+            <MoveiHubWordmark />
           </Link>
 
           {/* Clean Single-Line Desktop Navigation */}
@@ -132,7 +132,7 @@ export function Navbar() {
               className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-white/10 bg-[#101015]/80 px-3 text-sm text-[#A6A29A] transition-colors hover:border-[#E5A93C]/45 hover:text-[#F5F2EB]"
             >
               <Search className="h-4 w-4 shrink-0 text-[#E5A93C]" aria-hidden="true" />
-              <span className="hidden 2xl:inline">Search</span>
+              <span className="hidden 2xl:inline">{dict.nav.searchTrigger}</span>
               <kbd className="hidden shrink-0 whitespace-nowrap rounded border border-white/15 bg-[#070709] px-1.5 py-0.5 font-mono text-[10px] text-[#A6A29A] sm:inline">
                 Ctrl K
               </kbd>
@@ -187,14 +187,17 @@ export function Navbar() {
                     className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#181820] p-3.5 hairline-strong shadow-2xl"
                   >
                     <p className="mb-2 text-xs font-semibold text-[#A6A29A]">
-                      Interface Language
+                      {dict.nav.interfaceLanguage}
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
                       {(['en', 'id'] as const).map((lang) => (
                         <button
                           key={lang}
                           type="button"
-                          onClick={() => setLocale(lang)}
+                          onClick={() => {
+                            setLocale(lang);
+                            setIsLocaleMenuOpen(false);
+                          }}
                           className={`min-h-11 rounded-md text-xs font-semibold transition-colors ${
                             locale === lang
                               ? 'bg-[#E5A93C] text-[#09090B]'
@@ -207,7 +210,7 @@ export function Navbar() {
                     </div>
 
                     <p className="mb-2 mt-4 text-xs font-semibold text-[#A6A29A]">
-                      Streaming Region
+                      {dict.nav.streamingRegion}
                     </p>
                     <div className="grid grid-cols-2 gap-1">
                       {SUPPORTED_REGIONS.map((item) => (
@@ -224,7 +227,9 @@ export function Navbar() {
                               : 'text-[#A6A29A] hover:bg-white/5 hover:text-[#F5F2EB]'
                           }`}
                         >
-                          <span className="truncate">{item.label}</span>
+                          <span className="truncate">
+                            {locale === 'id' ? item.idLabel : item.label}
+                          </span>
                           <span className="font-mono text-[10px] opacity-85">{item.code}</span>
                         </button>
                       ))}
@@ -299,15 +304,15 @@ export function Navbar() {
                       ))}
                     </div>
                     <label className="flex items-center gap-2 text-xs text-[#A6A29A]">
-                      <span>Region</span>
+                      <span>{dict.nav.regionLabel}</span>
                       <select
                         value={region}
                         onChange={(e) => setRegion(e.target.value)}
-                        className="h-11 rounded-md border border-white/15 bg-[#181820] px-2.5 py-0 text-xs leading-none text-[#F5F2EB]"
+                        className="min-h-11 rounded-md border border-white/15 bg-[#181820] px-2.5 py-2 text-xs leading-normal text-[#F5F2EB]"
                       >
                         {SUPPORTED_REGIONS.map((item) => (
                           <option key={item.code} value={item.code}>
-                            {item.label} ({item.code})
+                            {locale === 'id' ? item.idLabel : item.label} ({item.code})
                           </option>
                         ))}
                       </select>

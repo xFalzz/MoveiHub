@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, Layers, Star } from 'lucide-react';
 import { getTvDetails, getTvSeasonDetails, pickBestTrailerKey } from '@/lib/tmdb/client';
+import { getGenreLabel } from '@/lib/tmdb/constants';
 import {
   formatDate,
   formatRuntime,
@@ -13,7 +14,7 @@ import {
   getYear,
 } from '@/lib/tmdb/images';
 import { getRequestPreferences } from '@/lib/i18n/server';
-import { getDictionary } from '@/lib/i18n/dictionaries';
+import { getDictionary, translateMediaStatus } from '@/lib/i18n/dictionaries';
 import { DetailActionBar } from '@/features/catalog/DetailActionBar';
 import { WatchProvidersPanel } from '@/features/catalog/WatchProvidersPanel';
 import { SeasonEpisodeExplorer } from '@/features/catalog/SeasonEpisodeExplorer';
@@ -51,11 +52,8 @@ export async function generateMetadata({ params }: TvPageProps): Promise<Metadat
 }
 
 export default async function TvDetailPage({ params }: TvPageProps) {
-  const { id } = await params;
-  const [show, { locale }] = await Promise.all([
-    getTvDetails(id),
-    getRequestPreferences(),
-  ]);
+  const [{ id }, { locale }] = await Promise.all([params, getRequestPreferences()]);
+  const show = await getTvDetails(id, locale);
 
   if (!show) notFound();
 
@@ -131,10 +129,10 @@ export default async function TvDetailPage({ params }: TvPageProps) {
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-24 sm:px-6 lg:px-10">
           <Link
             href="/tv-shows"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-black/50 px-4 text-xs font-semibold text-[#F5F2EB] backdrop-blur-sm transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-[#070709]/85 px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to TV Series</span>
+            <span>{dict.detail.backTv}</span>
           </Link>
         </div>
       </div>
@@ -158,7 +156,9 @@ export default async function TvDetailPage({ params }: TvPageProps) {
             <dl className="mt-6 space-y-3 rounded-2xl bg-[#101015] p-5 text-sm hairline">
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
                 <dt className="text-[#A6A29A]">{dict.detail.status}</dt>
-                <dd className="font-medium text-[#F5F2EB]">{show.status}</dd>
+                <dd className="font-medium text-[#F5F2EB]">
+                  {translateMediaStatus(show.status, locale)}
+                </dd>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
                 <dt className="text-[#A6A29A]">{dict.detail.firstAired}</dt>
@@ -181,7 +181,7 @@ export default async function TvDetailPage({ params }: TvPageProps) {
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-[#A6A29A]">{dict.detail.runtime}</dt>
                 <dd className="font-mono text-xs tabular-nums text-[#F5F2EB]">
-                  {runtime ? `${formatRuntime(runtime)} / ep` : '—'}
+                  {runtime ? `${formatRuntime(runtime)} / ep` : '-'}
                 </dd>
               </div>
             </dl>
@@ -217,7 +217,7 @@ export default async function TvDetailPage({ params }: TvPageProps) {
                 )}
                 <span className="inline-flex items-center gap-1.5 font-mono tabular-nums">
                   <Layers className="h-4 w-4 text-[#A6A29A]" aria-hidden="true" />
-                  {show.number_of_seasons} Seasons
+                  {show.number_of_seasons} {dict.detail.seasons}
                 </span>
                 {runtime ? (
                   <span className="inline-flex items-center gap-1.5 font-mono tabular-nums">
@@ -235,7 +235,7 @@ export default async function TvDetailPage({ params }: TvPageProps) {
                       href={`/discover?type=tv&genres=${genre.id}`}
                       className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
                     >
-                      {genre.name}
+                      {getGenreLabel(genre.id, locale) || genre.name}
                     </Link>
                   ))}
                 </div>
@@ -260,7 +260,7 @@ export default async function TvDetailPage({ params }: TvPageProps) {
                 {dict.detail.overview}
               </h2>
               <p className="max-w-[72ch] text-base leading-relaxed text-[#D4D0C8]">
-                {show.overview || 'No synopsis is currently available for this series.'}
+                {show.overview || dict.detail.noOverviewTv}
               </p>
 
               {show.created_by && show.created_by.length > 0 && (
@@ -297,10 +297,7 @@ export default async function TvDetailPage({ params }: TvPageProps) {
             {cast.length > 0 && (
               <section aria-label="Series cast" className="space-y-5">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-                    Ensemble
-                  </p>
-                  <h2 className="mt-1 text-2xl font-bold text-[#F5F2EB]">{dict.detail.cast}</h2>
+                  <h2 className="text-2xl font-bold text-[#F5F2EB]">{dict.detail.cast}</h2>
                 </div>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
                   {cast.map((person) => (
@@ -323,7 +320,7 @@ export default async function TvDetailPage({ params }: TvPageProps) {
                           {person.name}
                         </p>
                         <p className="mt-0.5 line-clamp-1 text-[11px] text-[#A6A29A]">
-                          {person.character || 'Cast'}
+                          {person.character || dict.common.person}
                         </p>
                       </div>
                     </Link>
@@ -347,7 +344,6 @@ export default async function TvDetailPage({ params }: TvPageProps) {
       {related.length > 0 && (
         <div className="mt-20">
           <MediaRail
-            eyebrow="Continue Watching"
             title={dict.detail.similar}
             items={related.slice(0, 14)}
             forcedType="tv"

@@ -4,11 +4,13 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Maximize2, X } from 'lucide-react';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useMoveiBot } from '@/features/ai-agents/MoveiBotContext';
 import { MoveiBotChatCore } from '@/features/ai-agents/MoveiBotChatCore';
 import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 export default function MoveiBotDrawer() {
+  const { dict } = usePreferences();
   const { isOpen, closeBot } = useMoveiBot();
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function MoveiBotDrawer() {
                 </span>
                 <div>
                   <h2 className="text-sm font-bold text-[#F5F2EB]">MoveiBot</h2>
-                  <p className="text-xs text-[#A6A29A]">Cinema Concierge</p>
+                  <p className="text-xs text-[#A6A29A]">{dict.ai.drawerSubtitle}</p>
                 </div>
               </div>
 

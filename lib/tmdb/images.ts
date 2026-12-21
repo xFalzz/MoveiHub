@@ -1,7 +1,7 @@
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p';
 
 export const POSTER_PLACEHOLDER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23101015'/%3E%3Crect x='24' y='24' width='352' height='552' rx='8' fill='none' stroke='%23272732' stroke-width='1.5'/%3E%3Ccircle cx='200' cy='275' r='36' fill='none' stroke='%23E5A93C' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpolygon points='192,260 218,275 192,290' fill='%23E5A93C' fill-opacity='0.55'/%3E%3Ctext x='200' y='345' text-anchor='middle' fill='%23726F69' font-family='sans-serif' font-size='13' letter-spacing='3'%3EMOVEIHUB%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23101015'/%3E%3Cg transform='translate(158 256) scale(2.3)'%3E%3Cpath d='M4 30V6H10.2L18 17.3L25.8 6H32V30H26.6V14L18 26.5L9.4 14V30H4Z' fill='%23F5F2EB' fill-opacity='0.22'/%3E%3Cpath d='M12.9 6H23.1L18 13.4L12.9 6Z' fill='%23E5A93C' fill-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E";
 
 export const BACKDROP_PLACEHOLDER =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='720' viewBox='0 0 1280 720'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23070709'/%3E%3Cstop offset='50%25' stop-color='%2314141C'/%3E%3Cstop offset='100%25' stop-color='%23070709'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='720' fill='url(%23g)'/%3E%3C/svg%3E";
@@ -43,7 +43,7 @@ export function formatRuntime(minutes: number | null | undefined): string {
 }
 
 export function formatCurrency(amount: number | null | undefined): string {
-  if (!amount || amount <= 0) return '—';
+  if (!amount || amount <= 0) return '-';
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -52,7 +52,7 @@ export function formatCurrency(amount: number | null | undefined): string {
 }
 
 export function formatDate(dateStr: string | null | undefined, locale: 'en' | 'id' = 'en'): string {
-  if (!dateStr) return 'TBA';
+  if (!dateStr) return locale === 'id' ? 'Segera' : 'TBA';
   const parsed = new Date(dateStr);
   if (Number.isNaN(parsed.getTime())) return dateStr;
   return new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', {

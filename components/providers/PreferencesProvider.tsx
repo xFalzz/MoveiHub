@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   DEFAULT_LOCALE,
@@ -37,22 +37,29 @@ export function PreferencesProvider({
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const [region, setRegionState] = useState<string>(initialRegion);
 
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   const setLocale = useCallback(
     (next: Locale) => {
+      if (next === locale) return;
       setLocaleState(next);
+      document.documentElement.lang = next;
       setCookie('moveihub_locale', next);
       router.refresh();
     },
-    [router]
+    [locale, router]
   );
 
   const setRegion = useCallback(
     (next: string) => {
+      if (next === region) return;
       setRegionState(next);
       setCookie('moveihub_region', next);
       router.refresh();
     },
-    [router]
+    [region, router]
   );
 
   const value = useMemo<PreferencesContextValue>(

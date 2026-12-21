@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Play } from 'lucide-react';
 import type { MediaType, TmdbVideo } from '@/lib/tmdb/types';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useTrailer } from '@/features/catalog/TrailerContext';
 
 export function VideoGallery({
@@ -16,15 +17,16 @@ export function VideoGallery({
   title: string;
   videos: TmdbVideo[];
 }) {
+  const { dict } = usePreferences();
   const { openTrailer } = useTrailer();
   const youtubeVideos = videos.filter((v) => v.site === 'YouTube').slice(0, 6);
 
   if (youtubeVideos.length === 0) return null;
 
   return (
-    <section aria-label="Official trailers and clips" className="space-y-5">
+    <section aria-label={dict.detail.videos} className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-[#F5F2EB]">Trailers &amp; Featurettes</h2>
+        <h2 className="text-2xl font-bold text-[#F5F2EB]">{dict.detail.videos}</h2>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

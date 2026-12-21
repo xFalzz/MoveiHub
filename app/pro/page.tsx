@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
+import { getRequestPreferences } from '@/lib/i18n/server';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
 export const metadata: Metadata = {
@@ -10,37 +12,28 @@ export const metadata: Metadata = {
   alternates: { canonical: '/pro' },
 };
 
-export default function ProPage() {
+export default async function ProPage() {
+  const { locale } = await getRequestPreferences();
+  const dict = getDictionary(locale);
+
   const tiers = [
     {
-      name: 'Cinema Free',
-      badge: 'Available Now',
-      price: 'Free',
-      description: 'Complete access to global film and series intelligence, comparisons, trailers, and your local vault.',
-      features: [
-        'Full Movies, Series, Cast & Crew dossiers',
-        'Head-to-head Compare Studio & Multi-Filter Discover',
-        'In-app official trailer screening & regional Where to Watch',
-        'Personal Vault, Taste DNA analytics & JSON export/import',
-        'MoveiBot Concierge access (fair-use rate limits)',
-      ],
-      ctaLabel: 'Start Exploring',
+      name: dict.pro.freeName,
+      badge: dict.pro.freeBadge,
+      price: dict.pro.freePrice,
+      description: dict.pro.freeDesc,
+      features: dict.pro.freeFeatures,
+      ctaLabel: dict.pro.freeCta,
       ctaHref: '/discover',
       highlighted: false,
     },
     {
-      name: 'MoveiHub Pro',
-      badge: 'Upcoming Membership',
-      price: 'Coming Soon',
-      description: 'Designed for dedicated cinephiles seeking cloud-synced vaults, instant release alerts, and extended curation.',
-      features: [
-        'Everything in Cinema Free',
-        'Cross-device cloud vault & shareable custom collections',
-        'Automated OTT streaming arrival & theatrical release alerts',
-        'Extended MoveiBot Concierge priority & Group Movie Night Matcher',
-        'Deep annual Cinema Wrapped & Taste DNA archive',
-      ],
-      ctaLabel: 'Explore MoveiBot Now',
+      name: dict.pro.proName,
+      badge: dict.pro.proBadge,
+      price: dict.pro.proPrice,
+      description: dict.pro.proDesc,
+      features: dict.pro.proFeatures,
+      ctaLabel: dict.pro.proCta,
       ctaHref: '/ai',
       highlighted: true,
     },
@@ -52,13 +45,13 @@ export default function ProPage() {
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#E5A93C]">
             <ConciergeMark className="h-4 w-4" />
-            <span>Membership</span>
+            <span>{dict.pro.label}</span>
           </div>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-            MoveiHub Plans
+            {dict.pro.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#A6A29A] sm:text-base">
-            Core cinema discovery, title comparisons, and legal streaming lookups remain free globally. MoveiHub Pro will unlock cloud synchronization and automated streaming alerts.
+            {dict.pro.subtitle}
           </p>
         </div>
 

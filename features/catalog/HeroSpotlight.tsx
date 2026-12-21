@@ -218,12 +218,12 @@ export function HeroSpotlight({ items }: { items: HeroSpotlightItem[] }) {
               {isPaused ? (
                 <>
                   <Play className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
-                  <span>Paused</span>
+                  <span>{dict.hero.paused}</span>
                 </>
               ) : (
                 <>
                   <Pause className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
-                  <span>Auto</span>
+                  <span>{dict.hero.auto}</span>
                 </>
               )}
             </button>

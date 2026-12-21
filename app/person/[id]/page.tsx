@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Film, MapPin } from 'lucide-react';
 import { getPersonDetails } from '@/lib/tmdb/client';
 import { formatDate, getProfileUrl, getYear } from '@/lib/tmdb/images';
+import { getRequestPreferences } from '@/lib/i18n/server';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 import { MediaCard } from '@/features/catalog/MediaCard';
 
 interface PersonPageProps {
@@ -27,8 +29,12 @@ export async function generateMetadata({ params }: PersonPageProps): Promise<Met
 
 export default async function PersonDetailPage({ params }: PersonPageProps) {
   const { id } = await params;
-  const person = await getPersonDetails(id);
+  const [person, { locale }] = await Promise.all([
+    getPersonDetails(id),
+    getRequestPreferences(),
+  ]);
   if (!person) notFound();
+  const dict = getDictionary(locale);
 
   const allCredits = [
     ...(person.combined_credits?.cast ?? []),
@@ -81,7 +87,7 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
           className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to Catalog</span>
+          <span>{dict.person.backCatalog}</span>
         </Link>
 
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -101,7 +107,7 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
             <dl className="mt-6 space-y-3 rounded-2xl bg-[#101015] p-5 text-sm hairline">
               <div className="border-b border-white/[0.06] pb-2.5">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A29A]">
-                  Known For
+                  {dict.person.knownFor}
                 </dt>
                 <dd className="mt-1 font-semibold text-[#F5F2EB]">
                   {person.known_for_department}
@@ -111,10 +117,10 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
                 <div className="border-b border-white/[0.06] pb-2.5">
                   <dt className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A29A]">
                     <Calendar className="h-3 w-3 text-[#E5A93C]" aria-hidden="true" />
-                    Born
+                    {dict.person.born}
                   </dt>
                   <dd className="mt-1 font-mono text-xs tabular-nums text-[#F5F2EB]">
-                    {formatDate(person.birthday)}
+                    {formatDate(person.birthday, locale)}
                   </dd>
                 </div>
               )}
@@ -122,7 +128,7 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
                 <div className="border-b border-white/[0.06] pb-2.5">
                   <dt className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A29A]">
                     <MapPin className="h-3 w-3 text-[#E5A93C]" aria-hidden="true" />
-                    Birthplace
+                    {dict.person.birthplace}
                   </dt>
                   <dd className="mt-1 text-xs leading-relaxed text-[#F5F2EB]">
                     {person.place_of_birth}
@@ -132,10 +138,10 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
               <div>
                 <dt className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A29A]">
                   <Film className="h-3 w-3 text-[#E5A93C]" aria-hidden="true" />
-                  Total Credits
+                  {dict.person.totalCredits}
                 </dt>
                 <dd className="mt-1 font-mono text-xs tabular-nums text-[#E5A93C]">
-                  {deduped.length} titles indexed
+                  {deduped.length} {dict.person.titlesIndexed}
                 </dd>
               </div>
             </dl>
@@ -145,7 +151,7 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
           <div className="space-y-12 lg:col-span-8 xl:col-span-9">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-                Artist Profile
+                {dict.person.artistProfile}
               </p>
               <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
                 {person.name}
@@ -157,16 +163,14 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
                     .slice(0, 4)
                     .map((para, idx) => <p key={idx}>{para}</p>)
                 ) : (
-                  <p className="text-[#A6A29A]">
-                    Biography details for {person.name} are not yet published in TMDB.
-                  </p>
+                  <p className="text-[#A6A29A]">{dict.person.noBio}</p>
                 )}
               </div>
             </div>
 
             {knownFor.length > 0 && (
-              <section aria-label="Known for">
-                <h2 className="mb-5 text-2xl font-bold text-[#F5F2EB]">Signature Works</h2>
+              <section aria-label={dict.person.signatureWorks}>
+                <h2 className="mb-5 text-2xl font-bold text-[#F5F2EB]">{dict.person.signatureWorks}</h2>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
                   {knownFor.map((credit) => (
                     <MediaCard
@@ -180,12 +184,12 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
             )}
 
             {chronology.length > 0 && (
-              <section aria-label="Chronological filmography">
-                <h2 className="mb-5 text-2xl font-bold text-[#F5F2EB]">Filmography Index</h2>
+              <section aria-label={dict.person.filmographyIndex}>
+                <h2 className="mb-5 text-2xl font-bold text-[#F5F2EB]">{dict.person.filmographyIndex}</h2>
                 <div className="divide-y divide-white/[0.06] overflow-hidden rounded-2xl bg-[#101015] hairline">
                   {chronology.map((credit) => {
                     const year = getYear(credit.release_date || credit.first_air_date);
-                    const role = credit.character || credit.job || 'Credit';
+                    const role = credit.character || credit.job || dict.common.person;
                     return (
                       <Link
                         key={`list-${credit.media_type}-${credit.id}`}
@@ -194,7 +198,7 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
                       >
                         <div className="flex min-w-0 items-center gap-4">
                           <span className="w-12 shrink-0 font-mono text-xs tabular-nums text-[#E5A93C]">
-                            {year || 'TBA'}
+                            {year || dict.common.tba}
                           </span>
                           <div className="min-w-0">
                             <p className="truncate text-sm font-semibold text-[#F5F2EB]">
@@ -204,7 +208,7 @@ export default async function PersonDetailPage({ params }: PersonPageProps) {
                           </div>
                         </div>
                         <span className="shrink-0 rounded bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase text-[#A6A29A]">
-                          {credit.media_type}
+                          {credit.media_type === 'tv' ? dict.common.series : dict.common.film}
                         </span>
                       </Link>
                     );

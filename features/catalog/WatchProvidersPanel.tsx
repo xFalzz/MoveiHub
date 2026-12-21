@@ -65,7 +65,7 @@ export function WatchProvidersPanel({
 }: {
   providersResponse?: TmdbWatchProvidersResponse;
 }) {
-  const { region, setRegion, dict } = usePreferences();
+  const { locale, region, setRegion, dict } = usePreferences();
   const countryData = providersResponse?.results?.[region];
   const hasAny = Boolean(
     countryData &&
@@ -99,7 +99,7 @@ export function WatchProvidersPanel({
           >
             {SUPPORTED_REGIONS.map((r) => (
               <option key={r.code} value={r.code}>
-                {r.label} ({r.code})
+                {locale === 'id' ? r.idLabel : r.label} ({r.code})
               </option>
             ))}
           </select>
@@ -131,14 +131,14 @@ export function WatchProvidersPanel({
             />
             {countryData.link && (
               <div className="flex items-center justify-between pt-2 text-xs text-[#9A968E]">
-                <span>Legal availability provided by JustWatch &amp; TMDB</span>
+                <span>{dict.detail.legalAttribution}</span>
                 <a
                   href={countryData.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-[#E5A93C] hover:underline"
                 >
-                  <span>All Watch Options</span>
+                  <span>{dict.detail.allWatchOptions}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>

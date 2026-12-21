@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getMovieDetails, getTvDetails, pickBestTrailerKey } from '@/lib/tmdb/client';
+import { getGenreLabel } from '@/lib/tmdb/constants';
 import { getYear } from '@/lib/tmdb/images';
 
 const CompareQuerySchema = z.object({
@@ -11,6 +12,7 @@ const CompareQuerySchema = z.object({
     .regex(/^[A-Z]{2}$/)
     .optional()
     .default('ID'),
+  locale: z.enum(['en', 'id']).optional().default('en'),
 });
 
 export interface CompareTitleData {
@@ -43,16 +45,17 @@ export async function GET(request: NextRequest) {
     id: request.nextUrl.searchParams.get('id'),
     type: request.nextUrl.searchParams.get('type') ?? 'movie',
     region: (request.nextUrl.searchParams.get('region') ?? 'ID').toUpperCase(),
+    locale: request.nextUrl.searchParams.get('locale') === 'id' ? 'id' : 'en',
   });
 
   if (!parsed.success) {
     return NextResponse.json({ error: 'Invalid comparison parameters.' }, { status: 400 });
   }
 
-  const { id, type, region } = parsed.data;
+  const { id, type, region, locale } = parsed.data;
 
   if (type === 'tv') {
-    const show = await getTvDetails(id);
+    const show = await getTvDetails(id, locale);
     if (!show) {
       return NextResponse.json({ error: 'Series not found.' }, { status: 404 });
     }
@@ -74,7 +77,7 @@ export async function GET(request: NextRequest) {
       revenue: 0,
       roiMultiple: null,
       status: show.status,
-      genres: (show.genres ?? []).map((g) => g.name),
+      genres: (show.genres ?? []).map((g) => getGenreLabel(g.id, locale) || g.name),
       creators: (show.created_by ?? []).map((c) => c.name),
       topCast: (show.credits?.cast ?? []).slice(0, 4).map((c) => c.name),
       streamProviders: (country?.flatrate ?? []).map((p) => p.provider_name),
@@ -87,7 +90,7 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  const movie = await getMovieDetails(id);
+  const movie = await getMovieDetails(id, locale);
   if (!movie) {
     return NextResponse.json({ error: 'Movie not found.' }, { status: 404 });
   }
@@ -115,7 +118,7 @@ export async function GET(request: NextRequest) {
     revenue: movie.revenue,
     roiMultiple: roi,
     status: movie.status,
-    genres: (movie.genres ?? []).map((g) => g.name),
+    genres: (movie.genres ?? []).map((g) => getGenreLabel(g.id, locale) || g.name),
     creators: (movie.credits?.crew ?? [])
       .filter((c) => c.job === 'Director')
       .map((c) => c.name),

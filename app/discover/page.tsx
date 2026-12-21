@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { discoverCatalog } from '@/lib/tmdb/client';
 import { getRequestPreferences } from '@/lib/i18n/server';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 import type { MediaType } from '@/lib/tmdb/types';
 import { DiscoverFilterBar } from '@/features/discovery/DiscoverFilterBar';
 import { MediaCard } from '@/features/catalog/MediaCard';
@@ -30,6 +31,7 @@ interface DiscoverPageProps {
 
 export default async function DiscoverPage({ searchParams }: DiscoverPageProps) {
   const [sp, prefs] = await Promise.all([searchParams, getRequestPreferences()]);
+  const dict = getDictionary(prefs.locale);
 
   const type: MediaType = sp.type === 'tv' ? 'tv' : 'movie';
   const selectedGenres = (sp.genres ?? '')
@@ -78,14 +80,11 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
     <div className="min-h-screen bg-[#070709] pt-28 pb-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="mb-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-            Precision Cinema Index
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-            Discover &amp; Filter Studio
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
+            {dict.discover.title}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#A6A29A] sm:text-base">
-            Combine genres, eras, audience scores, original languages, and regional streaming platforms in real time. Every filter combination generates a shareable URL.
+            {dict.discover.subtitle}
           </p>
         </div>
 
@@ -102,11 +101,12 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
 
         <div className="mt-8 flex items-center justify-between text-xs text-[#A6A29A]">
           <p className="font-mono tabular-nums">
-            Showing {data.results.length} of {data.total_results.toLocaleString()} indexed{' '}
-            {type === 'tv' ? 'series' : 'films'}
+            {dict.discover.showingPrefix} {data.results.length} {dict.discover.of}{' '}
+            {data.total_results.toLocaleString()}{' '}
+            {type === 'tv' ? dict.discover.indexedSeries : dict.discover.indexedFilms}
           </p>
           <p className="font-mono tabular-nums">
-            Page {currentPage} / {Math.min(data.total_pages, 500)}
+            {dict.common.page} {currentPage} / {Math.min(data.total_pages, 500)}
           </p>
         </div>
 
@@ -132,16 +132,16 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
         ) : (
           <div className="mt-10 rounded-2xl bg-[#101015] p-12 text-center hairline">
             <h2 className="text-xl font-bold text-[#F5F2EB]">
-              No titles match this exact filter combination
+              {dict.discover.emptyTitle}
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#A6A29A]">
-              Try lowering the minimum rating, switching the streaming region, or removing one genre constraint.
+              {dict.discover.emptyBody}
             </p>
             <Link
               href={`/discover?type=${type}`}
               className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-[#E5A93C] px-5 text-xs font-bold text-[#09090B]"
             >
-              Reset Filters
+              {dict.common.resetFilters}
             </Link>
           </div>
         )}

@@ -64,6 +64,7 @@ function TitleSlotPicker({
   isLoading: boolean;
   onSelect: (id: number, type: 'movie' | 'tv') => void;
 }) {
+  const { dict } = usePreferences();
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const { openTrailer } = useTrailer();
   const [query, setQuery] = useState('');
@@ -121,7 +122,7 @@ function TitleSlotPicker({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Switch title (search movie or series)..."
+            placeholder={dict.compare.pickerPlaceholder}
             className="h-11 w-full rounded-md border border-white/15 bg-[#070709] pl-10 pr-9 text-sm text-[#F5F2EB] placeholder-[#9A968E] focus:border-[#E5A93C] focus:outline-none"
           />
           {searching && (
@@ -157,7 +158,8 @@ function TitleSlotPicker({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-[#F5F2EB]">{item.title}</p>
                     <p className="font-mono text-[11px] tabular-nums text-[#A6A29A]">
-                      {item.releaseDate.slice(0, 4) || 'TBA'} · {item.mediaType.toUpperCase()}
+                      {item.releaseDate.slice(0, 4) || dict.common.tba} ·{' '}
+                      {item.mediaType === 'tv' ? dict.common.series : dict.common.film}
                     </p>
                   </div>
                 </button>
@@ -201,8 +203,10 @@ function TitleSlotPicker({
                 {data.title}
               </Link>
               <div className="mt-1.5 flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums text-[#A6A29A]">
-                <span>{data.year || 'TBA'}</span>
-                <span className="uppercase">{data.mediaType === 'tv' ? 'Series' : 'Film'}</span>
+                <span>{data.year || dict.common.tba}</span>
+                <span className="uppercase">
+                  {data.mediaType === 'tv' ? dict.common.series : dict.common.film}
+                </span>
                 <span className="inline-flex items-center gap-1 font-semibold text-[#F5F2EB]">
                   <Star className="h-3.5 w-3.5 fill-[#E5A93C] text-[#E5A93C]" aria-hidden="true" />
                   {data.rating.toFixed(1)} TMDB
@@ -229,7 +233,7 @@ function TitleSlotPicker({
                 className="inline-flex h-11 items-center gap-1.5 rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
               >
                 <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                <span>Trailer</span>
+                <span>{dict.compare.trailer}</span>
               </button>
               <button
                 type="button"
@@ -254,7 +258,7 @@ function TitleSlotPicker({
                 ) : (
                   <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>{saved ? 'Saved' : 'Save'}</span>
+                <span>{saved ? dict.compare.saved : dict.compare.save}</span>
               </button>
             </div>
           </div>
@@ -272,13 +276,21 @@ export function CompareStudio({
   initialRight: CompareTitleData | null;
 }) {
   const router = useRouter();
-  const { region } = usePreferences();
+  const { locale, region, dict } = usePreferences();
   const { openBot } = useMoveiBot();
 
   const [left, setLeft] = useState<CompareTitleData | null>(initialLeft);
   const [right, setRight] = useState<CompareTitleData | null>(initialRight);
   const [loadingLeft, setLoadingLeft] = useState(false);
   const [loadingRight, setLoadingRight] = useState(false);
+
+  useEffect(() => {
+    setLeft(initialLeft);
+  }, [initialLeft]);
+
+  useEffect(() => {
+    setRight(initialRight);
+  }, [initialRight]);
 
   const syncUrl = (nextL: { id: number; mediaType: 'movie' | 'tv' } | null, nextR: { id: number; mediaType: 'movie' | 'tv' } | null) => {
     if (!nextL || !nextR) return;
@@ -291,7 +303,7 @@ export function CompareStudio({
     const setBusy = side === 'left' ? setLoadingLeft : setLoadingRight;
     setBusy(true);
     try {
-      const res = await fetch(`/api/tmdb/compare?id=${id}&type=${type}&region=${region}`);
+      const res = await fetch(`/api/tmdb/compare?id=${id}&type=${type}&region=${region}&locale=${locale}`);
       if (!res.ok) return;
       const data = (await res.json()) as CompareTitleData;
       if (side === 'left') {
@@ -314,8 +326,8 @@ export function CompareStudio({
     setLoadingRight(true);
     try {
       const [resA, resB] = await Promise.all([
-        fetch(`/api/tmdb/compare?id=${a.id}&type=${a.type}&region=${region}`),
-        fetch(`/api/tmdb/compare?id=${b.id}&type=${b.type}&region=${region}`),
+        fetch(`/api/tmdb/compare?id=${a.id}&type=${a.type}&region=${region}&locale=${locale}`),
+        fetch(`/api/tmdb/compare?id=${b.id}&type=${b.type}&region=${region}&locale=${locale}`),
       ]);
       const dataA = resA.ok ? ((await resA.json()) as CompareTitleData) : null;
       const dataB = resB.ok ? ((await resB.json()) as CompareTitleData) : null;
@@ -348,9 +360,9 @@ export function CompareStudio({
     left && right
       ? [
           {
-            label: 'TMDB Audience Score',
-            leftVal: `${left.rating.toFixed(1)} / 10 (${left.voteCount.toLocaleString()} votes)`,
-            rightVal: `${right.rating.toFixed(1)} / 10 (${right.voteCount.toLocaleString()} votes)`,
+            label: dict.compare.metrics.score,
+            leftVal: `${left.rating.toFixed(1)} / 10 (${left.voteCount.toLocaleString()} ${dict.compare.metrics.votes})`,
+            rightVal: `${right.rating.toFixed(1)} / 10 (${right.voteCount.toLocaleString()} ${dict.compare.metrics.votes})`,
             winner:
               left.rating > right.rating
                 ? 'left'
@@ -359,25 +371,25 @@ export function CompareStudio({
                 : 'tie',
           },
           {
-            label: 'Duration / Format',
+            label: dict.compare.metrics.duration,
             leftVal:
               left.mediaType === 'tv'
-                ? `${left.seasons ?? 0} Seasons (${left.episodes ?? 0} ep)`
-                : formatRuntime(left.runtimeMinutes) || 'TBA',
+                ? `${left.seasons ?? 0} ${dict.compare.metrics.seasonsUnit} (${left.episodes ?? 0} ep)`
+                : formatRuntime(left.runtimeMinutes) || dict.common.tba,
             rightVal:
               right.mediaType === 'tv'
-                ? `${right.seasons ?? 0} Seasons (${right.episodes ?? 0} ep)`
-                : formatRuntime(right.runtimeMinutes) || 'TBA',
+                ? `${right.seasons ?? 0} ${dict.compare.metrics.seasonsUnit} (${right.episodes ?? 0} ep)`
+                : formatRuntime(right.runtimeMinutes) || dict.common.tba,
           },
           {
-            label: 'Production Budget',
-            leftVal: left.budget > 0 ? formatCurrency(left.budget) : 'Not disclosed',
-            rightVal: right.budget > 0 ? formatCurrency(right.budget) : 'Not disclosed',
+            label: dict.compare.metrics.budget,
+            leftVal: left.budget > 0 ? formatCurrency(left.budget) : dict.common.notDisclosed,
+            rightVal: right.budget > 0 ? formatCurrency(right.budget) : dict.common.notDisclosed,
           },
           {
-            label: 'Global Box Office',
-            leftVal: left.revenue > 0 ? formatCurrency(left.revenue) : 'Not applicable',
-            rightVal: right.revenue > 0 ? formatCurrency(right.revenue) : 'Not applicable',
+            label: dict.compare.metrics.boxOffice,
+            leftVal: left.revenue > 0 ? formatCurrency(left.revenue) : dict.common.notApplicable,
+            rightVal: right.revenue > 0 ? formatCurrency(right.revenue) : dict.common.notApplicable,
             winner:
               left.revenue > 0 && right.revenue > 0
                 ? left.revenue > right.revenue
@@ -386,9 +398,13 @@ export function CompareStudio({
                 : undefined,
           },
           {
-            label: 'Commercial Multiple (ROI)',
-            leftVal: left.roiMultiple ? `${left.roiMultiple}x budget` : 'Not available',
-            rightVal: right.roiMultiple ? `${right.roiMultiple}x budget` : 'Not available',
+            label: dict.compare.metrics.roi,
+            leftVal: left.roiMultiple
+              ? `${left.roiMultiple}${dict.compare.metrics.budgetMultiple}`
+              : dict.common.notAvailable,
+            rightVal: right.roiMultiple
+              ? `${right.roiMultiple}${dict.compare.metrics.budgetMultiple}`
+              : dict.common.notAvailable,
             winner:
               left.roiMultiple && right.roiMultiple
                 ? left.roiMultiple > right.roiMultiple
@@ -397,29 +413,29 @@ export function CompareStudio({
                 : undefined,
           },
           {
-            label: 'Direction / Creators',
-            leftVal: left.creators.length > 0 ? left.creators.join(', ') : 'Not listed',
-            rightVal: right.creators.length > 0 ? right.creators.join(', ') : 'Not listed',
+            label: dict.compare.metrics.creators,
+            leftVal: left.creators.length > 0 ? left.creators.join(', ') : dict.common.notListed,
+            rightVal: right.creators.length > 0 ? right.creators.join(', ') : dict.common.notListed,
           },
           {
-            label: 'Lead Cast',
-            leftVal: left.topCast.length > 0 ? left.topCast.join(', ') : 'Not listed',
-            rightVal: right.topCast.length > 0 ? right.topCast.join(', ') : 'Not listed',
+            label: dict.compare.metrics.cast,
+            leftVal: left.topCast.length > 0 ? left.topCast.join(', ') : dict.common.notListed,
+            rightVal: right.topCast.length > 0 ? right.topCast.join(', ') : dict.common.notListed,
           },
           {
-            label: `Legal Streaming (${region})`,
+            label: `${dict.compare.metrics.streaming} (${region})`,
             leftVal:
               left.streamProviders.length > 0
                 ? left.streamProviders.join(', ')
                 : left.rentProviders.length > 0
-                ? `Rent: ${left.rentProviders.join(', ')}`
-                : 'No listing in region',
+                ? `${dict.compare.rentPrefix} ${left.rentProviders.join(', ')}`
+                : dict.compare.noListingRegion,
             rightVal:
               right.streamProviders.length > 0
                 ? right.streamProviders.join(', ')
                 : right.rentProviders.length > 0
-                ? `Rent: ${right.rentProviders.join(', ')}`
-                : 'No listing in region',
+                ? `${dict.compare.rentPrefix} ${right.rentProviders.join(', ')}`
+                : dict.compare.noListingRegion,
           },
         ]
       : [];
@@ -448,7 +464,7 @@ export function CompareStudio({
             className="inline-flex h-11 items-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-3.5 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-white/30"
           >
             <ArrowLeftRight className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
-            <span>Swap Sides</span>
+            <span>{dict.compare.swapSides}</span>
           </button>
 
           {left && right && (
@@ -456,13 +472,15 @@ export function CompareStudio({
               type="button"
               onClick={() =>
                 openBot(
-                  `Compare "${left.title}" (${left.year}) and "${right.title}" (${right.year}) across directing craft, emotional pacing, and which mood each fits best, without spoilers.`
+                  locale === 'id'
+                    ? `Bandingkan "${left.title}" (${left.year}) dan "${right.title}" (${right.year}) dari sisi gaya penyutradaraan, tempo emosi, serta cocok untuk mood seperti apa, tanpa spoiler.`
+                    : `Compare "${left.title}" (${left.year}) and "${right.title}" (${right.year}) across directing craft, emotional pacing, and which mood each fits best, without spoilers.`
                 )
               }
               className="inline-flex h-11 items-center gap-2 rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
             >
               <ConciergeMark className="h-4 w-4" />
-              <span>Compare With MoveiBot</span>
+              <span>{dict.compare.compareWithAi}</span>
             </button>
           )}
         </div>
@@ -471,13 +489,13 @@ export function CompareStudio({
       {/* Dual Picker Cards */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <TitleSlotPicker
-          slotLabel="Title A"
+          slotLabel={dict.compare.slotA}
           data={left}
           isLoading={loadingLeft}
           onSelect={(id, type) => loadSlot('left', id, type)}
         />
         <TitleSlotPicker
-          slotLabel="Title B"
+          slotLabel={dict.compare.slotB}
           data={right}
           isLoading={loadingRight}
           onSelect={(id, type) => loadSlot('right', id, type)}
@@ -493,7 +511,7 @@ export function CompareStudio({
           {/* Shared DNA Strip */}
           {sharedGenres.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.08] bg-[#0B0B0F] px-6 py-4">
-              <span className="text-xs font-semibold text-[#A6A29A]">Shared Genre DNA:</span>
+              <span className="text-xs font-semibold text-[#A6A29A]">{dict.compare.sharedGenreDna}</span>
               {sharedGenres.map((genre) => (
                 <span
                   key={genre}

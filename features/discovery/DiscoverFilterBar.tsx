@@ -9,6 +9,7 @@ import {
   TV_GENRES,
 } from '@/lib/tmdb/constants';
 import type { MediaType } from '@/lib/tmdb/types';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 
 interface DiscoverFilterBarProps {
   type: MediaType;
@@ -21,23 +22,6 @@ interface DiscoverFilterBarProps {
   sortBy: string;
 }
 
-const DECADES = [
-  { value: '', label: 'Any Era' },
-  { value: '2020', label: '2020s' },
-  { value: '2010', label: '2010s' },
-  { value: '2000', label: '2000s' },
-  { value: '1990', label: '1990s' },
-  { value: '1980', label: '1980s' },
-  { value: '1970', label: '1970s & Classic' },
-];
-
-const SORT_OPTIONS = [
-  { value: 'popularity.desc', label: 'Most Popular' },
-  { value: 'vote_average.desc', label: 'Highest Rated' },
-  { value: 'vote_count.desc', label: 'Most Reviewed' },
-  { value: 'primary_release_date.desc', label: 'Newest Releases' },
-];
-
 export function DiscoverFilterBar({
   type,
   selectedGenres,
@@ -49,7 +33,25 @@ export function DiscoverFilterBar({
   sortBy,
 }: DiscoverFilterBarProps) {
   const router = useRouter();
+  const { locale, dict } = usePreferences();
   const genresList = type === 'tv' ? TV_GENRES : MOVIE_GENRES;
+
+  const decades = [
+    { value: '', label: dict.discover.anyEra },
+    { value: '2020', label: locale === 'id' ? '2020-an' : '2020s' },
+    { value: '2010', label: locale === 'id' ? '2010-an' : '2010s' },
+    { value: '2000', label: locale === 'id' ? '2000-an' : '2000s' },
+    { value: '1990', label: locale === 'id' ? '1990-an' : '1990s' },
+    { value: '1980', label: locale === 'id' ? '1980-an' : '1980s' },
+    { value: '1970', label: locale === 'id' ? '1970-an & Klasik' : '1970s & Classic' },
+  ];
+
+  const sortOptions = [
+    { value: 'popularity.desc', label: dict.discover.sortOptions.popular },
+    { value: 'vote_average.desc', label: dict.discover.sortOptions.rated },
+    { value: 'vote_count.desc', label: dict.discover.sortOptions.reviewed },
+    { value: 'primary_release_date.desc', label: dict.discover.sortOptions.newest },
+  ];
 
   const pushFilter = (overrides: Partial<{
     type: MediaType;
@@ -116,7 +118,7 @@ export function DiscoverFilterBar({
                     : 'text-[#A6A29A] hover:text-[#F5F2EB]'
                 }`}
               >
-                {t === 'movie' ? 'Movies' : 'TV Series'}
+                {t === 'movie' ? dict.discover.moviesTab : dict.discover.tvTab}
               </button>
             ))}
           </div>
@@ -128,7 +130,7 @@ export function DiscoverFilterBar({
               className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs font-medium text-[#A6A29A] transition-colors hover:border-[#E5A93C]/40 hover:text-[#E5A93C]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset All</span>
+              <span>{dict.common.resetAll}</span>
             </button>
           )}
         </div>
@@ -136,14 +138,14 @@ export function DiscoverFilterBar({
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           <label className="flex flex-col gap-1">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#A6A29A]">
-              Sort Order
+              {dict.discover.sortOrder}
             </span>
             <select
               value={sortBy}
               onChange={(e) => pushFilter({ sortBy: e.target.value })}
               className="h-11 rounded-lg border border-white/10 bg-[#181820] px-3 text-xs text-[#F5F2EB]"
             >
-              {SORT_OPTIONS.map((opt) => (
+              {sortOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
                 </option>
@@ -153,14 +155,14 @@ export function DiscoverFilterBar({
 
           <label className="flex flex-col gap-1">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#A6A29A]">
-              Era
+              {dict.discover.era}
             </span>
             <select
               value={decade}
               onChange={(e) => pushFilter({ decade: e.target.value })}
               className="h-11 rounded-lg border border-white/10 bg-[#181820] px-3 text-xs text-[#F5F2EB]"
             >
-              {DECADES.map((d) => (
+              {decades.map((d) => (
                 <option key={d.value} value={d.value}>
                   {d.label}
                 </option>
@@ -170,24 +172,24 @@ export function DiscoverFilterBar({
 
           <label className="flex flex-col gap-1">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#A6A29A]">
-              Min Rating
+              {dict.discover.minRating}
             </span>
             <select
               value={minRating}
               onChange={(e) => pushFilter({ minRating: e.target.value })}
               className="h-11 rounded-lg border border-white/10 bg-[#181820] px-3 text-xs text-[#F5F2EB]"
             >
-              <option value="">Any Score</option>
-              <option value="6">6.0+ Good</option>
-              <option value="7">7.0+ Great</option>
-              <option value="7.5">7.5+ Acclaimed</option>
-              <option value="8">8.0+ Masterpiece</option>
+              <option value="">{dict.discover.anyScore}</option>
+              <option value="6">{dict.discover.ratingOptions.r6}</option>
+              <option value="7">{dict.discover.ratingOptions.r7}</option>
+              <option value="7.5">{dict.discover.ratingOptions.r75}</option>
+              <option value="8">{dict.discover.ratingOptions.r8}</option>
             </select>
           </label>
 
           <label className="flex flex-col gap-1">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#A6A29A]">
-              Language
+              {dict.discover.language}
             </span>
             <select
               value={language}
@@ -196,7 +198,7 @@ export function DiscoverFilterBar({
             >
               {ORIGINAL_LANGUAGES.map((lang) => (
                 <option key={lang.code} value={lang.code}>
-                  {lang.label}
+                  {locale === 'id' ? lang.idLabel : lang.label}
                 </option>
               ))}
             </select>
@@ -204,14 +206,14 @@ export function DiscoverFilterBar({
 
           <label className="col-span-2 flex flex-col gap-1 sm:col-span-1">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#A6A29A]">
-              Platform ({region})
+              {dict.discover.platform} ({region})
             </span>
             <select
               value={provider}
               onChange={(e) => pushFilter({ provider: e.target.value })}
               className="h-11 rounded-lg border border-white/10 bg-[#181820] px-3 text-xs text-[#F5F2EB]"
             >
-              <option value="">All Platforms</option>
+              <option value="">{dict.discover.allPlatforms}</option>
               {STREAMING_PROVIDERS.map((p) => (
                 <option key={p.id} value={String(p.id)}>
                   {p.name}
@@ -226,7 +228,7 @@ export function DiscoverFilterBar({
       <div className="border-t border-white/[0.08] pt-4">
         <p className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A29A]">
           <SlidersHorizontal className="h-3 w-3 text-[#E5A93C]" aria-hidden="true" />
-          <span>Genres (Combine Multiple)</span>
+          <span>{dict.discover.genresLabel}</span>
         </p>
         <div className="flex flex-wrap gap-2">
           {genresList.map((genre) => {
@@ -243,7 +245,7 @@ export function DiscoverFilterBar({
                     : 'border border-white/10 bg-white/[0.03] text-[#A6A29A] hover:border-white/25 hover:text-[#F5F2EB]'
                 }`}
               >
-                {genre.name}
+                {locale === 'id' ? genre.idName : genre.name}
               </button>
             );
           })}

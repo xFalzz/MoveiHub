@@ -25,13 +25,13 @@ export function Footer() {
                 href="/compare"
                 className="inline-flex min-h-11 items-center rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
               >
-                Compare Titles
+                {dict.footer.compareCta}
               </Link>
               <Link
                 href="/ai"
                 className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
               >
-                Open MoveiBot
+                {dict.footer.aiCta}
               </Link>
             </div>
           </div>
@@ -43,32 +43,32 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm text-[#A6A29A]">
                 <li>
                   <Link href="/movies/trending" className="transition-colors hover:text-[#F5F2EB]">
-                    Trending Movies
+                    {dict.footer.links.trendingMovies}
                   </Link>
                 </li>
                 <li>
                   <Link href="/tv-shows/popular" className="transition-colors hover:text-[#F5F2EB]">
-                    Popular Series
+                    {dict.footer.links.popularSeries}
                   </Link>
                 </li>
                 <li>
                   <Link href="/discover" className="transition-colors hover:text-[#F5F2EB]">
-                    Discover Studio
+                    {dict.footer.links.discoverStudio}
                   </Link>
                 </li>
                 <li>
                   <Link href="/compare" className="transition-colors hover:text-[#F5F2EB]">
-                    Compare Studio
+                    {dict.footer.links.compareStudio}
                   </Link>
                 </li>
                 <li>
                   <Link href="/collections" className="transition-colors hover:text-[#F5F2EB]">
-                    Curated Collections
+                    {dict.footer.links.curatedCollections}
                   </Link>
                 </li>
                 <li>
                   <Link href="/watch" className="transition-colors hover:text-[#F5F2EB]">
-                    Legal Watch Hub
+                    {dict.footer.links.legalWatchHub}
                   </Link>
                 </li>
               </ul>
@@ -79,27 +79,27 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm text-[#A6A29A]">
                 <li>
                   <Link href="/ai" className="transition-colors hover:text-[#F5F2EB]">
-                    MoveiBot Concierge
+                    {dict.footer.links.moveibotConcierge}
                   </Link>
                 </li>
                 <li>
                   <Link href="/watchlist" className="transition-colors hover:text-[#F5F2EB]">
-                    Vault &amp; Taste DNA
+                    {dict.footer.links.vaultTasteDna}
                   </Link>
                 </li>
                 <li>
                   <Link href="/pro" className="transition-colors hover:text-[#F5F2EB]">
-                    MoveiHub Pro
+                    {dict.footer.links.moveihubPro}
                   </Link>
                 </li>
                 <li>
                   <Link href="/developers" className="transition-colors hover:text-[#F5F2EB]">
-                    Partners &amp; API
+                    {dict.footer.links.partnersApi}
                   </Link>
                 </li>
                 <li>
                   <Link href="/about" className="transition-colors hover:text-[#F5F2EB]">
-                    About MoveiHub
+                    {dict.footer.links.aboutMoveihub}
                   </Link>
                 </li>
               </ul>
@@ -110,12 +110,12 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm text-[#A6A29A]">
                 <li>
                   <Link href="/legal/privacy" className="transition-colors hover:text-[#F5F2EB]">
-                    Privacy Policy
+                    {dict.footer.links.privacy}
                   </Link>
                 </li>
                 <li>
                   <Link href="/legal/terms" className="transition-colors hover:text-[#F5F2EB]">
-                    Terms of Service
+                    {dict.footer.links.terms}
                   </Link>
                 </li>
               </ul>
@@ -124,7 +124,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/[0.08] pt-8 text-xs text-[#9A968E] sm:flex-row sm:items-center sm:justify-between">
-          <p className="tabular-nums">&copy; {currentYear} MoveiHub. Crafted for global cinema.</p>
+          <p className="tabular-nums">&copy; {currentYear} {dict.footer.copyright}</p>
           <p className="max-w-xl sm:text-right">{dict.footer.attribution}</p>
         </div>
       </div>

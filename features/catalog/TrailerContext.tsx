@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Film, Loader2, X } from 'lucide-react';
 import type { MediaType } from '@/lib/tmdb/types';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 
 interface TrailerVideoItem {
   id: string;
@@ -35,6 +36,7 @@ interface TrailerContextValue {
 const TrailerContext = createContext<TrailerContextValue | null>(null);
 
 export function TrailerProvider({ children }: { children: React.ReactNode }) {
+  const { dict } = usePreferences();
   const [request, setRequest] = useState<TrailerRequest | null>(null);
   const [videos, setVideos] = useState<TrailerVideoItem[]>([]);
   const [activeKey, setActiveKey] = useState<string | null>(null);
@@ -63,18 +65,18 @@ export function TrailerProvider({ children }: { children: React.ReactNode }) {
           setActiveKey(data.primaryKey ?? data.videos?.[0]?.key ?? null);
         }
         if (!nextReq.initialVideoKey && !data.primaryKey && (!data.videos || data.videos.length === 0)) {
-          setError('No official trailer is currently available for this title.');
+          setError(dict.detail.noTrailer);
         }
       })
       .catch(() => {
         if (!nextReq.initialVideoKey) {
-          setError('Unable to load trailer right now. Please try again.');
+          setError(dict.detail.trailerError);
         }
       })
       .finally(() => {
         setIsLoading(false);
       });
-  }, []);
+  }, [dict.detail.noTrailer, dict.detail.trailerError]);
 
   useEffect(() => {
     if (!request) return;
@@ -123,7 +125,7 @@ export function TrailerProvider({ children }: { children: React.ReactNode }) {
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <div className="min-w-0 pr-4">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5A93C]">
-                    Official Theater Preview
+                    {dict.detail.theaterLabel}
                   </p>
                   <h2 className="truncate text-lg font-semibold text-[#F5F2EB] sm:text-xl">
                     {request.title}
@@ -166,13 +168,13 @@ export function TrailerProvider({ children }: { children: React.ReactNode }) {
                 ) : isLoading ? (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-[#A6A29A]">
                     <Loader2 className="h-8 w-8 animate-spin text-[#E5A93C]" aria-hidden="true" />
-                    <p className="text-sm">Loading official reel...</p>
+                    <p className="text-sm">{dict.detail.loadingReel}</p>
                   </div>
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center">
-                    <Film className="h-10 w-10 text-[#726F69]" aria-hidden="true" />
+                    <Film className="h-10 w-10 text-[#9A968E]" aria-hidden="true" />
                     <p className="max-w-md text-sm text-[#A6A29A]">
-                      {error || 'No playable official trailer found for this title.'}
+                      {error || dict.detail.noTrailer}
                     </p>
                   </div>
                 )}

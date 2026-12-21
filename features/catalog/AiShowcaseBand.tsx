@@ -6,13 +6,6 @@ import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useMoveiBot } from '@/features/ai-agents/MoveiBotContext';
 import { ConciergeMark } from '@/components/brand/MoveiHubLogo';
 
-const STARTER_PROMPTS = [
-  'Curate 4 cerebral sci-fi films rated above 7.8',
-  'Film thriller atau horor Indonesia terbaik yang wajib ditonton',
-  'Where can I stream Dune: Part Two legally right now?',
-  'Pick a concise under-2-hour drama for a rainy evening',
-];
-
 export function AiShowcaseBand() {
   const { dict } = usePreferences();
   const { openBot } = useMoveiBot();
@@ -43,14 +36,14 @@ export function AiShowcaseBand() {
                 className="inline-flex min-h-12 items-center gap-2 rounded-md bg-[#E5A93C] px-6 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
               >
                 <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-                <span>Ask MoveiBot</span>
+                <span>{dict.home.askMoveiBot}</span>
               </button>
               <Link
                 href="/compare"
                 className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-5 text-sm font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
               >
                 <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-                <span>Compare Two Titles</span>
+                <span>{dict.home.compareTwoTitles}</span>
               </Link>
               <Link
                 href="/ai"
@@ -63,9 +56,9 @@ export function AiShowcaseBand() {
 
           <div className="space-y-2.5 lg:col-span-6">
             <p className="text-xs font-semibold text-[#A6A29A]">
-              Try a live cinema prompt
+              {dict.home.tryPromptLabel}
             </p>
-            {STARTER_PROMPTS.map((prompt) => (
+            {dict.home.starterPrompts.map((prompt) => (
               <button
                 key={prompt}
                 type="button"

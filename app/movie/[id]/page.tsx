@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, Star } from 'lucide-react';
 import { getMovieDetails, pickBestTrailerKey } from '@/lib/tmdb/client';
+import { getGenreLabel } from '@/lib/tmdb/constants';
 import {
   formatCurrency,
   formatDate,
@@ -14,7 +15,7 @@ import {
   getYear,
 } from '@/lib/tmdb/images';
 import { getRequestPreferences } from '@/lib/i18n/server';
-import { getDictionary } from '@/lib/i18n/dictionaries';
+import { getDictionary, translateMediaStatus } from '@/lib/i18n/dictionaries';
 import { DetailActionBar } from '@/features/catalog/DetailActionBar';
 import { WatchProvidersPanel } from '@/features/catalog/WatchProvidersPanel';
 import { VideoGallery } from '@/features/catalog/VideoGallery';
@@ -51,11 +52,8 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
 }
 
 export default async function MovieDetailPage({ params }: MoviePageProps) {
-  const { id } = await params;
-  const [movie, { locale }] = await Promise.all([
-    getMovieDetails(id),
-    getRequestPreferences(),
-  ]);
+  const [{ id }, { locale }] = await Promise.all([params, getRequestPreferences()]);
+  const movie = await getMovieDetails(id, locale);
 
   if (!movie) notFound();
 
@@ -127,10 +125,10 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-24 sm:px-6 lg:px-10">
           <Link
             href="/movies"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-black/50 px-4 text-xs font-semibold text-[#F5F2EB] backdrop-blur-sm transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-[#070709]/85 px-4 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to Movies</span>
+            <span>{dict.detail.backMovies}</span>
           </Link>
         </div>
       </div>
@@ -155,7 +153,9 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
             <dl className="mt-6 space-y-3 rounded-2xl bg-[#101015] p-5 text-sm hairline">
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
                 <dt className="text-[#A6A29A]">{dict.detail.status}</dt>
-                <dd className="font-medium text-[#F5F2EB]">{movie.status}</dd>
+                <dd className="font-medium text-[#F5F2EB]">
+                  {translateMediaStatus(movie.status, locale)}
+                </dd>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
                 <dt className="text-[#A6A29A]">{dict.detail.released}</dt>
@@ -166,7 +166,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
                 <dt className="text-[#A6A29A]">{dict.detail.runtime}</dt>
                 <dd className="font-mono text-xs tabular-nums text-[#F5F2EB]">
-                  {formatRuntime(movie.runtime) || '—'}
+                  {formatRuntime(movie.runtime) || '-'}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
@@ -230,7 +230,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
                       href={`/discover?type=movie&genres=${genre.id}`}
                       className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
                     >
-                      {genre.name}
+                      {getGenreLabel(genre.id, locale) || genre.name}
                     </Link>
                   ))}
                 </div>
@@ -256,7 +256,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
                 {dict.detail.overview}
               </h2>
               <p className="max-w-[72ch] text-base leading-relaxed text-[#D4D0C8]">
-                {movie.overview || 'No synopsis is currently available for this film.'}
+                {movie.overview || dict.detail.noOverviewMovie}
               </p>
 
               {(directors.length > 0 || writers.length > 0) && (
@@ -282,7 +282,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
                   {writers.length > 0 && (
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A29A]">
-                        Writing
+                        {dict.detail.writing}
                       </p>
                       <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
                         {writers.map((w) => (
@@ -308,10 +308,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
             {cast.length > 0 && (
               <section aria-label="Top billed cast" className="space-y-5">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-                    Ensemble
-                  </p>
-                  <h2 className="mt-1 text-2xl font-bold text-[#F5F2EB]">{dict.detail.cast}</h2>
+                  <h2 className="text-2xl font-bold text-[#F5F2EB]">{dict.detail.cast}</h2>
                 </div>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
                   {cast.map((person) => (
@@ -334,7 +331,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
                           {person.name}
                         </p>
                         <p className="mt-0.5 line-clamp-1 text-[11px] text-[#A6A29A]">
-                          {person.character || 'Cast'}
+                          {person.character || dict.common.person}
                         </p>
                       </div>
                     </Link>
@@ -358,7 +355,6 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
       {related.length > 0 && (
         <div className="mt-20">
           <MediaRail
-            eyebrow="Continue Exploring"
             title={dict.detail.similar}
             items={related.slice(0, 14)}
             forcedType="movie"

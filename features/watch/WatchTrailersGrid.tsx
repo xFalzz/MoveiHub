@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, Play, Star } from 'lucide-react';
 import { formatDate, getBackdropUrl } from '@/lib/tmdb/images';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useTrailer } from '@/features/catalog/TrailerContext';
 
 interface TrailerShowcaseEntry {
@@ -18,12 +19,13 @@ interface TrailerShowcaseEntry {
 }
 
 export function WatchTrailersGrid({ items }: { items: TrailerShowcaseEntry[] }) {
+  const { locale, dict } = usePreferences();
   const { openTrailer } = useTrailer();
 
   if (items.length === 0) {
     return (
       <div className="rounded-2xl bg-[#101015] p-10 text-center text-sm text-[#A6A29A] hairline">
-        No official trailers are currently queued. Check back shortly.
+        {dict.watch.noTrailers}
       </div>
     );
   }
@@ -60,7 +62,7 @@ export function WatchTrailersGrid({ items }: { items: TrailerShowcaseEntry[] }) 
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#101015] via-black/30 to-transparent" />
 
-            <span className="absolute left-4 top-4 rounded-md bg-black/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5A93C] backdrop-blur-sm hairline">
+            <span className="absolute left-4 top-4 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5A93C] hairline">
               {item.trailerType}
             </span>
 
@@ -84,7 +86,7 @@ export function WatchTrailersGrid({ items }: { items: TrailerShowcaseEntry[] }) 
                 {item.releaseDate && (
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3 w-3 text-[#E5A93C]" aria-hidden="true" />
-                    {formatDate(item.releaseDate)}
+                    {formatDate(item.releaseDate, locale)}
                   </span>
                 )}
                 {item.rating > 0 && (
@@ -98,9 +100,9 @@ export function WatchTrailersGrid({ items }: { items: TrailerShowcaseEntry[] }) 
 
             <Link
               href={`/movie/${item.id}`}
-              className="shrink-0 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-white/10 px-3 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5A93C]/50 hover:text-[#E5A93C]"
             >
-              Where to Watch
+              {dict.watch.whereToWatchBtn}
             </Link>
           </div>
         </article>

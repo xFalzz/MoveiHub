@@ -45,7 +45,7 @@ export default async function HomePage() {
     upcomingMovies,
     collectionData,
   ] = await Promise.all([
-    getHeroSpotlights(),
+    getHeroSpotlights(locale),
     getTrendingMovies(1, 'week'),
     getPopularMovies(1),
     getTrendingTv(1, 'week'),
@@ -64,7 +64,6 @@ export default async function HomePage() {
         {/* 2. Monumental Top 10 Trending Cinema Rail */}
         <Suspense fallback={<RailSkeleton />}>
           <MediaRail
-            eyebrow="Weekly Global Chart"
             title={dict.home.topTenTitle}
             subtitle={dict.home.topTenSubtitle}
             items={trendingMovies.results.slice(0, 10)}
@@ -82,11 +81,11 @@ export default async function HomePage() {
         <EditorialSpotlightCard
           collection={featuredCollection}
           items={collectionData.results}
+          locale={locale}
         />
 
-        {/* 5. Acclaimed Television Rail (TV Series Now Featured on Home!) */}
+        {/* 5. Acclaimed Television Rail */}
         <MediaRail
-          eyebrow="Global Television"
           title={dict.home.trendingTvTitle}
           subtitle={dict.home.trendingTvSubtitle}
           items={trendingTv.results.slice(0, 14)}
@@ -97,8 +96,7 @@ export default async function HomePage() {
 
         {/* 6. Popular Cinema Rail */}
         <MediaRail
-          eyebrow="Box Office & Streaming Momentum"
-          title="Popular Motion Pictures"
+          title={dict.home.popularMoviesTitle}
           items={popularMovies.results.slice(0, 14)}
           forcedType="movie"
           viewAllHref="/movies/popular"
@@ -111,9 +109,8 @@ export default async function HomePage() {
         {/* 8. Landscape Premiere Calendar (Upcoming Releases) */}
         <UpcomingCalendarRail items={upcomingMovies.results} />
 
-        {/* 9. Cinema Canon — All-Time Top Rated */}
+        {/* 9. Cinema Canon */}
         <MediaRail
-          eyebrow="Essential Archive"
           title={dict.home.topRatedTitle}
           subtitle={dict.home.topRatedSubtitle}
           items={topRatedMovies.results.slice(0, 14)}

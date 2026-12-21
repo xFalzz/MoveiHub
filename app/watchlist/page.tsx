@@ -14,6 +14,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { getPosterUrl } from '@/lib/tmdb/images';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 import {
   useWatchlist,
   type WatchlistEntry,
@@ -25,6 +26,7 @@ import { TasteDnaPanel } from '@/features/watchlist/TasteDnaPanel';
 type FilterTab = 'all' | WatchStatus | 'favorites';
 
 export default function WatchlistPage() {
+  const { locale, dict } = usePreferences();
   const {
     items,
     recentlyViewed,
@@ -63,7 +65,7 @@ export default function WatchlistPage() {
     link.download = `moveihub-watchlist-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
-    pushToast('Exported Watchlist JSON');
+    pushToast(locale === 'id' ? 'Vault JSON diekspor' : 'Exported Vault JSON');
   };
 
   const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -75,32 +77,32 @@ export default function WatchlistPage() {
       if (!Array.isArray(parsed)) throw new Error('Invalid format');
       importEntries(parsed as WatchlistEntry[]);
     } catch {
-      pushToast('Invalid Watchlist JSON file');
+      pushToast(locale === 'id' ? 'File JSON Vault tidak valid' : 'Invalid Vault JSON file');
     } finally {
       e.target.value = '';
     }
   };
 
   const tabs: Array<{ key: FilterTab; label: string; count: number }> = [
-    { key: 'all', label: 'All Saved', count: items.length },
+    { key: 'all', label: dict.watchlist.tabs.all, count: items.length },
     {
       key: 'want_to_watch',
-      label: 'Want to Watch',
+      label: dict.watchlist.tabs.want_to_watch,
       count: items.filter((i) => i.status === 'want_to_watch').length,
     },
     {
       key: 'watching',
-      label: 'Watching',
+      label: dict.watchlist.tabs.watching,
       count: items.filter((i) => i.status === 'watching').length,
     },
     {
       key: 'watched',
-      label: 'Watched',
+      label: dict.watchlist.tabs.watched,
       count: items.filter((i) => i.status === 'watched').length,
     },
     {
       key: 'favorites',
-      label: 'Favorites',
+      label: dict.watchlist.tabs.favorites,
       count: items.filter((i) => i.isFavorite).length,
     },
   ];
@@ -112,10 +114,10 @@ export default function WatchlistPage() {
         <div className="flex flex-col gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-              Personal Vault &amp; Taste DNA
+              {dict.watchlist.title}
             </h1>
             <p className="mt-2 max-w-xl text-sm text-[#A6A29A]">
-              Track what you plan to watch, analyze your viewing profile, and export your library cleanly at any time.
+              {dict.watchlist.subtitle}
             </p>
           </div>
 
@@ -127,7 +129,7 @@ export default function WatchlistPage() {
                 className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
               >
                 <Shuffle className="h-4 w-4" aria-hidden="true" />
-                <span>Pick For Tonight</span>
+                <span>{dict.watchlist.pickTonight}</span>
               </button>
             )}
             <button
@@ -137,7 +139,7 @@ export default function WatchlistPage() {
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.03] px-3.5 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-white/30 disabled:opacity-40"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Export JSON</span>
+              <span>{dict.watchlist.exportJson}</span>
             </button>
             <button
               type="button"
@@ -145,7 +147,7 @@ export default function WatchlistPage() {
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.03] px-3.5 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-white/30"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Import</span>
+              <span>{dict.watchlist.importJson}</span>
             </button>
             <input
               ref={fileInputRef}
@@ -175,7 +177,7 @@ export default function WatchlistPage() {
                 />
               </div>
               <div>
-                <p className="text-xs font-semibold text-[#E5A93C]">Tonight&apos;s Selection</p>
+                <p className="text-xs font-semibold text-[#E5A93C]">{dict.watchlist.tonightSelection}</p>
                 <Link
                   href={`/${pickedRandom.mediaType}/${pickedRandom.id}`}
                   className="mt-0.5 block text-xl font-bold text-[#F5F2EB] hover:text-[#E5A93C]"
@@ -200,13 +202,13 @@ export default function WatchlistPage() {
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B]"
               >
                 <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                <span>Trailer</span>
+                <span>{dict.compare.trailer}</span>
               </button>
               <Link
                 href={`/${pickedRandom.mediaType}/${pickedRandom.id}`}
                 className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-4 text-xs font-semibold text-[#F5F2EB]"
               >
-                Open Page
+                {dict.common.openPage}
               </Link>
             </div>
           </div>
@@ -272,9 +274,11 @@ export default function WatchlistPage() {
                       {item.title}
                     </Link>
                     <p className="mt-0.5 flex items-center gap-2 font-mono text-[11px] tabular-nums text-[#A6A29A]">
-                      <span>{item.releaseYear || 'TBA'}</span>
+                      <span>{item.releaseYear || dict.common.tba}</span>
                       <span>·</span>
-                      <span className="uppercase">{item.mediaType}</span>
+                      <span className="uppercase">
+                        {item.mediaType === 'tv' ? dict.common.series : dict.common.film}
+                      </span>
                       {item.rating > 0 && (
                         <span className="inline-flex items-center gap-0.5 text-[#F5F2EB]">
                           <Star className="h-3 w-3 fill-[#E5A93C] text-[#E5A93C]" aria-hidden="true" />
@@ -296,9 +300,9 @@ export default function WatchlistPage() {
                       }
                       className="h-11 flex-1 rounded-md border border-white/10 bg-[#181820] px-2.5 text-xs text-[#F5F2EB]"
                     >
-                      <option value="want_to_watch">Want to Watch</option>
-                      <option value="watching">Watching</option>
-                      <option value="watched">Watched</option>
+                      <option value="want_to_watch">{dict.watchlist.statusOptions.want_to_watch}</option>
+                      <option value="watching">{dict.watchlist.statusOptions.watching}</option>
+                      <option value="watched">{dict.watchlist.statusOptions.watched}</option>
                     </select>
 
                     <button
@@ -333,22 +337,22 @@ export default function WatchlistPage() {
         ) : (
           <div className="rounded-2xl bg-[#101015] p-12 text-center hairline">
             <Bookmark className="mx-auto h-10 w-10 text-[#E5A93C]/70" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-bold text-[#F5F2EB]">Your vault is empty here</h2>
+            <h2 className="mt-4 text-xl font-bold text-[#F5F2EB]">{dict.watchlist.emptyTitle}</h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#A6A29A]">
-              Bookmark any film or series across MoveiHub to build your personal Taste DNA and watch queue.
+              {dict.watchlist.emptyBody}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/discover"
                 className="inline-flex min-h-11 items-center rounded-md bg-[#E5A93C] px-5 text-xs font-bold text-[#09090B]"
               >
-                Open Discover Studio
+                {dict.watchlist.openDiscover}
               </Link>
               <Link
                 href="/compare"
                 className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-5 text-xs font-semibold text-[#F5F2EB]"
               >
-                Compare Two Titles
+                {dict.watchlist.compareTwo}
               </Link>
             </div>
           </div>
@@ -357,7 +361,7 @@ export default function WatchlistPage() {
         {/* Recently Viewed */}
         {recentlyViewed.length > 0 && (
           <section className="pt-4">
-            <h2 className="mb-4 text-xl font-bold text-[#F5F2EB]">Recently Viewed</h2>
+            <h2 className="mb-4 text-xl font-bold text-[#F5F2EB]">{dict.watchlist.recentlyViewed}</h2>
             <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
               {recentlyViewed.map((entry) => (
                 <Link

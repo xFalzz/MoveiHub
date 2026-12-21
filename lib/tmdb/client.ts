@@ -1,7 +1,8 @@
 import 'server-only';
 import { cache } from 'react';
 import { getServerEnv } from '@/lib/env';
-import { GENRE_MAP } from '@/lib/tmdb/constants';
+import type { Locale } from '@/lib/i18n/dictionaries';
+import { getGenreLabel } from '@/lib/tmdb/constants';
 import { getYear } from '@/lib/tmdb/images';
 import type {
   DiscoverParams,
@@ -129,13 +130,35 @@ export const getUpcomingMovies = cache(async (page = 1, region?: string) => {
   return data ?? EMPTY_PAGE<MediaItem>();
 });
 
-export const getMovieDetails = cache(async (movieId: string | number) => {
-  return tmdbFetch<MovieDetail>(`/movie/${movieId}`, {
+export const getMovieDetails = cache(async (movieId: string | number, locale: Locale = 'en') => {
+  const tmdbLang = locale === 'id' ? 'id-ID' : 'en-US';
+  const data = await tmdbFetch<MovieDetail>(`/movie/${movieId}`, {
     params: {
+      language: tmdbLang,
       append_to_response: 'videos,credits,similar,recommendations,watch/providers,reviews',
     },
     revalidate: 3600,
   });
+
+  if (data && locale === 'id' && (!data.overview || !data.videos?.results?.length)) {
+    const fallback = await tmdbFetch<MovieDetail>(`/movie/${movieId}`, {
+      params: { language: 'en-US', append_to_response: 'videos' },
+      revalidate: 3600,
+    });
+    if (fallback) {
+      return {
+        ...data,
+        overview: data.overview || fallback.overview,
+        tagline: data.tagline || fallback.tagline,
+        videos:
+          data.videos?.results && data.videos.results.length > 0
+            ? data.videos
+            : fallback.videos,
+      };
+    }
+  }
+
+  return data;
 });
 
 export const getMovieVideos = cache(async (movieId: string | number) => {
@@ -187,13 +210,35 @@ export const getAiringTodayTv = cache(async (page = 1) => {
   return data ?? EMPTY_PAGE<MediaItem>();
 });
 
-export const getTvDetails = cache(async (tvId: string | number) => {
-  return tmdbFetch<TvDetail>(`/tv/${tvId}`, {
+export const getTvDetails = cache(async (tvId: string | number, locale: Locale = 'en') => {
+  const tmdbLang = locale === 'id' ? 'id-ID' : 'en-US';
+  const data = await tmdbFetch<TvDetail>(`/tv/${tvId}`, {
     params: {
+      language: tmdbLang,
       append_to_response: 'videos,credits,similar,recommendations,watch/providers,reviews',
     },
     revalidate: 3600,
   });
+
+  if (data && locale === 'id' && (!data.overview || !data.videos?.results?.length)) {
+    const fallback = await tmdbFetch<TvDetail>(`/tv/${tvId}`, {
+      params: { language: 'en-US', append_to_response: 'videos' },
+      revalidate: 3600,
+    });
+    if (fallback) {
+      return {
+        ...data,
+        overview: data.overview || fallback.overview,
+        tagline: data.tagline || fallback.tagline,
+        videos:
+          data.videos?.results && data.videos.results.length > 0
+            ? data.videos
+            : fallback.videos,
+      };
+    }
+  }
+
+  return data;
 });
 
 export const getTvVideos = cache(async (tvId: string | number) => {
@@ -311,26 +356,37 @@ export const discoverCatalog = cache(async (params: DiscoverParams) => {
 // Composite Editorial Builders (Parallel, Waterfall-Free)
 // ============================================================================
 
-export const getHeroSpotlights = cache(async (): Promise<HeroSpotlightItem[]> => {
-  const trending = await getTrendingMovies(1, 'week');
-  const candidates = trending.results.filter((m) => m.backdrop_path).slice(0, 5);
+export const getHeroSpotlights = cache(async (locale: Locale = 'en'): Promise<HeroSpotlightItem[]> => {
+  const tmdbLang = locale === 'id' ? 'id-ID' : 'en-US';
+  const [trendingLoc, trendingEn] = await Promise.all([
+    tmdbFetch<PaginatedResponse<MediaItem>>('/trending/movie/week', {
+      params: { page: 1, language: tmdbLang },
+      revalidate: 1800,
+    }),
+    locale === 'id' ? getTrendingMovies(1, 'week') : Promise.resolve(null),
+  ]);
 
-  const trailers = await Promise.all(
-    candidates.map((movie) => getMovieVideos(movie.id))
-  );
+  const list = trendingLoc?.results?.length ? trendingLoc.results : trendingEn?.results ?? [];
+  const enOverviewMap = new Map<number, string>();
+  if (trendingEn?.results) {
+    for (const item of trendingEn.results) enOverviewMap.set(item.id, item.overview);
+  }
+
+  const candidates = list.filter((m) => m.backdrop_path).slice(0, 5);
+  const trailers = await Promise.all(candidates.map((movie) => getMovieVideos(movie.id)));
 
   return candidates.map((movie, idx) => ({
     id: movie.id,
     mediaType: 'movie',
     title: movie.title || movie.name || 'Untitled',
-    overview: movie.overview,
+    overview: movie.overview || enOverviewMap.get(movie.id) || '',
     backdropPath: movie.backdrop_path,
     posterPath: movie.poster_path,
     releaseYear: getYear(movie.release_date),
     rating: movie.vote_average,
     genres: (movie.genre_ids ?? [])
       .slice(0, 3)
-      .map((gid) => GENRE_MAP[gid])
+      .map((gid) => getGenreLabel(gid, locale))
       .filter(Boolean),
     trailerKey: pickBestTrailerKey(trailers[idx]),
   }));

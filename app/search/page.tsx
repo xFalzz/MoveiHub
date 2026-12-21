@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { Search, User } from 'lucide-react';
 import { searchByType, searchMulti } from '@/lib/tmdb/client';
 import { getProfileUrl } from '@/lib/tmdb/images';
+import { getRequestPreferences } from '@/lib/i18n/server';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 import { MediaCard } from '@/features/catalog/MediaCard';
 import { PaginationBar } from '@/components/ui/PaginationBar';
 
@@ -19,7 +21,8 @@ interface SearchPageProps {
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const sp = await searchParams;
+  const [sp, { locale }] = await Promise.all([searchParams, getRequestPreferences()]);
+  const dict = getDictionary(locale);
   const query = (sp.q ?? '').trim();
   const scope: SearchScope =
     sp.type === 'movie' || sp.type === 'tv' || sp.type === 'person' ? sp.type : 'all';
@@ -32,25 +35,23 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     : null;
 
   const tabs: Array<{ key: SearchScope; label: string }> = [
-    { key: 'all', label: 'All Results' },
-    { key: 'movie', label: 'Movies' },
-    { key: 'tv', label: 'TV Series' },
-    { key: 'person', label: 'People & Cast' },
+    { key: 'all', label: dict.searchPage.tabs.all },
+    { key: 'movie', label: dict.searchPage.tabs.movie },
+    { key: 'tv', label: dict.searchPage.tabs.tv },
+    { key: 'person', label: dict.searchPage.tabs.person },
   ];
 
   return (
     <div className="min-h-screen bg-[#070709] pt-28 pb-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-          Global Archive Search
-        </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
           {query ? (
             <>
-              Results for <span className="font-serif italic font-normal text-[#E5A93C]">&ldquo;{query}&rdquo;</span>
+              {dict.searchPage.resultsFor}{' '}
+              <span className="font-serif italic font-normal text-[#E5A93C]">&ldquo;{query}&rdquo;</span>
             </>
           ) : (
-            'Search MoveiHub'
+            dict.searchPage.titleEmpty
           )}
         </h1>
 
@@ -58,7 +59,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         <form action="/search" method="GET" className="mt-6 max-w-2xl">
           <input type="hidden" name="type" value={scope} />
           <label htmlFor="archive-search-input" className="sr-only">
-            Search films, series, actors, or directors
+            {dict.searchPage.placeholder}
           </label>
           <div className="flex gap-2">
             <div className="relative flex-1">
@@ -71,7 +72,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 type="search"
                 name="q"
                 defaultValue={query}
-                placeholder="Search movies, series, actors, directors..."
+                placeholder={dict.searchPage.placeholder}
                 className="h-12 w-full rounded-md border border-white/15 bg-[#101015] pl-11 pr-4 text-sm text-[#F5F2EB] placeholder-[#9A968E] focus:border-[#E5A93C] focus:outline-none"
               />
             </div>
@@ -79,7 +80,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               type="submit"
               className="h-12 rounded-xl bg-[#E5A93C] px-6 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
             >
-              Search
+              {dict.searchPage.button}
             </button>
           </div>
         </form>
@@ -111,17 +112,17 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         {!query ? (
           <div className="mt-12 rounded-2xl bg-[#101015] p-10 text-center hairline">
             <p className="text-sm text-[#A6A29A]">
-              Enter a title, director, actor, or franchise above, or press{' '}
+              {dict.searchPage.emptyHintPrefix}{' '}
               <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#F5F2EB]">
                 Ctrl+K
               </kbd>{' '}
-              anywhere on MoveiHub for instant search.
+              {dict.searchPage.emptyHintSuffix}
             </p>
           </div>
         ) : data && data.results.length > 0 ? (
           <>
             <p className="mt-6 font-mono text-xs tabular-nums text-[#A6A29A]">
-              {data.total_results.toLocaleString()} matches found
+              {data.total_results.toLocaleString()} {dict.searchPage.matchesFound}
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
@@ -144,9 +145,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                           sizes="(max-width: 640px) 45vw, 220px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded bg-black/80 px-2 py-0.5 font-mono text-[10px] uppercase text-[#E5A93C]">
+                        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded bg-[#070709]/90 px-2 py-0.5 font-mono text-[10px] uppercase text-[#E5A93C]">
                           <User className="h-3 w-3" aria-hidden="true" />
-                          Person
+                          {dict.common.person}
                         </span>
                       </div>
                       <div className="p-3">
@@ -182,23 +183,23 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         ) : (
           <div className="mt-12 rounded-2xl bg-[#101015] p-12 text-center hairline">
             <h2 className="text-xl font-bold text-[#F5F2EB]">
-              No matches found for &ldquo;{query}&rdquo;
+              {dict.searchPage.noResultsTitle} &ldquo;{query}&rdquo;
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#A6A29A]">
-              Check the spelling, try the original title, or ask MoveiBot AI to identify a film by plot description.
+              {dict.searchPage.noResultsBody}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/discover"
                 className="inline-flex min-h-11 items-center rounded-lg bg-[#E5A93C] px-5 text-xs font-bold text-[#09090B]"
               >
-                Browse Discover Studio
+                {dict.searchPage.browseDiscover}
               </Link>
               <Link
                 href="/ai"
                 className="inline-flex min-h-11 items-center rounded-lg border border-white/15 px-5 text-xs font-semibold text-[#F5F2EB]"
               >
-                Ask MoveiBot AI
+                {dict.searchPage.askAi}
               </Link>
             </div>
           </div>

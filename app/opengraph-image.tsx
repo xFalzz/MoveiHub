@@ -15,42 +15,25 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 84px',
-          background: 'linear-gradient(135deg, #070709 0%, #101018 58%, #161412 100%)',
+          background: 'linear-gradient(135deg, #070709 0%, #0F0F15 60%, #151310 100%)',
           color: '#F5F2EB',
           fontFamily: 'sans-serif',
         }}
       >
-        {/* Top Brand Row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 12,
-              background: '#101015',
-              border: '2px solid #E5A93C',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 30,
-              fontWeight: 800,
-              color: '#E5A93C',
-            }}
-          >
-            M
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.03em' }}>
-              MoveiHub
-            </span>
-            <span style={{ fontSize: 15, color: '#A6A29A', letterSpacing: '0.16em' }}>
-              GLOBAL CINEMA INTELLIGENCE
-            </span>
+        {/* Top Bespoke Monogram & Wordmark */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <svg width="52" height="52" viewBox="0 0 36 36" fill="none">
+            <path d="M4 30V6H10.2L18 17.3L25.8 6H32V30H26.6V14L18 26.5L9.4 14V30H4Z" fill="#F5F2EB" />
+            <path d="M12.9 6H23.1L18 13.4L12.9 6Z" fill="#E5A93C" />
+          </svg>
+          <div style={{ display: 'flex', fontSize: 36, fontWeight: 800, letterSpacing: '-0.04em' }}>
+            <span style={{ color: '#F5F2EB' }}>Movei</span>
+            <span style={{ color: '#E5A93C', fontWeight: 600 }}>Hub</span>
           </div>
         </div>
 
-        {/* Center Statement */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '940px' }}>
+        {/* Center Editorial Headline */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', maxWidth: '940px' }}>
           <div
             style={{
               fontSize: 64,
@@ -59,14 +42,14 @@ export default function OpenGraphImage() {
               letterSpacing: '-0.035em',
             }}
           >
-            Discover, compare, and curate world cinema with clarity.
+            Cinema intelligence, comparison, and legal watch discovery.
           </div>
-          <div style={{ fontSize: 24, color: '#A6A29A', lineHeight: 1.4 }}>
-            Official trailers, regional legal streaming lookup, head-to-head title comparison, Taste DNA analytics, and MoveiBot Concierge.
+          <div style={{ fontSize: 24, color: '#A6A29A', lineHeight: 1.45 }}>
+            Official trailers, regional streaming lookup, head-to-head title comparison, personal Taste DNA, and MoveiBot curation.
           </div>
         </div>
 
-        {/* Bottom Metadata Bar */}
+        {/* Minimal Footer Line */}
         <div
           style={{
             display: 'flex',

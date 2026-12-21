@@ -1,5 +1,11 @@
 import React from 'react';
 
+/**
+ * MoveiHub Architectural Monogram
+ * Pure 2-path geometric mark: a monolithic ivory "M" framing a razor-sharp
+ * Projector Gold keystone prism suspended with exact parallel clearance.
+ * Zero outer box, zero overlapping paths, crisp from 16px favicon to hero display.
+ */
 export function MoveiHubMark({
   className = 'h-8 w-8',
 }: {
@@ -7,45 +13,26 @@ export function MoveiHubMark({
 }) {
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      {/* Precision Obsidian Cinema Frame */}
-      <rect
-        x="1.5"
-        y="1.5"
-        width="37"
-        height="37"
-        rx="8"
-        fill="#101015"
-        stroke="#E5A93C"
-        strokeOpacity="0.45"
-        strokeWidth="1.5"
-      />
-      {/* Left & Right 35mm Sprocket Notches */}
-      <rect x="4.5" y="10" width="2" height="3.5" rx="0.75" fill="#E5A93C" fillOpacity="0.55" />
-      <rect x="4.5" y="18.25" width="2" height="3.5" rx="0.75" fill="#E5A93C" fillOpacity="0.55" />
-      <rect x="4.5" y="26.5" width="2" height="3.5" rx="0.75" fill="#E5A93C" fillOpacity="0.55" />
-      <rect x="33.5" y="10" width="2" height="3.5" rx="0.75" fill="#E5A93C" fillOpacity="0.55" />
-      <rect x="33.5" y="18.25" width="2" height="3.5" rx="0.75" fill="#E5A93C" fillOpacity="0.55" />
-      <rect x="33.5" y="26.5" width="2" height="3.5" rx="0.75" fill="#E5A93C" fillOpacity="0.55" />
-
-      {/* Architectural Monogram "M" + Projector Aperture Keystone */}
+      {/* Continuous Architectural Monolith M */}
       <path
-        d="M11 29V11.5L20 20.5L29 11.5V29"
-        stroke="#F5F2EB"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M4 30V6H10.2L18 17.3L25.8 6H32V30H26.6V14L18 26.5L9.4 14V30H4Z"
+        fill="#F5F2EB"
       />
-      <polygon points="20,10 23.2,13.6 20,17.2 16.8,13.6" fill="#E5A93C" />
+      {/* Suspended Projector-Gold Keystone Prism (2.2u parallel inset clearance) */}
+      <path d="M12.9 6H23.1L18 13.4L12.9 6Z" fill="#E5A93C" />
     </svg>
   );
 }
 
+/**
+ * Minimalist Cinema Iris / Concierge Mark (2 clean geometric paths)
+ */
 export function ConciergeMark({
   className = 'h-4 w-4',
 }: {
@@ -59,32 +46,37 @@ export function ConciergeMark({
       className={className}
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="9.25" stroke="currentColor" strokeWidth="1.75" />
       <path
-        d="M12 6.2L14.1 9.9L17.8 12L14.1 14.1L12 17.8L9.9 14.1L6.2 12L9.9 9.9L12 6.2Z"
-        fill="currentColor"
+        d="M12 3L21 12L12 21L3 12L12 3Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
       />
+      <path d="M10.2 8.8L15.4 12L10.2 15.2V8.8Z" fill="currentColor" />
     </svg>
   );
 }
 
+/**
+ * Unified Architectural Wordmark — Clean, balanced, timeless.
+ */
 export function MoveiHubWordmark({
-  showSubtitle = false,
+  compact = false,
 }: {
-  showSubtitle?: boolean;
+  compact?: boolean;
 }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <MoveiHubMark className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
-      <span className="flex flex-col">
-        <span className="text-[19px] font-bold leading-none tracking-[-0.03em] text-[#F5F2EB]">
-          Movei<span className="font-serif italic font-normal text-[#E5A93C]">Hub</span>
-        </span>
-        {showSubtitle && (
-          <span className="mt-0.5 hidden text-[10px] tracking-[0.14em] text-[#9A968E] sm:block">
-            Cinema Intelligence
-          </span>
-        )}
+      <MoveiHubMark
+        className={`${compact ? 'h-7 w-7' : 'h-8 w-8'} shrink-0 transition-transform duration-200 group-hover:scale-[1.04]`}
+      />
+      <span
+        className={`${
+          compact ? 'text-[17px]' : 'text-[19px]'
+        } inline-flex items-baseline font-extrabold leading-none tracking-[-0.04em] text-[#F5F2EB]`}
+      >
+        <span>Movei</span>
+        <span className="font-semibold text-[#E5A93C]">Hub</span>
       </span>
     </span>
   );

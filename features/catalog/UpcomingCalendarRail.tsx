@@ -22,9 +22,6 @@ export function UpcomingCalendarRail({ items }: { items: MediaItem[] }) {
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-            Premiere Calendar
-          </p>
           <h2 className="text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-3xl">
             {dict.home.upcomingTitle}
           </h2>
@@ -61,7 +58,7 @@ export function UpcomingCalendarRail({ items }: { items: MediaItem[] }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#101015] via-black/25 to-transparent" />
                 </Link>
 
-                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/80 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-[#E5A93C] backdrop-blur-sm hairline">
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-[#070709]/90 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-[#E5A93C] hairline">
                   <Calendar className="h-3 w-3" aria-hidden="true" />
                   {formatDate(movie.release_date, locale)}
                 </span>
@@ -84,7 +81,7 @@ export function UpcomingCalendarRail({ items }: { items: MediaItem[] }) {
                   {title}
                 </Link>
                 <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#A6A29A]">
-                  {movie.overview || 'Release synopsis coming soon.'}
+                  {movie.overview || dict.home.synopsisComingSoon}
                 </p>
               </div>
             </article>

@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import type { MediaType } from '@/lib/tmdb/types';
+import { usePreferences } from '@/components/providers/PreferencesProvider';
 
 export type WatchStatus = 'want_to_watch' | 'watching' | 'watched';
 
@@ -73,6 +74,7 @@ function makeKey(id: number, mediaType: MediaType) {
 }
 
 export function WatchlistProvider({ children }: { children: React.ReactNode }) {
+  const { locale } = usePreferences();
   const [items, setItems] = useState<WatchlistEntry[]>([]);
   const [recentlyViewed, setRecentlyViewed] = useState<RecentlyViewedEntry[]>([]);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -151,20 +153,26 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
         if (!existing) return prev;
         const next = prev.filter((i) => !(i.id === id && i.mediaType === mediaType));
         persist(next, recentlyViewed);
-        pushToast(`Removed "${existing.title}" from Watchlist`, 'Undo', () => {
-          setItems((curr) => {
-            if (curr.some((x) => x.id === existing.id && x.mediaType === existing.mediaType)) {
-              return curr;
-            }
-            const restored = [existing, ...curr];
-            persist(restored, recentlyViewed);
-            return restored;
-          });
-        });
+        pushToast(
+          locale === 'id'
+            ? `"${existing.title}" dihapus dari Vault`
+            : `Removed "${existing.title}" from Vault`,
+          locale === 'id' ? 'Urungkan' : 'Undo',
+          () => {
+            setItems((curr) => {
+              if (curr.some((x) => x.id === existing.id && x.mediaType === existing.mediaType)) {
+                return curr;
+              }
+              const restored = [existing, ...curr];
+              persist(restored, recentlyViewed);
+              return restored;
+            });
+          }
+        );
         return next;
       });
     },
-    [persist, pushToast, recentlyViewed]
+    [locale, persist, pushToast, recentlyViewed]
   );
 
   const toggleWatchlist = useCallback(
@@ -185,9 +193,13 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
         persist(next, recentlyViewed);
         return next;
       });
-      pushToast(`Saved "${entry.title}" to Watchlist`);
+      pushToast(
+        locale === 'id'
+          ? `"${entry.title}" disimpan ke Vault`
+          : `Saved "${entry.title}" to Vault`
+      );
     },
-    [lookupMap, persist, pushToast, recentlyViewed, removeItem]
+    [locale, lookupMap, persist, pushToast, recentlyViewed, removeItem]
   );
 
   const setStatus = useCallback(
@@ -253,9 +265,11 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
         persist(next, recentlyViewed);
         return next;
       });
-      pushToast('Watchlist imported successfully');
+      pushToast(
+        locale === 'id' ? 'Vault berhasil diimpor' : 'Vault imported successfully'
+      );
     },
-    [persist, pushToast, recentlyViewed]
+    [locale, persist, pushToast, recentlyViewed]
   );
 
   const value = useMemo<WatchlistContextValue>(

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { getMovieDetails, getTvDetails, pickBestTrailerKey } from '@/lib/tmdb/client';
+import { getGenreLabel } from '@/lib/tmdb/constants';
 import { getYear } from '@/lib/tmdb/images';
 import { getRequestPreferences } from '@/lib/i18n/server';
+import { getDictionary, type Locale } from '@/lib/i18n/dictionaries';
 import type { CompareTitleData } from '@/app/api/tmdb/compare/route';
 import { CompareStudio } from '@/features/compare/CompareStudio';
 
@@ -27,10 +29,11 @@ function parseSlot(
 
 async function fetchCompareSlot(
   slot: { type: 'movie' | 'tv'; id: number },
-  region: string
+  region: string,
+  locale: Locale
 ): Promise<CompareTitleData | null> {
   if (slot.type === 'tv') {
-    const show = await getTvDetails(slot.id);
+    const show = await getTvDetails(slot.id, locale);
     if (!show) return null;
     const country = show['watch/providers']?.results?.[region];
     return {
@@ -50,7 +53,7 @@ async function fetchCompareSlot(
       revenue: 0,
       roiMultiple: null,
       status: show.status,
-      genres: (show.genres ?? []).map((g) => g.name),
+      genres: (show.genres ?? []).map((g) => getGenreLabel(g.id, locale) || g.name),
       creators: (show.created_by ?? []).map((c) => c.name),
       topCast: (show.credits?.cast ?? []).slice(0, 4).map((c) => c.name),
       streamProviders: (country?.flatrate ?? []).map((p) => p.provider_name),
@@ -59,7 +62,7 @@ async function fetchCompareSlot(
     };
   }
 
-  const movie = await getMovieDetails(slot.id);
+  const movie = await getMovieDetails(slot.id, locale);
   if (!movie) return null;
   const country = movie['watch/providers']?.results?.[region];
   const roi =
@@ -84,7 +87,7 @@ async function fetchCompareSlot(
     revenue: movie.revenue,
     roiMultiple: roi,
     status: movie.status,
-    genres: (movie.genres ?? []).map((g) => g.name),
+    genres: (movie.genres ?? []).map((g) => getGenreLabel(g.id, locale) || g.name),
     creators: (movie.credits?.crew ?? [])
       .filter((c) => c.job === 'Director')
       .map((c) => c.name),
@@ -100,13 +103,14 @@ export default async function ComparePage({
 }: {
   searchParams: Promise<{ a?: string; b?: string }>;
 }) {
-  const [sp, { region }] = await Promise.all([searchParams, getRequestPreferences()]);
-  const slotA = parseSlot(sp.a, { type: 'movie', id: 157336 }); // Interstellar
-  const slotB = parseSlot(sp.b, { type: 'movie', id: 27205 });  // Inception
+  const [sp, { locale, region }] = await Promise.all([searchParams, getRequestPreferences()]);
+  const dict = getDictionary(locale);
+  const slotA = parseSlot(sp.a, { type: 'movie', id: 157336 });
+  const slotB = parseSlot(sp.b, { type: 'movie', id: 27205 });
 
   const [initialLeft, initialRight] = await Promise.all([
-    fetchCompareSlot(slotA, region),
-    fetchCompareSlot(slotB, region),
+    fetchCompareSlot(slotA, region, locale),
+    fetchCompareSlot(slotB, region, locale),
   ]);
 
   return (
@@ -114,10 +118,10 @@ export default async function ComparePage({
       <div className="mx-auto max-w-[1440px] space-y-8 px-4 sm:px-6 lg:px-10">
         <header className="max-w-3xl border-b border-white/[0.08] pb-7">
           <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-            Cinema Compare Studio
+            {dict.compare.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#A6A29A] sm:text-base">
-            Evaluate two films or television series side-by-side across audience ratings, runtime, box office return, creative leadership, shared genre DNA, and licensed streaming availability in your region.
+            {dict.compare.subtitle}
           </p>
         </header>
 
