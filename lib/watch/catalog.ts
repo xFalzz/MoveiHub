@@ -1,10 +1,13 @@
 import type { Locale } from '@/lib/i18n/dictionaries';
+import { MODERN_SCREENING_FILMS } from '@/lib/watch/modern-catalog';
 
 export type ScreeningCategory =
-  | 'classics'
-  | 'scifi'
   | 'indonesian'
+  | 'scifi'
+  | 'modern_horror'
+  | 'festival'
   | 'animation'
+  | 'classics'
   | 'documentary'
   | 'vintage_animation';
 
@@ -71,13 +74,11 @@ export interface ScreeningFilm {
 }
 
 /**
- * 100% Legal Full-Length Screening Room Catalog (39 Verified Titles · 28 Direct Zero-Ad Native MP4)
- * - Every directMp4Url is verified HTTP 200 video/mp4 with byte-range seeking (Zero Ads, Zero YouTube chrome).
- * - Every youtubeId is verified live via oEmbed HTTP 200 embeddable official release.
- * - Every tmdbId, posterPath, backdropPath, and TMDB rating is matched directly against TMDB API.
- * - Non-commercial Creative Commons titles (CC BY-NC-SA) enforce isCommercialAllowed: false at API level.
+ * 100% Legal Full-Length Screening Room Catalog (65 Verified Titles: 44 Modern + 21 Restored Classics)
+ * Modern cinema leads the catalog; every directMp4Url is verified HTTP 200 video/mp4 and every
+ * youtubeId is verified live via oEmbed HTTP 200 on the official studio or creator channel.
  */
-export const SCREENING_CATALOG: ScreeningFilm[] = [
+const CORE_SCREENING_FILMS: ScreeningFilm[] = [
   {
     slug: 'charade-1963',
     tmdbId: 4808,
@@ -1435,6 +1436,11 @@ export const SCREENING_CATALOG: ScreeningFilm[] = [
     curatorNoteId:
       'Pemenang Piala Oscar untuk Dokumenter Terbaik, direkam langsung oleh John Ford yang bahkan terluka saat mengambil gambar.',
   },
+];
+
+export const SCREENING_CATALOG: ScreeningFilm[] = [
+  ...MODERN_SCREENING_FILMS,
+  ...CORE_SCREENING_FILMS,
 ];
 
 export function isNativeZeroAdFilm(film: ScreeningFilm): boolean {

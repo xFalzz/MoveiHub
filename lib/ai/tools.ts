@@ -18,6 +18,7 @@ import {
   isNativeZeroAdFilm,
   type ScreeningMoodTag,
 } from '@/lib/watch/catalog';
+import { getAllPublishedScreeningFilms } from '@/lib/watch/catalog-db';
 import { queryScreeningRoomCatalog } from '@/lib/watch/recommendations';
 
 export interface AgentCardItem {
@@ -219,11 +220,21 @@ export function createMoveiBotTools(defaultRegion: string) {
 
     searchScreeningRoom: tool({
       description:
-        'Search MoveiHub\'s own 100% legal, free, ad-free full-length Screening Room catalog (39 verified Public Domain classics, official studio sci-fi, Indonesian cinema, open animation, vintage Technicolor animation, and documentaries playable directly in MoveiHub Theater). Always invoke this when a user asks for free, ad-free, or immediately watchable full films on MoveiHub.',
+        'Search MoveiHub\'s own 100% legal, free, ad-free Screening Room catalog (65+ verified titles including Oscar-winning modern shorts, Indonesian indie cinema, contemporary sci-fi & horror, open animation, documentaries, and restored classics playable directly in MoveiHub Theater). Always invoke this when a user asks for free, ad-free, or immediately watchable full films on MoveiHub.',
       inputSchema: z.object({
         query: z.string().max(100).optional().describe('Optional title, director, country, or genre keyword'),
         category: z
-          .enum(['all', 'classics', 'scifi', 'indonesian', 'animation', 'documentary', 'vintage_animation'])
+          .enum([
+            'all',
+            'indonesian',
+            'scifi',
+            'modern_horror',
+            'festival',
+            'animation',
+            'classics',
+            'documentary',
+            'vintage_animation',
+          ])
           .optional()
           .default('all'),
         mood: z
@@ -234,14 +245,18 @@ export function createMoveiBotTools(defaultRegion: string) {
         zeroAdNativeOnly: z.boolean().optional().default(false),
       }),
       execute: async (input) => {
-        const matches = queryScreeningRoomCatalog({
-          query: input.query,
-          category: input.category,
-          mood: input.mood as ScreeningMoodTag | undefined,
-          maxMinutes: input.maxMinutes,
-          zeroAdNativeOnly: input.zeroAdNativeOnly,
-          limit: 5,
-        });
+        const catalog = await getAllPublishedScreeningFilms();
+        const matches = queryScreeningRoomCatalog(
+          {
+            query: input.query,
+            category: input.category,
+            mood: input.mood as ScreeningMoodTag | undefined,
+            maxMinutes: input.maxMinutes,
+            zeroAdNativeOnly: input.zeroAdNativeOnly,
+            limit: 5,
+          },
+          catalog
+        );
         const cards: AgentCardItem[] = matches.map((film) => ({
           id: film.tmdbId,
           mediaType: 'movie',

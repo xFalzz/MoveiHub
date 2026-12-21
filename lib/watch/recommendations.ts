@@ -76,7 +76,8 @@ export interface ScoredRecommendation {
 export function scoreFilmsForTasteDna(
   vaultItems: WatchlistEntry[],
   progressMap: Record<string, SavedPlaybackProgress>,
-  limit = 6
+  limit = 6,
+  catalog: ScreeningFilm[] = SCREENING_CATALOG
 ): ScoredRecommendation[] {
   const savedRatings = vaultItems.map((i) => i.rating).filter((r) => r > 0);
   const avgUserRating =
@@ -100,13 +101,13 @@ export function scoreFilmsForTasteDna(
   // Detect favorite strands from user's playback history
   const strandAffinity = new Map<string, number>();
   for (const prog of Object.values(progressMap)) {
-    const f = getScreeningFilmBySlug(prog.slug);
+    const f = catalog.find((c) => c.slug === prog.slug) ?? getScreeningFilmBySlug(prog.slug);
     if (f) {
       strandAffinity.set(f.category, (strandAffinity.get(f.category) ?? 0) + 1);
     }
   }
 
-  const scored: ScoredRecommendation[] = SCREENING_CATALOG.filter(
+  const scored: ScoredRecommendation[] = catalog.filter(
     (film) => !watchedSlugs.has(film.slug)
   ).map((film) => {
     let score = film.rating * 10;
@@ -144,10 +145,14 @@ export function scoreFilmsForTasteDna(
 /**
  * Layer 2: Curated Double-Feature Companion Pairing
  */
-export function getDoubleFeatureCompanion(film: ScreeningFilm, locale: Locale) {
+export function getDoubleFeatureCompanion(
+  film: ScreeningFilm,
+  locale: Locale,
+  catalog: ScreeningFilm[] = SCREENING_CATALOG
+) {
   const companion = film.companionSlug
-    ? getScreeningFilmBySlug(film.companionSlug)
-    : SCREENING_CATALOG.find((item) => item.slug !== film.slug && item.category === film.category);
+    ? catalog.find((item) => item.slug === film.companionSlug) ?? getScreeningFilmBySlug(film.companionSlug)
+    : catalog.find((item) => item.slug !== film.slug && item.category === film.category);
 
   if (!companion) return null;
 
@@ -168,9 +173,13 @@ export function getDoubleFeatureCompanion(film: ScreeningFilm, locale: Locale) {
 /**
  * Layer 5: Deterministic Weekly Editorial Spotlight (Zero Random Flicker / Hydration Safe)
  */
-export function getFilmOfTheWeek(referenceDate: Date = new Date()): ScreeningFilm {
-  const featured = SCREENING_CATALOG.filter((f) => f.featured && isNativeZeroAdFilm(f));
-  const pool = featured.length > 0 ? featured : SCREENING_CATALOG;
+export function getFilmOfTheWeek(
+  referenceDate: Date = new Date(),
+  catalog: ScreeningFilm[] = SCREENING_CATALOG
+): ScreeningFilm {
+  const modernFeatured = catalog.filter((f) => f.featured && f.year >= 2013);
+  const featured = modernFeatured.length > 0 ? modernFeatured : catalog.filter((f) => f.featured);
+  const pool = featured.length > 0 ? featured : catalog;
   const epochWeek = Math.floor(referenceDate.getTime() / (7 * 24 * 60 * 60 * 1000));
   return pool[Math.abs(epochWeek) % pool.length];
 }
@@ -178,16 +187,19 @@ export function getFilmOfTheWeek(referenceDate: Date = new Date()): ScreeningFil
 /**
  * Helper for MoveiBot Tool & Mood Search
  */
-export function queryScreeningRoomCatalog(params: {
-  query?: string;
-  category?: string;
-  mood?: ScreeningMoodTag;
-  maxMinutes?: number;
-  zeroAdNativeOnly?: boolean;
-  limit?: number;
-}): ScreeningFilm[] {
+export function queryScreeningRoomCatalog(
+  params: {
+    query?: string;
+    category?: string;
+    mood?: ScreeningMoodTag;
+    maxMinutes?: number;
+    zeroAdNativeOnly?: boolean;
+    limit?: number;
+  },
+  catalog: ScreeningFilm[] = SCREENING_CATALOG
+): ScreeningFilm[] {
   const q = params.query?.trim().toLowerCase() ?? '';
-  let list = [...SCREENING_CATALOG];
+  let list = [...catalog];
 
   if (params.zeroAdNativeOnly) {
     list = list.filter(isNativeZeroAdFilm);

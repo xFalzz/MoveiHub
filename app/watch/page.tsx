@@ -5,6 +5,7 @@ import { getNewTrailersShowcase } from '@/lib/tmdb/client';
 import { STREAMING_PROVIDERS } from '@/lib/tmdb/constants';
 import { getRequestPreferences } from '@/lib/i18n/server';
 import { getDictionary } from '@/lib/i18n/dictionaries';
+import { getAllPublishedScreeningFilms } from '@/lib/watch/catalog-db';
 import { FreeScreeningCatalog } from '@/features/watch/FreeScreeningCatalog';
 import { WatchTrailersGrid } from '@/features/watch/WatchTrailersGrid';
 
@@ -16,9 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default async function WatchHubPage() {
-  const [trailers, { locale, region }] = await Promise.all([
+  const [trailers, { locale, region }, screeningFilms] = await Promise.all([
     getNewTrailersShowcase(),
     getRequestPreferences(),
+    getAllPublishedScreeningFilms(),
   ]);
   const dict = getDictionary(locale);
 
@@ -41,8 +43,8 @@ export default async function WatchHubPage() {
           </p>
         </header>
 
-        {/* 1. Real Playable 18-Film Legal Screening Room */}
-        <FreeScreeningCatalog />
+        {/* 1. Curated Legal Screening Room (Static + Neon DB Published Films) */}
+        <FreeScreeningCatalog films={screeningFilms} />
 
         {/* 2. Regional Licensed OTT Quick-Launch */}
         <section aria-label={dict.watch.browseStreaming}>

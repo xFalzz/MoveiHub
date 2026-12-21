@@ -52,9 +52,11 @@ interface StreamAuthResponse {
 
 export function ScreeningTheater({
   film,
+  allFilms = SCREENING_CATALOG,
   initialAutoPlay = false,
 }: {
   film: ScreeningFilm;
+  allFilms?: ScreeningFilm[];
   initialAutoPlay?: boolean;
 }) {
   const { locale, dict } = usePreferences();
@@ -69,14 +71,16 @@ export function ScreeningTheater({
   const [preferAlternateEmbed, setPreferAlternateEmbed] = useState(false);
 
   const localized = useMemo(() => localizeScreeningFilm(film, locale), [film, locale]);
-  const doubleFeature = useMemo(() => getDoubleFeatureCompanion(film, locale), [film, locale]);
+  const doubleFeature = useMemo(
+    () => getDoubleFeatureCompanion(film, locale, allFilms),
+    [film, locale, allFilms]
+  );
   const saved = isInWatchlist(film.tmdbId, 'movie');
 
   const upNext = useMemo(
     () =>
-      SCREENING_CATALOG.filter(
-        (item) => item.slug !== film.slug && item.slug !== doubleFeature?.companion.slug
-      )
+      allFilms
+        .filter((item) => item.slug !== film.slug && item.slug !== doubleFeature?.companion.slug)
         .sort((a, b) => {
           if (a.category === film.category && b.category !== film.category) return -1;
           if (b.category === film.category && a.category !== film.category) return 1;
@@ -84,7 +88,7 @@ export function ScreeningTheater({
         })
         .slice(0, 8)
         .map((item) => localizeScreeningFilm(item, locale)),
-    [film.slug, film.category, doubleFeature?.companion.slug, locale]
+    [allFilms, film.slug, film.category, doubleFeature?.companion.slug, locale]
   );
 
   useEffect(() => {

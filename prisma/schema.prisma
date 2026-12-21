@@ -207,8 +207,23 @@ model ScreeningAsset {
   runtimeSec      Int
   director        String
   strand          String
+  countryEn       String          @default("International")
+  countryId       String          @default("Internasional")
+  posterPath      String          @default("")
+  backdropPath    String          @default("")
+  rating          Float           @default(7.0)
+  genresEn        String[]        @default([])
+  genresId        String[]        @default([])
+  synopsisEn      String          @default("")
+  synopsisId      String          @default("")
+  curatorNoteEn   String          @default("")
+  curatorNoteId   String          @default("")
+  moodTags        String[]        @default([])
+  featured        Boolean         @default(false)
   hlsMasterPath   String?
   directMp4Url    String?
+  youtubeId       String?
+  archiveUrl      String?
   providerAssetId String?
   accessTier      AccessTier      @default(FREE)
   priceMinor      Int             @default(0)

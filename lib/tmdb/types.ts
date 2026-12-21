@@ -143,6 +143,7 @@ export interface MovieDetail extends MediaItem {
   revenue: number;
   imdb_id: string | null;
   homepage: string | null;
+  production_countries?: Array<{ iso_3166_1: string; name: string }>;
   genres: TmdbGenre[];
   production_companies: TmdbProductionCompany[];
   spoken_languages?: Array<{ english_name: string; iso_639_1: string; name: string }>;

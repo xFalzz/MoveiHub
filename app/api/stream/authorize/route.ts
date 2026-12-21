@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getScreeningFilmBySlug } from '@/lib/watch/catalog';
+import { getPublishedScreeningFilmBySlug } from '@/lib/watch/catalog-db';
 import {
   buildCloudflareStreamHlsUrl,
   buildSignedBunnyHlsUrl,
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid screening identifier.' }, { status: 400 });
   }
 
-  const film = getScreeningFilmBySlug(parsed.data.slug);
+  const film = await getPublishedScreeningFilmBySlug(parsed.data.slug);
   if (!film) {
     return NextResponse.json({ error: 'Screening title not found.' }, { status: 404 });
   }

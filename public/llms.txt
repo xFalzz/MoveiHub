@@ -10,7 +10,7 @@
 - [Movies Index](https://moveihub.vercel.app/movies/trending): Trending, Popular, Top Rated, Now Playing, and Upcoming feature films.
 - [TV Series Index](https://moveihub.vercel.app/tv-shows/trending): Trending, Popular, Top Rated, and Airing Today television series with full season and episode guides.
 - [Curated Collections](https://moveihub.vercel.app/collections): Editorial anthologies covering sci-fi mysteries, Indonesian cinema, Korean thrillers, animation auteurs, prestige TV, and late-night horror.
-- [Screening Room & Legal Watch Hub](https://moveihub.vercel.app/watch): Free 100% legal, zero-ad full-length screening room featuring 39 verified titles across Public Domain classic features, official studio sci-fi films, Indonesian cinema, Creative Commons open animation, Golden Age cartoons, and documentaries, plus Taste DNA recommendations and regional OTT directories.
+- [Screening Room & Legal Watch Hub](https://moveihub.vercel.app/watch): Free 100% legal, ad-free screening room featuring 65+ verified titles across Indonesian indie cinema, Oscar-winning modern shorts, contemporary sci-fi and horror, open animation, documentaries, Golden Age cartoons, and restored Public Domain classics, plus Taste DNA recommendations and regional OTT directories.
 - [Personal Watchlist & Taste DNA](https://moveihub.vercel.app/watchlist): Status tracking, Taste DNA preference breakdown, Tonight's Pick roulette, and portable JSON backup.
 - [MoveiBot Concierge](https://moveihub.vercel.app/ai): Interactive cinema advisor for mood-based curation, spoiler-safe plot guidance, direct Screening Room picks, and regional availability checks.
 

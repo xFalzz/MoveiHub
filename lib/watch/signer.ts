@@ -55,6 +55,8 @@ export function verifyPlaybackToken(slug: string, countryCode: string, token: st
 /**
  * Signs a Bunny Stream / Pull Zone HLS playlist URL when BUNNY_STREAM_CDN_HOST
  * and BUNNY_STREAM_TOKEN_KEY are configured in server environment variables.
+ * Uses Bunny Directory Path-Based Token Auth V2 (`/bcdn_token=...&expires=...&token_path=...`)
+ * so child HLS segments (.ts / .m4s / quality playlists) inherit authorization cleanly.
  */
 export function buildSignedBunnyHlsUrl(hlsPath: string, ttlSec = DEFAULT_TOKEN_TTL_SEC): string | null {
   const { bunnyCdnHost, bunnyTokenKey } = getServerEnv();
@@ -67,16 +69,22 @@ export function buildSignedBunnyHlsUrl(hlsPath: string, ttlSec = DEFAULT_TOKEN_T
     return `https://${host}${normalizedPath}`;
   }
 
+  // Extract directory prefix for HLS (e.g. "/548789ea-.../playlist.m3u8" -> "/548789ea-.../")
+  const lastSlash = normalizedPath.lastIndexOf('/');
+  const tokenPath = lastSlash > 0 ? normalizedPath.slice(0, lastSlash + 1) : '/';
   const expires = Math.floor(Date.now() / 1000) + ttlSec;
+
+  // Bunny CDN Token Authentication V2 hash base: securityKey + tokenPath + expires + sorted query params
+  const hashableBase = `${bunnyTokenKey}${tokenPath}${expires}token_path=${tokenPath}`;
   const tokenHash = crypto
     .createHash('sha256')
-    .update(`${bunnyTokenKey}${normalizedPath}${expires}`)
+    .update(hashableBase)
     .digest('base64')
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
-    .replace(/=/g, '');
+    .replace(/=+$/, '');
 
-  return `https://${host}${normalizedPath}?token=${tokenHash}&expires=${expires}`;
+  return `https://${host}/bcdn_token=${tokenHash}&expires=${expires}&token_path=${encodeURIComponent(tokenPath)}${normalizedPath}`;
 }
 
 export function buildCloudflareStreamHlsUrl(videoUid: string): string | null {

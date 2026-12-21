@@ -11,6 +11,7 @@ import {
 import { CURATED_COLLECTIONS } from '@/lib/tmdb/constants';
 import { getRequestPreferences } from '@/lib/i18n/server';
 import { getDictionary } from '@/lib/i18n/dictionaries';
+import { getAllPublishedScreeningFilms } from '@/lib/watch/catalog-db';
 import { HeroSpotlight } from '@/features/catalog/HeroSpotlight';
 import { MediaRail } from '@/features/catalog/MediaRail';
 import { MoodPlatformStrip } from '@/features/catalog/MoodPlatformStrip';
@@ -45,6 +46,7 @@ export default async function HomePage() {
     topRatedMovies,
     upcomingMovies,
     collectionData,
+    screeningFilms,
   ] = await Promise.all([
     getHeroSpotlights(locale),
     getTrendingMovies(1, 'week'),
@@ -53,6 +55,7 @@ export default async function HomePage() {
     getTopRatedMovies(1),
     getUpcomingMovies(1, region),
     discoverCatalog({ ...featuredCollection.discoverParams, page: 1 }),
+    getAllPublishedScreeningFilms(),
   ]);
 
   return (
@@ -76,7 +79,7 @@ export default async function HomePage() {
         </Suspense>
 
         {/* 3. Free Legal Full-Length Screening Room */}
-        <ScreeningRoomBand />
+        <ScreeningRoomBand films={screeningFilms} />
 
         {/* 4. Interactive Mood & Legal Streaming Platform Quick-Launch */}
         <MoodPlatformStrip />

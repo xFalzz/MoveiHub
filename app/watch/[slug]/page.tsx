@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  getScreeningFilmBySlug,
   localizeScreeningFilm,
   SCREENING_CATALOG,
 } from '@/lib/watch/catalog';
+import {
+  getAllPublishedScreeningFilms,
+  getPublishedScreeningFilmBySlug,
+} from '@/lib/watch/catalog-db';
 import { getBackdropUrl } from '@/lib/tmdb/images';
 import { getRequestPreferences } from '@/lib/i18n/server';
 import { ScreeningTheater } from '@/features/watch/ScreeningTheater';
@@ -20,7 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: WatchFilmPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const film = getScreeningFilmBySlug(slug);
+  const film = await getPublishedScreeningFilmBySlug(slug);
   if (!film) return { title: 'Screening Not Found' };
 
   const title = `Watch ${film.title} (${film.year}) Free Legal Full Film`;
@@ -47,13 +50,14 @@ export async function generateMetadata({ params }: WatchFilmPageProps): Promise<
 }
 
 export default async function WatchFilmPage({ params, searchParams }: WatchFilmPageProps) {
-  const [{ slug }, sp, { locale }] = await Promise.all([
+  const [{ slug }, sp, { locale }, allFilms] = await Promise.all([
     params,
     searchParams,
     getRequestPreferences(),
+    getAllPublishedScreeningFilms(),
   ]);
 
-  const film = getScreeningFilmBySlug(slug);
+  const film = allFilms.find((item) => item.slug === slug);
   if (!film) notFound();
 
   const localized = localizeScreeningFilm(film, locale);
@@ -91,7 +95,7 @@ export default async function WatchFilmPage({ params, searchParams }: WatchFilmP
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ScreeningTheater film={film} initialAutoPlay={autoPlay} />
+      <ScreeningTheater film={film} allFilms={allFilms} initialAutoPlay={autoPlay} />
     </>
   );
 }

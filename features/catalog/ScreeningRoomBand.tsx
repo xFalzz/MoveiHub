@@ -3,14 +3,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Clock, Film, Play, Star } from 'lucide-react';
-import { localizeScreeningFilm, SCREENING_CATALOG } from '@/lib/watch/catalog';
+import {
+  localizeScreeningFilm,
+  SCREENING_CATALOG,
+  type ScreeningFilm,
+} from '@/lib/watch/catalog';
 import { getBackdropUrl } from '@/lib/tmdb/images';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 
-export function ScreeningRoomBand() {
+export function ScreeningRoomBand({ films = SCREENING_CATALOG }: { films?: ScreeningFilm[] }) {
   const { locale, dict } = usePreferences();
 
-  const picks = SCREENING_CATALOG.filter((f) => f.featured)
+  const picks = films
+    .filter((f) => f.featured)
     .slice(0, 6)
     .map((f) => localizeScreeningFilm(f, locale));
 
@@ -38,7 +43,7 @@ export function ScreeningRoomBand() {
           className="inline-flex h-11 items-center gap-1.5 rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F2BE5C]"
         >
           <span>
-            {dict.home.screeningBandCta} ({SCREENING_CATALOG.length})
+            {dict.home.screeningBandCta} ({films.length})
           </span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>

@@ -14,10 +14,10 @@ import {
   Star,
 } from 'lucide-react';
 import {
-  getScreeningFilmBySlug,
   localizeScreeningFilm,
   SCREENING_CATALOG,
   type ScreeningCategory,
+  type ScreeningFilm,
   type ScreeningMoodTag,
 } from '@/lib/watch/catalog';
 import {
@@ -36,12 +36,17 @@ import { useWatchlist } from '@/features/watchlist/WatchlistContext';
 
 type FilterKey = 'all' | ScreeningCategory;
 
-export function FreeScreeningCatalog() {
+export function FreeScreeningCatalog({
+  films = SCREENING_CATALOG,
+}: {
+  films?: ScreeningFilm[];
+}) {
   const { locale, dict } = usePreferences();
   const { items: vaultItems } = useWatchlist();
   const [activeCategory, setActiveCategory] = useState<FilterKey>('all');
   const [activeMood, setActiveMood] = useState<ScreeningMoodTag | null>(null);
   const [nativeOnly, setNativeOnly] = useState(false);
+  const [modernOnly, setModernOnly] = useState(false);
   const [progressMap, setProgressMap] = useState<Record<string, SavedPlaybackProgress>>({});
 
   useEffect(() => {
@@ -49,11 +54,11 @@ export function FreeScreeningCatalog() {
   }, []);
 
   const localized = useMemo(
-    () => SCREENING_CATALOG.map((film) => localizeScreeningFilm(film, locale)),
-    [locale]
+    () => films.map((film) => localizeScreeningFilm(film, locale)),
+    [films, locale]
   );
 
-  const filmOfWeekSlug = useMemo(() => getFilmOfTheWeek().slug, []);
+  const filmOfWeekSlug = useMemo(() => getFilmOfTheWeek(new Date(), films).slug, [films]);
 
   // Continue Watching strip from local playback history
   const continueWatching = useMemo(() => {
@@ -62,7 +67,7 @@ export function FreeScreeningCatalog() {
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
       .slice(0, 4)
       .map((prog) => {
-        const film = getScreeningFilmBySlug(prog.slug);
+        const film = films.find((f) => f.slug === prog.slug);
         if (!film) return null;
         return {
           progress: prog,
@@ -70,23 +75,23 @@ export function FreeScreeningCatalog() {
         };
       })
       .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
-  }, [progressMap, locale]);
+  }, [progressMap, films, locale]);
 
   // Layer 1: Personalized Taste DNA Recommendations
   const tastePicks = useMemo(() => {
-    return scoreFilmsForTasteDna(vaultItems, progressMap, 4).map((rec) => ({
+    return scoreFilmsForTasteDna(vaultItems, progressMap, 4, films).map((rec) => ({
       ...rec,
       film: localizeScreeningFilm(rec.film, locale),
       reason: locale === 'id' ? rec.reasonId : rec.reasonEn,
     }));
-  }, [vaultItems, progressMap, locale]);
+  }, [vaultItems, progressMap, films, locale]);
 
   const tabs: Array<{ key: FilterKey; label: string; count: number }> = [
     { key: 'all', label: dict.watch.categories.all, count: localized.length },
     {
-      key: 'classics',
-      label: dict.watch.categories.classics,
-      count: localized.filter((f) => f.category === 'classics').length,
+      key: 'indonesian',
+      label: dict.watch.categories.indonesian,
+      count: localized.filter((f) => f.category === 'indonesian').length,
     },
     {
       key: 'scifi',
@@ -94,9 +99,24 @@ export function FreeScreeningCatalog() {
       count: localized.filter((f) => f.category === 'scifi').length,
     },
     {
+      key: 'modern_horror',
+      label: dict.watch.categories.modern_horror,
+      count: localized.filter((f) => f.category === 'modern_horror').length,
+    },
+    {
+      key: 'festival',
+      label: dict.watch.categories.festival,
+      count: localized.filter((f) => f.category === 'festival').length,
+    },
+    {
       key: 'animation',
       label: dict.watch.categories.animation,
       count: localized.filter((f) => f.category === 'animation').length,
+    },
+    {
+      key: 'classics',
+      label: dict.watch.categories.classics,
+      count: localized.filter((f) => f.category === 'classics').length,
     },
     {
       key: 'documentary',
@@ -108,11 +128,6 @@ export function FreeScreeningCatalog() {
       label: dict.watch.categories.vintage_animation,
       count: localized.filter((f) => f.category === 'vintage_animation').length,
     },
-    {
-      key: 'indonesian',
-      label: dict.watch.categories.indonesian,
-      count: localized.filter((f) => f.category === 'indonesian').length,
-    },
   ];
 
   const filtered = useMemo(() => {
@@ -120,19 +135,21 @@ export function FreeScreeningCatalog() {
       if (activeCategory !== 'all' && film.category !== activeCategory) return false;
       if (activeMood && !film.moodTags.includes(activeMood)) return false;
       if (nativeOnly && !film.zeroAdNative) return false;
+      if (modernOnly && film.year < 2010) return false;
       return true;
     });
-  }, [localized, activeCategory, activeMood, nativeOnly]);
+  }, [localized, activeCategory, activeMood, nativeOnly, modernOnly]);
 
   const spotlight = useMemo(() => {
-    if (activeCategory === 'all' && !activeMood && !nativeOnly) {
+    if (activeCategory === 'all' && !activeMood && !nativeOnly && !modernOnly) {
       return localized.find((f) => f.slug === filmOfWeekSlug) ?? filtered[0];
     }
     return filtered[0];
-  }, [activeCategory, activeMood, nativeOnly, localized, filmOfWeekSlug, filtered]);
+  }, [activeCategory, activeMood, nativeOnly, modernOnly, localized, filmOfWeekSlug, filtered]);
 
   const gridItems = filtered.filter((f) => f.slug !== spotlight?.slug);
   const nativeCount = localized.filter((f) => f.zeroAdNative).length;
+  const modernCount = localized.filter((f) => f.year >= 2010).length;
 
   return (
     <section aria-label={dict.watch.screeningTitle} className="space-y-10">
@@ -197,6 +214,21 @@ export function FreeScreeningCatalog() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={modernOnly}
+              onClick={() => setModernOnly((prev) => !prev)}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-md px-3.5 text-xs font-semibold transition-colors ${
+                modernOnly
+                  ? 'bg-[#E5A93C] text-[#09090B]'
+                  : 'border border-white/15 bg-[#101015] text-[#D4D0C8] hover:border-[#E5A93C]/50 hover:text-[#F5F2EB]'
+              }`}
+            >
+              <span>
+                {locale === 'id' ? 'Film Modern 2010+' : 'Modern Cinema 2010+'} ({modernCount})
+              </span>
+            </button>
+
             <button
               type="button"
               aria-pressed={nativeOnly}
@@ -299,6 +331,7 @@ export function FreeScreeningCatalog() {
               setActiveCategory('all');
               setActiveMood(null);
               setNativeOnly(false);
+              setModernOnly(false);
             }}
             className="inline-flex min-h-11 items-center rounded-md bg-[#E5A93C] px-4 text-xs font-bold text-[#09090B]"
           >
