@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveiHub Design System — Noir Celluloid &amp; Projector Gold</title>
+  <meta name="description" content="Official living design system specimen for MoveiHub: surface elevation hierarchy, Projector Gold tokens, typography scale, WCAG 2.1 AA contrast, and 5-state UI matrix." />
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="/design-system/specimen.css" />
+</head>
+<body>
+  <header class="ds-header">
+    <div class="ds-shell ds-header-bar">
+      <a class="ds-brand" href="/">
+        <span class="ds-monogram" aria-hidden="true">M</span>
+        <div>
+          <strong>MoveiHub</strong>
+          <span>Noir Celluloid Design System v5.1</span>
+        </div>
+      </a>
+      <nav class="ds-nav" aria-label="Design System Sections">
+        <a href="#palette">Surfaces &amp; Tokens</a>
+        <a href="#typography">Typography</a>
+        <a href="#states">5-State Matrix</a>
+        <a href="#mobile">Mobile &amp; PWA</a>
+        <a href="/api-docs/index.html" class="ds-pill-link">API Sandbox</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ds-shell">
+    <section class="ds-hero">
+      <p class="ds-eyebrow">ART DIRECTION · EDITORIAL CINEMA SPECIFICATION</p>
+      <h1>Noir Celluloid &amp; Projector Gold</h1>
+      <p class="ds-lead">
+        MoveiHub rejects generic neon-gradient AI aesthetics in favor of archival darkroom luminance,
+        hairline surface depth, tabular data typography, and accessible high-contrast controls calibrated
+        from <code>375px</code> mobile viewports to <code>1440px+</code> cinema workbenches.
+      </p>
+      <div class="ds-kpi-strip">
+        <div class="ds-kpi">
+          <span class="ds-kpi-label">Normal Text Contrast</span>
+          <strong class="ds-kpi-val">15.8 : 1</strong>
+          <small>WCAG AAA (`#F5F2EB` on `#070709`)</small>
+        </div>
+        <div class="ds-kpi">
+          <span class="ds-kpi-label">Accent Contrast</span>
+          <strong class="ds-kpi-val">9.4 : 1</strong>
+          <small>Projector Gold (`#E8A938` on `#070709`)</small>
+        </div>
+        <div class="ds-kpi">
+          <span class="ds-kpi-label">Touch Target Floor</span>
+          <strong class="ds-kpi-val">44 × 44 px</strong>
+          <small>Mobile bottom dock &amp; theater controls</small>
+        </div>
+        <div class="ds-kpi">
+          <span class="ds-kpi-label">Motion Budget</span>
+          <strong class="ds-kpi-val">160 ms</strong>
+          <small>`transform` &amp; `opacity` only</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="palette" class="ds-section">
+      <div class="ds-section-header">
+        <h2>60-30-10 Surface &amp; Token Hierarchy</h2>
+        <p>Elevation in dark mode is expressed through subtle surface luminance progression and 1px hairlines rather than muddy drop shadows.</p>
+      </div>
+      <div class="ds-swatch-grid">
+        <article class="ds-swatch">
+          <div class="ds-swatch-chip chip-canvas"></div>
+          <div class="ds-swatch-meta">
+            <strong>Canvas Base</strong>
+            <code>--bg-canvas: #070709</code>
+            <span>60% · Primary page darkroom canvas</span>
+          </div>
+        </article>
+        <article class="ds-swatch">
+          <div class="ds-swatch-chip chip-surface"></div>
+          <div class="ds-swatch-meta">
+            <strong>Surface Layer</strong>
+            <code>--bg-surface: #0F1014</code>
+            <span>30% · Cards, navigation bars, drawers</span>
+          </div>
+        </article>
+        <article class="ds-swatch">
+          <div class="ds-swatch-chip chip-elevated"></div>
+          <div class="ds-swatch-meta">
+            <strong>Elevated Surface</strong>
+            <code>--bg-elevated: #171820</code>
+            <span>Hover surfaces, modal dialogs, active tabs</span>
+          </div>
+        </article>
+        <article class="ds-swatch">
+          <div class="ds-swatch-chip chip-gold"></div>
+          <div class="ds-swatch-meta">
+            <strong>Projector Gold</strong>
+            <code>--accent-primary: #E8A938</code>
+            <span>10% · Primary CTA, focus rings, active badges</span>
+          </div>
+        </article>
+        <article class="ds-swatch">
+          <div class="ds-swatch-chip chip-ink"></div>
+          <div class="ds-swatch-meta">
+            <strong>Celluloid Cream Ink</strong>
+            <code>--ink-primary: #F5F2EB</code>
+            <span>Primary editorial copy and headlines</span>
+          </div>
+        </article>
+        <article class="ds-swatch">
+          <div class="ds-swatch-chip chip-crimson"></div>
+          <div class="ds-swatch-meta">
+            <strong>Archival Crimson</strong>
+            <code>--accent-live: #D94848</code>
+            <span>Destructive actions, errors, live status</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="typography" class="ds-section">
+      <div class="ds-section-header">
+        <h2>Editorial Typography &amp; Tabular Numerals</h2>
+        <p>Display serif headlines paired with crisp sans UI controls and strict <code>tabular-nums</code> monospace for ratings, runtimes, budgets, and telemetry.</p>
+      </div>
+      <div class="ds-type-stack">
+        <div class="ds-type-row">
+          <span class="ds-type-tag">Display XL · Instrument Serif</span>
+          <p class="ds-sample-xl">Global Cinema Intelligence, Curated Without Ads.</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-tag">Section Heading · Tight -0.02em Tracking</span>
+          <p class="ds-sample-lg">Zero-Ad Native Screening Room · 65 Verified Legal Titles</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-tag">Body Editorial · 1.6 Line Height · 65ch Measure</span>
+          <p class="ds-sample-body">
+            Every film in the MoveiHub Screening Room carries a verified public-domain, Creative Commons,
+            or official studio license with server-enforced non-commercial guardrails and direct HLS/MP4 delivery.
+          </p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-tag">Tabular Metadata · JetBrains Mono</span>
+          <p class="ds-sample-mono">TMDB 8.7/10 · 169 MIN · ROI 4.25x · 1080P HLS · REGION ID · 0 ADS</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="states" class="ds-section">
+      <div class="ds-section-header">
+        <h2>Universal 5-State Component Matrix</h2>
+        <p>Every interactive surface across MoveiHub ships with explicit Default, Loading, Empty, Error, and Success states.</p>
+      </div>
+      <div class="ds-states-grid">
+        <article class="ds-state-card">
+          <span class="ds-state-pill">01 · Default</span>
+          <h3>Ready Screening Card</h3>
+          <p>Crisp hairline border, verified license badge, and a single high-contrast Projector Gold CTA.</p>
+          <a class="ds-btn-primary" href="/watch/sintel-2010">Watch Full Film</a>
+        </article>
+        <article class="ds-state-card">
+          <span class="ds-state-pill">02 · Loading</span>
+          <h3>Dimension-Matched Skeleton</h3>
+          <div class="ds-skeleton-line w-80"></div>
+          <div class="ds-skeleton-line w-60"></div>
+          <div class="ds-skeleton-box"></div>
+        </article>
+        <article class="ds-state-card">
+          <span class="ds-state-pill">03 · Empty</span>
+          <h3>No Titles in Vault Yet</h3>
+          <p>Save films and series to unlock Taste DNA genre breakdowns and personalized screening rails.</p>
+          <a class="ds-btn-secondary" href="/discover">Explore Catalog</a>
+        </article>
+        <article class="ds-state-card ds-state-error">
+          <span class="ds-state-pill pill-error">04 · Error</span>
+          <h3>Stream Authorization Interrupted</h3>
+          <p>Human-readable cause with non-destructive retry preserving current playback context.</p>
+          <button type="button" class="ds-btn-secondary">Retry Authorization</button>
+        </article>
+        <article class="ds-state-card ds-state-success">
+          <span class="ds-state-pill pill-gold">05 · Success</span>
+          <h3>Added to Cinema Vault</h3>
+          <p>Immediate optimistic state confirmation paired with keyboard-accessible undo feedback.</p>
+          <span class="ds-status-tag">Synced · Taste DNA Updated</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="mobile" class="ds-section">
+      <div class="ds-section-header">
+        <h2>Mobile-First &amp; Installable PWA Architecture</h2>
+        <p>Engineered for thumb-zone ergonomics, notch safe-area insets, and resilient offline navigation.</p>
+      </div>
+      <div class="ds-spec-table-wrap">
+        <table class="ds-spec-table">
+          <thead>
+            <tr>
+              <th>Breakpoint / Mode</th>
+              <th>Grid Columns</th>
+              <th>Navigation Pattern</th>
+              <th>PWA / Caching Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>320px – 639px</code> (Mobile)</td>
+              <td>2-col Posters · 1-col Screening</td>
+              <td>Safe-area Bottom Dock (`MobileBottomNav`)</td>
+              <td>Standalone Manifest + `env(safe-area-inset-bottom)`</td>
+            </tr>
+            <tr>
+              <td><code>640px – 1023px</code> (Tablet)</td>
+              <td>3–4 col Posters · 2-col Screening</td>
+              <td>Top Editorial Bar + Filter Strip</td>
+              <td>Stale-While-Revalidate TMDB Artwork Cache</td>
+            </tr>
+            <tr>
+              <td><code>1024px – 1440px+</code> (Desktop)</td>
+              <td>5–6 col Posters · 3-col Screening</td>
+              <td>Full Header + `Ctrl+K` Command Palette</td>
+              <td>Network-First HTML + `/offline` Fallback</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="ds-shell">
+      <p>MoveiHub Noir Celluloid Design System · WCAG 2.1 AA Verified · Built for Global Cinema</p>
+    </div>
+  </footer>
+</body>
+</html>

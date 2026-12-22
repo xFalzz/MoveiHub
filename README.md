@@ -202,16 +202,18 @@ npm run build
 
 ## Packages & Container Registry
 
-MoveiHub publishes two official packages automatically via GitHub Actions on every release:
+MoveiHub publishes three official packages automatically via GitHub Actions on every release:
 
 | Package | Registry | Purpose |
 | :--- | :--- | :--- |
-| **`@xfalzz/moveihub-sdk`** | [GitHub Packages (npm)](https://github.com/xFalzz/MoveiHub/packages) | Zero-dependency ESM SDK (`MoveiHubClient`, Taste DNA scorer, Bunny Stream Path Token V2 signer) with full TypeScript declarations (`packages/moveihub-sdk/`). |
+| **`@xfalzz/moveihub-sdk`** | [GitHub Packages (npm)](https://github.com/xFalzz/MoveiHub/packages) | Zero-dependency ESM SDK (`MoveiHubClient`, `SwrLruCache`, `compareCinemaDossiers`, `WatchlistVault`, `scoreTasteDna`, WebVTT cue binary search, Bunny Stream Path Token V2 signer). |
+| **`@xfalzz/moveihub-cli`** | [GitHub Packages (npm)](https://github.com/xFalzz/MoveiHub/packages) | Zero-dependency CLI companion (`moveihub status\|search\|watch\|catalog\|sign`) with aligned ASCII tables & JSON output. |
 | **`ghcr.io/xfalzz/moveihub`** | [GitHub Container Registry](https://github.com/xFalzz/MoveiHub/packages) | Hardened multi-stage Node 22 Alpine production container image with Prisma Client & healthcheck (`Dockerfile`). |
 
 ```bash
-# Install the official MoveiHub SDK from GitHub Packages
+# Install the official MoveiHub SDK & CLI from GitHub Packages
 npm install @xfalzz/moveihub-sdk --registry=https://npm.pkg.github.com
+npm install -g @xfalzz/moveihub-cli --registry=https://npm.pkg.github.com
 
 # Pull and run the production Docker container
 docker pull ghcr.io/xfalzz/moveihub:latest
@@ -220,16 +222,17 @@ docker compose up -d
 
 ---
 
-## Polyglot Media-Ops & Database Engineering Toolkit
+## Polyglot Architecture & Operational Services
 
 | Layer | Language | Location | Capabilities |
 | :--- | :--- | :--- | :--- |
 | **Web Platform** | TypeScript + CSS | `app/`, `features/`, `app/styles/` | Next.js App Router, RSC, Native Cinema Player, PWA, modular Noir Celluloid stylesheets |
-| **SDK & Audits** | JavaScript (ESM) | `packages/moveihub-sdk/`, `scripts/` | Public API client, catalog governance audit, PWA PNG/SW verifier, Bunny HLS CLI |
-| **Media Operations** | Python 3.12 | `tools/media_ops/` | WebVTT validator & SRT converter, catalog analytics, Taste DNA benchmark, TMDB & HLS probes |
-| **Edge Token Signer** | Go 1.22 | `tools/stream-signer/` | Constant-time Bunny Stream Path Token V2 CLI & HTTP sidecar (`go test -race ./...`) |
-| **Data & Governance** | PL/pgSQL & SQL | `prisma/sql/` | Screening analytics views, CC BY-NC-SA triggers, atomic DMCA takedown, bilingual FTS, RLS |
-| **DevOps Runbooks** | Bash & Docker | `scripts/ops/`, `Dockerfile` | Production route/header healthcheck, Neon DB deploy, release preflight gate |
+| **Cinema Intelligence** | Python 3.12 | `services/python-intelligence/`, `tools/media_ops/` | TF-IDF/MMR Taste DNA vector engine, Subtitle Studio (VTT/SRT/ASS), Rights Compliance, ABR ladder planner, SEO/GEO auditor, 70/30 revenue ledger |
+| **Edge Gateway & Signer** | Go 1.22 | `services/go-edge-gateway/`, `tools/stream-signer/` | Sharded 32-bucket rate limiter, Bunny Path Token V2 + HMAC playback tickets, geo-fence guard, HLS rewriter, Prometheus metrics (`go test -race ./...`) |
+| **SDK, CLI & Audits** | JavaScript (ESM) | `packages/moveihub-sdk/`, `packages/moveihub-cli/`, `scripts/` | Public API client, SWR LRU cache, Vault store, CLI companion, catalog/PWA audits |
+| **Data Warehouse & RLS** | PL/pgSQL & SQL | `prisma/sql/` | Co-watch affinity & Taste DNA SQL functions, CC BY-NC-SA triggers, atomic DMCA takedown, monthly 70/30 settlement reports, SLA views, RLS |
+| **Developer Portals** | HTML + CSS + JS | `public/api-docs/`, `public/design-system/` | Live Interactive API Sandbox (`/api-docs/index.html`) & Noir Celluloid Design System Specimen (`/design-system/index.html`) |
+| **DevOps Runbooks** | Bash & Docker | `scripts/ops/`, `Dockerfile`, `Makefile` | Production E2E smoke test, Neon DB deploy & backup, Bunny CDN purge, local polyglot CI |
 
 ---
 
