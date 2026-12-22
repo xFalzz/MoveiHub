@@ -43,6 +43,34 @@ jobs:
             npm publish --access public
           fi
 
+  publish-npm-cli:
+    name: Publish @xfalzz/moveihub-cli to GitHub Packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@xfalzz"
+
+      - name: Test CLI before publishing
+        working-directory: packages/moveihub-cli
+        run: node --test test.mjs
+
+      - name: Publish @xfalzz/moveihub-cli (skip gracefully if version already published)
+        working-directory: packages/moveihub-cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          if npm view "@xfalzz/moveihub-cli@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "@xfalzz/moveihub-cli@${PKG_VER} is already published on GitHub Packages."
+          else
+            npm publish --access public
+          fi
+
   publish-docker-ghcr:
     name: Build & Push MoveiHub Container to GHCR
     runs-on: ubuntu-latest

@@ -44,8 +44,10 @@ jobs:
           node scripts/pwa-verify.mjs
           node scripts/bunny-hls-sync.mjs --self-test
 
-      - name: Run @xfalzz/moveihub-sdk unit tests
-        run: node --test packages/moveihub-sdk/test.mjs
+      - name: Run @xfalzz/moveihub-sdk & @xfalzz/moveihub-cli unit tests
+        run: |
+          node --test packages/moveihub-sdk/test.mjs
+          node --test packages/moveihub-cli/test.mjs
 
   python-media-ops:
     name: Python Media-Ops Toolkit Tests

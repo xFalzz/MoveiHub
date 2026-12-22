@@ -1,0 +1,38 @@
+{
+  "name": "@xfalzz/moveihub-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency command-line companion for MoveiHub Cinema Intelligence, legal Screening Room search, Taste DNA recommendations, and Bunny Stream Token V2 signing.",
+  "type": "module",
+  "bin": {
+    "moveihub": "./bin/moveihub.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "keywords": [
+    "moveihub",
+    "cli",
+    "cinema",
+    "streaming",
+    "tmdb",
+    "bunny-stream"
+  ],
+  "author": "xFalzz",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xFalzz/MoveiHub.git",
+    "directory": "packages/moveihub-cli"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
