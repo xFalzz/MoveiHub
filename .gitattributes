@@ -14,7 +14,9 @@ packages/moveihub-sdk/**/*.js linguist-detectable=true
 scripts/**/*.mjs linguist-detectable=true
 scripts/ops/**/*.sh linguist-detectable=true
 tools/media_ops/**/*.py linguist-detectable=true
+services/python-intelligence/**/*.py linguist-detectable=true
 tools/stream-signer/**/*.go linguist-detectable=true
+services/go-edge-gateway/**/*.go linguist-detectable=true
 prisma/sql/**/*.sql linguist-detectable=true linguist-language=PLpgSQL
 Dockerfile linguist-detectable=true
 Makefile linguist-detectable=true

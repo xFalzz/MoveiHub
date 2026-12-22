@@ -57,11 +57,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Python media-ops unittest suite
-        env:
-          PYTHONPATH: tools/media_ops
+      - name: Run Python media-ops & intelligence unittest suites
         run: |
-          python3 -m unittest discover -s tools/media_ops -p "test_*.py" -v
+          PYTHONPATH=tools/media_ops python3 -m unittest discover -s tools/media_ops -p "test_*.py" -v
+          PYTHONPATH=services/python-intelligence python3 -m unittest discover -s services/python-intelligence/tests -p "test_*.py" -v
           python3 tools/media_ops/catalog_analytics.py
           python3 tools/media_ops/recommendation_eval.py
 
