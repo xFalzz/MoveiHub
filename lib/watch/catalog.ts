@@ -75,7 +75,7 @@ export interface ScreeningFilm {
 }
 
 /**
- * 100% Legal Full-Length Screening Room Catalog (65 Verified Titles: Modern + Restored Classics)
+ * 100% Legal Full-Length Screening Room Catalog (90 Verified Titles: 49 Modern + 41 Restored Classics)
  * Loaded from canonical JSON manifests (`data/catalog-modern.json` + `data/catalog-core.json`).
  */
 const CORE_SCREENING_FILMS: ScreeningFilm[] = coreFilmsJson as ScreeningFilm[];
