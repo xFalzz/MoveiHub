@@ -65,7 +65,7 @@ jobs:
           python3 tools/media_ops/recommendation_eval.py
 
   go-stream-signer:
-    name: Go Stream Signer Unit Tests
+    name: Go Stream Signer & Edge Gateway Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -74,6 +74,7 @@ jobs:
         with:
           go-version: "1.22"
 
-      - name: Run Go stream-signer test suite
-        working-directory: tools/stream-signer
-        run: go test -race -v ./...
+      - name: Run Go stream-signer & edge-gateway test suites
+        run: |
+          (cd tools/stream-signer && go test -race -v ./...)
+          (cd services/go-edge-gateway && go test -race -v ./...)
