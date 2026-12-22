@@ -1581,5 +1581,612 @@
     "synopsisId": "Direkam langsung di bawah serangan udara menggunakan film Kodachrome 16mm oleh sutradara legendaris John Ford, mengabadikan pertempuran laut penentu di Atol Midway tahun 1942.",
     "curatorNoteEn": "Winner of the Academy Award for Best Documentary Feature, shot firsthand by John Ford who was wounded while filming.",
     "curatorNoteId": "Pemenang Piala Oscar untuk Dokumenter Terbaik, direkam langsung oleh John Ford yang bahkan terluka saat mengambil gambar."
+  },
+  {
+    "slug": "m-1931",
+    "tmdbId": 832,
+    "title": "M",
+    "year": 1931,
+    "runtimeMinutes": 110,
+    "director": "Fritz Lang",
+    "countryEn": "Germany",
+    "countryId": "Jerman",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/m.-1931/M(1931)/M.1931.mp4",
+    "archiveUrl": "https://archive.org/details/m.-1931",
+    "moodTags": [
+      "suspense",
+      "midnight",
+      "heritage"
+    ],
+    "companionSlug": "metropolis-1927",
+    "companionNoteEn": "Experience Fritz Lang's towering sound-era psychological thriller alongside his silent sci-fi opus Metropolis.",
+    "companionNoteId": "Saksikan mahakarya thriller psikologis era suara Fritz Lang berdampingan dengan epik bisunya, Metropolis.",
+    "posterPath": "/bTdZk3q2DWpBRnLiaaItKFWOVhI.jpg",
+    "backdropPath": "/5Pk1rGAtyblh9Xaq72T7ARCQSDQ.jpg",
+    "rating": 8.1,
+    "genresEn": [
+      "Drama",
+      "Thriller",
+      "Crime"
+    ],
+    "genresId": [
+      "Drama",
+      "Thriller",
+      "Kriminal"
+    ],
+    "synopsisEn": "When a child killer stalks Berlin, both the city's police force and its organized criminal underworld launch parallel manhunts in Fritz Lang's revolutionary 1931 masterpiece.",
+    "synopsisId": "Saat pembunuh berantai meneror Berlin, kepolisian dan sindikat kriminal bawah tanah sama-sama melancarkan perburuan besar dalam mahakarya legendaris Fritz Lang tahun 1931.",
+    "curatorNoteEn": "Pioneered the modern procedural thriller and leitmotif sound design—streaming natively in MoveiHub's zero-ad cinema player.",
+    "curatorNoteId": "Pelopor thriller investigasi modern dan tata suara leitmotif—tayang native 0% iklan di pemutar sinema MoveiHub.",
+    "featured": true
+  },
+  {
+    "slug": "the-kid-1921",
+    "tmdbId": 10098,
+    "title": "The Kid",
+    "year": 1921,
+    "runtimeMinutes": 68,
+    "director": "Charlie Chaplin",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/Brzdac1921/Brzd%C4%85c%20(1921).mp4",
+    "archiveUrl": "https://archive.org/details/Brzdac1921",
+    "moodTags": [
+      "warm",
+      "heritage"
+    ],
+    "companionSlug": "the-gold-rush-1925",
+    "companionNoteEn": "Pair Charlie Chaplin's first feature triumph with his iconic Klondike comedy The Gold Rush.",
+    "companionNoteId": "Padukan film panjang pertama Charlie Chaplin dengan komedi legendarisnya, The Gold Rush.",
+    "posterPath": "/v4s4GMYljk7d8YYg13rlWJgoAiO.jpg",
+    "backdropPath": "/4H81TyAvjt7WOLXl7km34ZZQGl6.jpg",
+    "rating": 8.1,
+    "genresEn": [
+      "Comedy",
+      "Drama"
+    ],
+    "genresId": [
+      "Komedi",
+      "Drama"
+    ],
+    "synopsisEn": "The Tramp rescues an abandoned infant in the city slums and raises him as a clever, devoted partner in survival, forging one of cinema's most timeless bonds.",
+    "synopsisId": "Sang Pengembara menemukan dan membesarkan bayi terlantar di sudut kota hingga menjadi rekan hidup yang cerdas dan setia, melahirkan salah satu ikatan paling abadi dalam sejarah sinema.",
+    "curatorNoteEn": "Charlie Chaplin's 1921 feature-length debut blending slapstick brilliance with genuine pathos—streamed ad-free in full.",
+    "curatorNoteId": "Debut film panjang Charlie Chaplin tahun 1921 yang memadukan komedi fisik brilian dengan keharuan tulus—tayang penuh bebas iklan.",
+    "featured": true
+  },
+  {
+    "slug": "a-trip-to-the-moon-1902",
+    "tmdbId": 775,
+    "title": "A Trip to the Moon",
+    "year": 1902,
+    "runtimeMinutes": 15,
+    "director": "Georges Méliès",
+    "countryEn": "France",
+    "countryId": "Prancis",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/ATripToTheMoonGeorgeMelies/A%20Trip%20to%20the%20Moon-George%20M%C3%A9li%C3%A8s.mp4",
+    "archiveUrl": "https://archive.org/details/ATripToTheMoonGeorgeMelies",
+    "moodTags": [
+      "scifi",
+      "short",
+      "heritage"
+    ],
+    "companionSlug": "metropolis-1927",
+    "companionNoteEn": "Trace the birth of science-fiction cinema from Georges Méliès's 1902 lunar fantasy to 1927's Metropolis.",
+    "companionNoteId": "Telusuri lahirnya sinema fiksi ilmiah dari fantasi bulan Georges Méliès tahun 1902 hingga Metropolis (1927).",
+    "posterPath": "/9o0v5LLFk51nyTBHZSre6OB37n2.jpg",
+    "backdropPath": "/g67r1eiQD3ERSEQFCFkSn7TeGw5.jpg",
+    "rating": 7.9,
+    "genresEn": [
+      "Adventure",
+      "Science Fiction",
+      "Comedy"
+    ],
+    "genresId": [
+      "Petualangan",
+      "Fiksi Ilmiah",
+      "Komedi"
+    ],
+    "synopsisEn": "An eccentric assembly of astronomers builds a giant capsule cannon to launch an expedition to the Moon, encountering fantastical lunar inhabitants in cinema's earliest sci-fi landmark.",
+    "synopsisId": "Sekelompok astronom eksentrik membangun kapsul meriam raksasa untuk meluncur ke Bulan dan bertemu penghuni bulan yang ajaib dalam tonggak fiksi ilmiah pertama di dunia.",
+    "curatorNoteEn": "Georges Méliès's 1902 trailblazing visual-effects milestone, preserved in Public Domain and playable ad-free natively.",
+    "curatorNoteId": "Tonggak sejarah efek visual dunia karya Georges Méliès (1902), dilestarikan dalam Domain Publik dan tayang native tanpa iklan.",
+    "featured": true
+  },
+  {
+    "slug": "steamboat-bill-jr-1928",
+    "tmdbId": 25768,
+    "title": "Steamboat Bill, Jr.",
+    "year": 1928,
+    "runtimeMinutes": 70,
+    "director": "Charles Reisner",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/steamboat_bill_ipod/steamboat_bill.mp4",
+    "archiveUrl": "https://archive.org/details/steamboat_bill_ipod",
+    "moodTags": [
+      "warm",
+      "heritage"
+    ],
+    "companionSlug": "the-general-1926",
+    "companionNoteEn": "Double feature of Buster Keaton's death-defying practical stunt mastery.",
+    "companionNoteId": "Paket ganda aksi stunt praktikal legendaris karya Buster Keaton.",
+    "posterPath": "/zygJMsmXxeyDc1N67OCZc8xtq4I.jpg",
+    "backdropPath": "/kmZjw9hbo8ErovofQvPB21HRyRf.jpg",
+    "rating": 7.6,
+    "genresEn": [
+      "Comedy",
+      "Romance"
+    ],
+    "genresId": [
+      "Komedi",
+      "Romansa"
+    ],
+    "synopsisEn": "The dapper, bookish son of a gruff Mississippi riverboat captain returns home just as a rival tycoon—and a devastating cyclone—threaten to destroy everything.",
+    "synopsisId": "Putra kutu buku dari seorang kapten kapal uap Sungai Mississippi pulang tepat ketika pesaing bisnis dan badai topan dahsyat mengancam segalanya.",
+    "curatorNoteEn": "Home to cinema's most famous falling house-facade stunt, performed live by Buster Keaton without visual effects.",
+    "curatorNoteId": "Menampilkan adegan runtuhnya dinding rumah paling ikonik sepanjang sejarah film, dilakukan langsung oleh Buster Keaton tanpa efek komputer."
+  },
+  {
+    "slug": "my-man-godfrey-1936",
+    "tmdbId": 13562,
+    "title": "My Man Godfrey",
+    "year": 1936,
+    "runtimeMinutes": 95,
+    "director": "Gregory La Cava",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/MyManGodfrey1936/MyManGodfrey1936.mp4",
+    "archiveUrl": "https://archive.org/details/MyManGodfrey1936",
+    "moodTags": [
+      "warm",
+      "heritage"
+    ],
+    "companionSlug": "his-girl-friday-1940",
+    "companionNoteEn": "Two razor-sharp Golden Age screwball comedies brimming with lightning-fast wit.",
+    "companionNoteId": "Dua komedi klasik era keemasan Hollywood yang dipenuhi dialog cepat dan sindiran sosial cerdas.",
+    "posterPath": "/wtfOW7fIxBZWY78rvUoPpWhMSiR.jpg",
+    "backdropPath": "/96cNUk1Uj8fQcmbOTnpBauUdqzC.jpg",
+    "rating": 7.6,
+    "genresEn": [
+      "Comedy"
+    ],
+    "genresId": [
+      "Komedi"
+    ],
+    "synopsisEn": "During a Manhattan society scavenger hunt, an eccentric heiress hires a quick-witted Depression-era drifter as the family butler—unaware of his sharp mind and hidden past.",
+    "synopsisId": "Dalam pesta sosialita Manhattan, seorang pewaris eksentrik merekrut gelandangan cerdas sebagai kepala pelayan keluarga tanpa mengetahui masa lalu tersembunyinya.",
+    "curatorNoteEn": "Nominated for six Academy Awards including all four acting categories—restored Public Domain master playing zero-ad natively.",
+    "curatorNoteId": "Meraih enam nominasi Piala Oscar di seluruh kategori akting—master Domain Publik tayang native tanpa iklan."
+  },
+  {
+    "slug": "the-39-steps-1935",
+    "tmdbId": 260,
+    "title": "The 39 Steps",
+    "year": 1935,
+    "runtimeMinutes": 86,
+    "director": "Alfred Hitchcock",
+    "countryEn": "United Kingdom",
+    "countryId": "Inggris",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/the-39-steps_202306/The%2039%20Steps.mp4",
+    "archiveUrl": "https://archive.org/details/the-39-steps_202306",
+    "moodTags": [
+      "suspense",
+      "heritage"
+    ],
+    "companionSlug": "the-lady-vanishes-1938",
+    "companionNoteEn": "Classic Alfred Hitchcock British espionage double bill packed with romance and twists.",
+    "companionNoteId": "Paket ganda spionase Inggris klasik Alfred Hitchcock yang memadukan ketegangan dan romansa.",
+    "posterPath": "/oC81jK6aAug4MA0xzYVngHmjsZS.jpg",
+    "backdropPath": "/zqLR4jm0lPFGnyN55QBSf4pzz5n.jpg",
+    "rating": 7.3,
+    "genresEn": [
+      "Mystery",
+      "Thriller"
+    ],
+    "genresId": [
+      "Misteri",
+      "Thriller"
+    ],
+    "synopsisEn": "Falsely accused of murdering a secret agent in his London flat, Richard Hannay flees across the Scottish Highlands to uncover a shadowy spy ring called the 39 Steps.",
+    "synopsisId": "Dituduh membunuh agen rahasia di apartemennya di London, Richard Hannay melarikan diri melintasi Dataran Tinggi Skotlandia demi membongkar jaringan mata-mata misterius.",
+    "curatorNoteEn": "Alfred Hitchcock's quintessential 'wrong man on the run' thriller—template for modern spy cinema, streaming natively zero-ad.",
+    "curatorNoteId": "Thriller 'orang tak bersalah dalam pelarian' ikonik karya Alfred Hitchcock yang menjadi cetak biru film spionase modern.",
+    "featured": true
+  },
+  {
+    "slug": "the-stranger-1946",
+    "tmdbId": 20246,
+    "title": "The Stranger",
+    "year": 1946,
+    "runtimeMinutes": 95,
+    "director": "Orson Welles",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/the_stranger_1946/the_stranger_1946.mp4",
+    "moodTags": [
+      "suspense",
+      "midnight",
+      "heritage"
+    ],
+    "companionSlug": "scarlet-street-1945",
+    "companionNoteEn": "Two shadow-drenched mid-1940s noir thrillers exploring guilt and hidden identities.",
+    "companionNoteId": "Dua film noir pertengahan 1940-an penuh bayangan kelam tentang rasa bersalah dan identitas tersembunyi.",
+    "posterPath": "/bzjoPScBLUWpSu10m3GbSbSwVhS.jpg",
+    "backdropPath": "/osCupz9uxvUoca6aqSSkns1UnlQ.jpg",
+    "rating": 7.2,
+    "genresEn": [
+      "Thriller",
+      "Crime"
+    ],
+    "genresId": [
+      "Thriller",
+      "Kriminal"
+    ],
+    "synopsisEn": "A relentless war-crimes investigator tracks a fugitive Nazi mastermind hiding in plain sight as a respected prep-school professor in a quiet Connecticut town.",
+    "synopsisId": "Seorang penyelidik kejahatan perang memburu buronan kelas kakap yang menyamar sebagai profesor terhormat di sebuah kota kecil yang tenang di Connecticut.",
+    "curatorNoteEn": "Directed by and starring Orson Welles alongside Edward G. Robinson and Loretta Young—zero-ad native master.",
+    "curatorNoteId": "Disutradarai sekaligus dibintangi Orson Welles bersama Edward G. Robinson dan Loretta Young—tayang native 0% iklan."
+  },
+  {
+    "slug": "a-star-is-born-1937",
+    "tmdbId": 22692,
+    "title": "A Star Is Born",
+    "year": 1937,
+    "runtimeMinutes": 111,
+    "director": "William A. Wellman",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/AStarIsBorn/AStarIsBorn.mp4",
+    "archiveUrl": "https://archive.org/details/AStarIsBorn",
+    "moodTags": [
+      "warm",
+      "heritage"
+    ],
+    "companionSlug": "charade-1963",
+    "companionNoteEn": "Two luminous Hollywood studio dramas filled with glamour and emotional resonance.",
+    "companionNoteId": "Dua drama studio klasik Hollywood penuh pesona dan kekuatan emosi.",
+    "posterPath": "/90EfCmXXWOs5dy7rHTNvGT9T8Kz.jpg",
+    "backdropPath": "/mBgYaGRKpZq4EPLkgq66kKJvp0d.jpg",
+    "rating": 7.2,
+    "genresEn": [
+      "Drama",
+      "Romance"
+    ],
+    "genresId": [
+      "Drama",
+      "Romansa"
+    ],
+    "synopsisEn": "A young aspiring actress arrives in Hollywood and rises to overnight stardom with the help of a fading matinee idol whose own demons threaten their marriage.",
+    "synopsisId": "Seorang aktris muda penuh mimpi tiba di Hollywood dan melejit menjadi bintang besar berkat bantuan aktor senior yang kariernya mulai meredup.",
+    "curatorNoteEn": "William A. Wellman's original Technicolor Oscar-winning classic—streaming natively with zero ads.",
+    "curatorNoteId": "Film Technicolor orisinal peraih Piala Oscar karya William A. Wellman—tayang native tanpa iklan."
+  },
+  {
+    "slug": "the-lodger-1927",
+    "tmdbId": 2760,
+    "title": "The Lodger: A Story of the London Fog",
+    "year": 1927,
+    "runtimeMinutes": 91,
+    "director": "Alfred Hitchcock",
+    "countryEn": "United Kingdom",
+    "countryId": "Inggris",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/the.-lodger.-a.-story.-of.-the.-london.-fog.-1927/The%20Lodger%20A%20Story%20Of%20The%20London%20Fog%20(1927)/mp4/The.Lodger.A.Story.Of.The.London.Fog.1927.mp4",
+    "archiveUrl": "https://archive.org/details/the.-lodger.-a.-story.-of.-the.-london.-fog.-1927",
+    "moodTags": [
+      "suspense",
+      "midnight",
+      "heritage"
+    ],
+    "companionSlug": "the-39-steps-1935",
+    "companionNoteEn": "Witness the birth of the 'Hitchcockian' suspense style in his breakthrough 1927 thriller.",
+    "companionNoteId": "Saksikan lahirnya gaya ketegangan khas Hitchcock dalam thriller terobosannya tahun 1927.",
+    "posterPath": "/tD84zwFeFRf3zG98x558N3PBMV.jpg",
+    "backdropPath": "/8svHeSlKssWjscBaa2HnFZR9oo4.jpg",
+    "rating": 7.2,
+    "genresEn": [
+      "Crime",
+      "Thriller",
+      "Mystery"
+    ],
+    "genresId": [
+      "Kriminal",
+      "Thriller",
+      "Misteri"
+    ],
+    "synopsisEn": "As a mysterious killer terrorizes foggy London, a pale, enigmatic stranger rents an upstairs room from a landlady whose daughter catches his eye.",
+    "synopsisId": "Saat pembunuh misterius meneror London yang berkabut, seorang pria asing penuh teka-teki menyewa kamar loteng di rumah keluarga yang mulai mencurigainya.",
+    "curatorNoteEn": "Alfred Hitchcock himself called The Lodger his first true 'Hitchcock picture'—restored silent thriller playing natively zero-ad.",
+    "curatorNoteId": "Alfred Hitchcock sendiri menyebut The Lodger sebagai film 'Hitchcock sejati' pertamanya—tayang penuh bebas iklan."
+  },
+  {
+    "slug": "the-phantom-of-the-opera-1925",
+    "tmdbId": 964,
+    "title": "The Phantom of the Opera",
+    "year": 1925,
+    "runtimeMinutes": 107,
+    "director": "Rupert Julian",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+    "archiveUrl": "https://archive.org/details/ThePhantomoftheOpera",
+    "moodTags": [
+      "midnight",
+      "heritage"
+    ],
+    "companionSlug": "nosferatu-1922",
+    "companionNoteEn": "Pair two towering 1920s gothic horror landmarks starring Lon Chaney and Max Schreck.",
+    "companionNoteId": "Padukan dua tonggak horor gotik tahun 1920-an yang dibintangi Lon Chaney dan Max Schreck.",
+    "posterPath": "/mvaYpAYj957C2tlq3vVJPSzGJXK.jpg",
+    "backdropPath": "/6FSs7jMimg1PBYdhZtPNQhtKtEc.jpg",
+    "rating": 7.1,
+    "genresEn": [
+      "Drama",
+      "Horror"
+    ],
+    "genresId": [
+      "Drama",
+      "Horor"
+    ],
+    "synopsisEn": "Deep beneath the Paris Opera House lurks a disfigured musical genius obsessed with elevating a young soprano to stardom—and punishing anyone who stands in his way.",
+    "synopsisId": "Di ruang bawah tanah Gedung Opera Paris, seorang jenius musik bertopeng terobsesi mengangkat seorang penyanyi sopran muda menuju puncak ketenaran dengan cara ekstrem.",
+    "curatorNoteEn": "Lon Chaney's legendary self-applied makeup and grand Parisian set pieces remain unforgettable—native zero-ad master.",
+    "curatorNoteId": "Riasan legendaris karya Lon Chaney sendiri dan set panggung megah Paris tetap ikonik hingga kini—tayang native 0% iklan."
+  },
+  {
+    "slug": "kansas-city-confidential-1952",
+    "tmdbId": 21296,
+    "title": "Kansas City Confidential",
+    "year": 1952,
+    "runtimeMinutes": 100,
+    "director": "Phil Karlson",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial.mp4",
+    "archiveUrl": "https://archive.org/details/kansascityconfidencial",
+    "moodTags": [
+      "suspense",
+      "midnight",
+      "heritage"
+    ],
+    "companionSlug": "detour-1945",
+    "companionNoteEn": "Gritty 1950s heist noir paired with Edgar G. Ulmer's bleak highway masterpiece Detour.",
+    "companionNoteId": "Noir perampokan keras era 1950-an dipadukan dengan mahakarya noir jalanan, Detour.",
+    "posterPath": "/2RcTYPzsR0QfN5d8g3HjIkIqcbg.jpg",
+    "backdropPath": "/z9Hs1wbcJycRL0y0QOr3CNZw48K.jpg",
+    "rating": 7,
+    "genresEn": [
+      "Crime"
+    ],
+    "genresId": [
+      "Kriminal"
+    ],
+    "synopsisEn": "Framed for an armored-car heist carried out by masked strangers who never saw each other's faces, an ex-convict tracks the real syndicate south to Mexico to clear his name.",
+    "synopsisId": "Dijebak dalam perampokan mobil lapis baja oleh komplotan bertopeng yang tak saling mengenal wajah, seorang mantan narapidana memburu sindikat aslinya ke Meksiko.",
+    "curatorNoteEn": "Phil Karlson's hardboiled heist noir—a major stylistic inspiration for Quentin Tarantino's Reservoir Dogs.",
+    "curatorNoteId": "Noir perampokan keras karya Phil Karlson yang menjadi inspirasi besar bagi Reservoir Dogs karya Quentin Tarantino."
+  },
+  {
+    "slug": "the-hitch-hiker-1953",
+    "tmdbId": 41462,
+    "title": "The Hitch-Hiker",
+    "year": 1953,
+    "runtimeMinutes": 71,
+    "director": "Ida Lupino",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/Hitch_Hiker/Hitch-Hiker.mp4",
+    "archiveUrl": "https://archive.org/details/Hitch_Hiker",
+    "moodTags": [
+      "suspense",
+      "midnight",
+      "heritage"
+    ],
+    "companionSlug": "kansas-city-confidential-1952",
+    "companionNoteEn": "Taut desert road-trip terror from pioneering director Ida Lupino.",
+    "companionNoteId": "Teror perjalanan gurun yang mencekam karya sutradara pionir Ida Lupino.",
+    "posterPath": "/9ORvQWC2o0FwIEl6zYU1jw9qH0X.jpg",
+    "backdropPath": "/r25MOqbIjOVw2lK7MrZ1dGFNjiy.jpg",
+    "rating": 6.8,
+    "genresEn": [
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "genresId": [
+      "Thriller",
+      "Kriminal",
+      "Drama"
+    ],
+    "synopsisEn": "Two friends heading south on a Mexican fishing trip pick up a quiet hitchhiker—only to discover he is a ruthless fugitive holding them hostage at gunpoint across barren highways.",
+    "synopsisId": "Dua sahabat yang pergi memancing ke Meksiko memberi tumpangan kepada orang asing, tanpa sadar bahwa ia adalah buronan kejam yang menyandera mereka sepanjang jalan gurun.",
+    "curatorNoteEn": "Directed by Ida Lupino, the first classic Hollywood film noir directed by a woman—inducted into the National Film Registry.",
+    "curatorNoteId": "Disutradarai Ida Lupino, film noir klasik Hollywood pertama karya sutradara perempuan yang masuk National Film Registry."
+  },
+  {
+    "slug": "mclintock-1963",
+    "tmdbId": 15263,
+    "title": "McLintock!",
+    "year": 1963,
+    "runtimeMinutes": 127,
+    "director": "Andrew V. McLaglen",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/mclintok_widescreen/McLintock.mp4",
+    "archiveUrl": "https://archive.org/details/mclintok_widescreen",
+    "moodTags": [
+      "warm",
+      "heritage"
+    ],
+    "companionSlug": "charade-1963",
+    "companionNoteEn": "Two vibrant 1963 wide-appeal classics balancing adventure, romance, and sharp humor.",
+    "companionNoteId": "Dua film klasik populer tahun 1963 yang memadukan petualangan, romansa, dan humor segar.",
+    "posterPath": "/qRVKTwagLaJfqODKnCSlHofqMsU.jpg",
+    "backdropPath": "/cPAabDXqphKbEa8uCNb4uqATGwP.jpg",
+    "rating": 6.6,
+    "genresEn": [
+      "Western",
+      "Comedy"
+    ],
+    "genresId": [
+      "Koboi",
+      "Komedi"
+    ],
+    "synopsisEn": "Wealthy cattle baron George Washington McLintock tries to keep the peace between settlers, local officials, and his fiercely independent estranged wife in a boisterous Western comedy.",
+    "synopsisId": "Peternak kaya George Washington McLintock berusaha mendamaikan konflik warga sekaligus meluluhkan kembali istrinya yang keras kepala dalam komedi Western penuh aksi.",
+    "curatorNoteEn": "John Wayne and Maureen O'Hara reunite in a lively 1963 widescreen Western comedy—streaming natively zero-ad.",
+    "curatorNoteId": "Reuni John Wayne dan Maureen O'Hara dalam komedi Western layar lebar tahun 1963—tayang native 0% iklan."
+  },
+  {
+    "slug": "the-man-who-knew-too-much-1934",
+    "tmdbId": 8208,
+    "title": "The Man Who Knew Too Much",
+    "year": 1934,
+    "runtimeMinutes": 76,
+    "director": "Alfred Hitchcock",
+    "countryEn": "United Kingdom",
+    "countryId": "Inggris",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/peter-lorre-in-alfred-hitchcocks-1934-the-man-who-knew-too-much-..-a-special-favourite/Peter%20Lorre%20in%20Alfred%20Hitchcock's%201934%20%20The%20Man%20Who%20Knew%20Too%20Much%20%20..%20a%20special%20favourite.ia.mp4",
+    "archiveUrl": "https://archive.org/details/peter-lorre-in-alfred-hitchcocks-1934-the-man-who-knew-too-much-..-a-special-favourite",
+    "moodTags": [
+      "suspense",
+      "heritage"
+    ],
+    "companionSlug": "the-39-steps-1935",
+    "companionNoteEn": "Hitchcock's original 1934 British thriller featuring Peter Lorre in a chilling villainous turn.",
+    "companionNoteId": "Thriller Inggris orisinal Hitchcock tahun 1934 yang menampilkan akting brilian Peter Lorre.",
+    "posterPath": "/qghwbSfQblFYRFq675uK5qDGr3w.jpg",
+    "backdropPath": "/o9QuotgupLq34zYyzFrfd4TrimC.jpg",
+    "rating": 6.5,
+    "genresEn": [
+      "Crime",
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "genresId": [
+      "Kriminal",
+      "Drama",
+      "Misteri",
+      "Thriller"
+    ],
+    "synopsisEn": "While vacationing in Switzerland, a British couple learns of an international assassination plot in London—and must rescue their kidnapped daughter before the concert hall climax.",
+    "synopsisId": "Saat berlibur di Swiss, pasangan asal Inggris tak sengaja mengetahui rencana pembunuhan politik di London dan harus menyelamatkan putri mereka yang diculik sebelum klimaks di gedung konser.",
+    "curatorNoteEn": "The original 1934 thriller that established Alfred Hitchcock's international reputation, culminating at London's Royal Albert Hall.",
+    "curatorNoteId": "Thriller orisinal 1934 yang melambungkan nama Alfred Hitchcock secara global, berpuncak di Royal Albert Hall London."
+  },
+  {
+    "slug": "night-tide-1961",
+    "tmdbId": 38775,
+    "title": "Night Tide",
+    "year": 1961,
+    "runtimeMinutes": 84,
+    "director": "Curtis Harrington",
+    "countryEn": "United States",
+    "countryId": "Amerika Serikat",
+    "category": "classics",
+    "licenseType": "public_domain",
+    "licenseLabelEn": "Public Domain · Native Zero-Ad Master",
+    "licenseLabelId": "Domain Publik · Stream Native 0% Iklan",
+    "rightsHolder": "Public Domain Film Archive",
+    "directMp4Url": "https://archive.org/download/NightTide1961_4/Night_Tide_1961.mp4",
+    "archiveUrl": "https://archive.org/details/NightTide1961_4",
+    "moodTags": [
+      "midnight",
+      "suspense",
+      "heritage"
+    ],
+    "companionSlug": "carnival-of-souls-1962",
+    "companionNoteEn": "Two hypnotic, dreamlike early-1960s coastal indie chillers with cult reputations.",
+    "companionNoteId": "Dua film horor indie pesisir awal 1960-an yang hipnotik dan menjadi legenda kultus.",
+    "posterPath": "/bd8pTcZQNRBFrShJoCQUWnJxmZJ.jpg",
+    "backdropPath": "/uAW0YfIBSm6TTwyE2hTKsqRVhga.jpg",
+    "rating": 6.4,
+    "genresEn": [
+      "Romance",
+      "Mystery",
+      "Horror",
+      "Thriller"
+    ],
+    "genresId": [
+      "Romansa",
+      "Misteri",
+      "Horor",
+      "Thriller"
+    ],
+    "synopsisEn": "A young sailor on shore leave in Venice Beach falls for an alluring carnival mermaid performer who believes she is descended from ancient sea sirens.",
+    "synopsisId": "Seorang pelaut muda yang sedang cuti di Venice Beach jatuh cinta pada penampil putri duyung karnaval yang meyakini dirinya keturunan siren laut kuno.",
+    "curatorNoteEn": "Starring a young Dennis Hopper in Curtis Harrington's poetic, moody cult classic—native zero-ad direct stream.",
+    "curatorNoteId": "Dibintangi Dennis Hopper muda dalam karya kultus puitis arahan Curtis Harrington—tayang native 0% iklan."
   }
 ]

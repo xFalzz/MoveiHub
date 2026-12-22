@@ -10,7 +10,7 @@
 [![Prisma ORM](https://img.shields.io/badge/Prisma-PostgreSQL-101015?style=for-the-badge&logo=prisma&logoColor=F5F2EB)](https://www.prisma.io)
 [![Zero-Ad Policy](https://img.shields.io/badge/Cinema_Policy-100%25_Legal_%C2%B7_Ad--Free-181820?style=for-the-badge&labelColor=E5A93C)](https://moveihub.vercel.app/legal/copyright)
 
-[Live Platform](https://moveihub.vercel.app) · [Screening Room (65 Films)](https://moveihub.vercel.app/watch) · [Compare Studio](https://moveihub.vercel.app/compare) · [MoveiBot Concierge](https://moveihub.vercel.app/ai) · [Creator Portal](https://moveihub.vercel.app/creators)
+[Live Platform](https://moveihub.vercel.app) · [Screening Room (90 Films)](https://moveihub.vercel.app/watch) · [Compare Studio](https://moveihub.vercel.app/compare) · [MoveiBot Concierge](https://moveihub.vercel.app/ai) · [Creator Portal](https://moveihub.vercel.app/creators)
 
 </div>
 
@@ -29,7 +29,7 @@
 ## Visual Product Tour
 
 ### Curated Ad-Free Screening Room (`/watch`)
-65 verified legal films led by modern cinema (Oscar-winning shorts, Indonesian independent cinema, contemporary sci-fi & horror, 4K open animation, documentaries, and restored classics) with Taste DNA recommendations, Continue Watching, Mood presets, and a 1-click **Modern Cinema 2010+** & **Direct Ad-Free Stream** filter.
+90 verified legal films led by modern cinema (49 modern 2010–2025 Oscar/Goya/festival shorts, Indonesian independent cinema, contemporary sci-fi & horror, 4K open animation, documentaries, plus 41 restored zero-ad direct MP4 classics) with Taste DNA recommendations, Continue Watching, Mood presets, and a 1-click **Modern Cinema 2010+** & **Direct Ad-Free Stream** filter.
 
 ![MoveiHub Curated Screening Room](docs/screenshots/02-screening-room.png)
 
@@ -52,7 +52,7 @@ Interactive festival-programmer advisor with live catalog tool-calling, direct S
 | Route | Experience | Key Highlights |
 | :--- | :--- | :--- |
 | `/` | **Editorial Home** | 5-slide full-bleed Hero Spotlight, Ranked Top 10 rail, 65-film Screening Room band, Regional OTT & Mood launcher, Editorial Anthology, Trending TV, Release Calendar, MoveiBot Showcase |
-| `/watch` | **Screening Room & Watch Hub** | **65 verified legal films** (44 Modern + 21 Classics) across 8 strands, Continue Watching strip, Taste DNA Match, 6 Viewing Mood presets, Regional OTT directory, Official Trailers |
+| `/watch` | **Screening Room & Watch Hub** | **90 verified legal films** (49 Modern 2010+ + 41 Restored Classics, 43 Zero-Ad Direct MP4) across 8 strands, Continue Watching strip, Taste DNA Match, 6 Viewing Mood presets, Regional OTT directory, Official Trailers |
 | `/watch/[slug]` | **Native Ad-Free Theater** | Signed stream authorization (`/api/stream/authorize`), custom `<NativeCinemaPlayer>` (`hls.js` + direct MP4 + official studio fallback), Cinema Mode, keyboard controls (`Space/K`, `J/L`, `M`, `F`), Double-Feature pairing |
 | `/discover` | **Multi-Filter Discover Studio** | URL-synced real-time filtering across Movies & TV by multi-genre, era/decade, minimum score, original language, regional OTT provider, and sort order |
 | `/compare` | **Cinema Compare Studio** | Head-to-head comparison of any 2 films or series with ROI multiple, shared genre DNA, cast/directors, regional streaming, and 1-click MoveiBot analysis |
